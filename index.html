@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#151f38">
+  <meta name="description" content="Organize tarefas, acompanhe prazos e programe atividades recorrentes com o TaskFlow.">
+  <title>TaskFlow Cloud — Gestão de tarefas</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #172033;
+      --muted: #758096;
+      --line: #e8ecf2;
+      --primary: #315efb;
+      --primary-dark: #244bd1;
+      --nav: #111a2b;
+      --nav-muted: #a5afc2;
+      --green: #16865b;
+      --green-bg: #e8f7ef;
+      --amber: #a96b08;
+      --amber-bg: #fff4dc;
+      --red: #c44343;
+      --red-bg: #fff0f0;
+      --blue-bg: #edf2ff;
+      --shadow: 0 12px 32px rgba(23, 32, 51, .07);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { min-width: 320px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .app { min-height: 100vh; display: flex; }
+    .sidebar {
+      width: 246px; flex: 0 0 246px; background: var(--nav); color: white;
+      padding: 25px 16px; display: flex; flex-direction: column; gap: 30px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 0 9px; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+      background: linear-gradient(135deg, #5278ff, #3152dc); color: white; font-size: 19px;
+      box-shadow: 0 7px 18px rgba(49, 94, 251, .35);
+    }
+    .brand-name { font-size: 16px; font-weight: 800; letter-spacing: -.4px; }
+    .brand-sub { display: block; color: #9aa7bd; font-size: 10px; font-weight: 600; letter-spacing: 1.3px; margin-top: 2px; }
+    .nav-label { color: #71809a; font-size: 10px; font-weight: 800; letter-spacing: 1.2px; padding: 0 12px; margin-bottom: 8px; }
+    .nav { display: grid; gap: 5px; }
+    .nav-btn {
+      width: 100%; border: 0; border-radius: 10px; background: transparent; color: var(--nav-muted);
+      display: flex; align-items: center; gap: 12px; padding: 12px; text-align: left;
+      font-size: 13px; font-weight: 650; transition: .18s ease;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,.07); color: white; }
+    .nav-btn.active { background: #26365b; color: white; box-shadow: inset 3px 0 #6d8aff; }
+    .nav-icon { width: 18px; text-align: center; font-size: 16px; }
+    .side-bottom { margin-top: auto; border-top: 1px solid rgba(255,255,255,.1); padding: 18px 9px 0; color: #8794aa; font-size: 11px; line-height: 1.6; }
+    .local-pill { display: inline-flex; align-items: center; gap: 6px; color: #b7c4d9; margin-bottom: 7px; }
+    .local-dot { width: 7px; height: 7px; background: #41c58a; border-radius: 50%; }
+
+    .main { flex: 1; min-width: 0; padding: 30px clamp(18px, 4vw, 54px) 46px; max-width: 1600px; margin: 0 auto; }
+    .topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 27px; }
+    .eyebrow { color: var(--primary); font-size: 10px; letter-spacing: 1.5px; font-weight: 850; text-transform: uppercase; margin-bottom: 8px; }
+    h1 { margin: 0; font-size: clamp(25px, 3vw, 32px); letter-spacing: -1.1px; line-height: 1.15; }
+    .subtitle { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .top-actions { display: flex; gap: 9px; align-items: center; }
+    .btn {
+      border: 1px solid var(--line); background: white; color: #3d4960; border-radius: 10px;
+      padding: 10px 14px; display: inline-flex; align-items: center; justify-content: center;
+      gap: 8px; font-size: 12px; font-weight: 750; transition: .18s ease; white-space: nowrap;
+    }
+    .btn:hover { border-color: #cbd4e2; transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: white; box-shadow: 0 6px 14px rgba(49,94,251,.18); }
+    .btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+    .btn-quiet { background: transparent; }
+    .btn-danger { color: var(--red); }
+    .btn-small { padding: 7px 9px; font-size: 11px; border-radius: 8px; }
+
+    .welcome {
+      border-radius: 17px; padding: 20px 23px; margin-bottom: 20px; color: white;
+      background: linear-gradient(110deg, #1e315b 0%, #315efb 100%);
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+      overflow: hidden; position: relative;
+    }
+    .welcome:after {
+      content: ""; position: absolute; width: 210px; height: 210px; border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50%; right: 8%; top: -125px; box-shadow: 0 0 0 25px rgba(255,255,255,.035), 0 0 0 52px rgba(255,255,255,.025);
+    }
+    .welcome-title { font-size: 15px; font-weight: 800; margin-bottom: 5px; position: relative; z-index: 1; }
+    .welcome-text { font-size: 12px; color: #d5defd; position: relative; z-index: 1; }
+    .welcome-date { text-align: right; position: relative; z-index: 1; color: #e0e7ff; font-size: 11px; line-height: 1.6; }
+    .welcome-date strong { display: block; color: white; font-size: 14px; }
+
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin-bottom: 23px; }
+    .stat {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 17px;
+      display: flex; align-items: center; gap: 13px; min-width: 0;
+    }
+    .stat-icon { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 11px; display: grid; place-items: center; font-size: 16px; }
+    .stat-icon.total { color: #315efb; background: #edf2ff; }
+    .stat-icon.todo { color: #a96b08; background: #fff4dc; }
+    .stat-icon.progress { color: #7651d5; background: #f1edff; }
+    .stat-icon.done { color: #16865b; background: #e8f7ef; }
+    .stat-number { font-size: 23px; font-weight: 850; letter-spacing: -.8px; line-height: 1.1; }
+    .stat-label { color: var(--muted); font-size: 10px; font-weight: 750; margin-top: 4px; white-space: nowrap; }
+
+    .content-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 3px 12px rgba(23,32,51,.025); }
+    .section-head { padding: 19px 21px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .section-title { font-size: 15px; font-weight: 850; letter-spacing: -.3px; }
+    .section-hint { color: var(--muted); font-size: 11px; margin-top: 4px; }
+    .toolbar { padding: 0 21px 15px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .filters { display: flex; gap: 5px; flex-wrap: wrap; }
+    .filter-btn {
+      border: 1px solid transparent; background: transparent; color: #788398; border-radius: 8px;
+      padding: 7px 10px; font-size: 11px; font-weight: 750;
+    }
+    .filter-btn:hover { background: #f4f6fb; color: var(--text); }
+    .filter-btn.active { color: var(--primary); background: var(--blue-bg); border-color: #dce5ff; }
+    .tools-right { display: flex; gap: 8px; align-items: center; }
+    .search-wrap { position: relative; }
+    .search-wrap span { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: #9aa4b5; font-size: 13px; }
+    .search {
+      width: 205px; height: 34px; border: 1px solid var(--line); border-radius: 9px; outline: none;
+      background: #fbfcfe; padding: 0 10px 0 31px; color: var(--text); font-size: 11px;
+    }
+    .search:focus, .field input:focus, .field select:focus, .field textarea:focus { border-color: #9db2ff; box-shadow: 0 0 0 3px rgba(49,94,251,.09); }
+    .sort-select { height: 34px; border: 1px solid var(--line); border-radius: 9px; padding: 0 9px; background: white; color: #657087; font-size: 11px; outline: none; }
+
+    .task-list { padding: 0 21px 18px; }
+    .task-row {
+      border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px; margin-top: 9px;
+      display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 12px;
+      transition: .18s ease; background: white;
+    }
+    .task-row:hover { border-color: #d6deed; box-shadow: 0 5px 16px rgba(23,32,51,.045); transform: translateY(-1px); }
+    .task-row.is-done { background: #fbfdfc; }
+    .check {
+      appearance: none; width: 19px; height: 19px; border: 1.7px solid #c6cedb; border-radius: 6px;
+      margin: 0; cursor: pointer; display: grid; place-items: center; background: white; transition: .15s;
+    }
+    .check:checked { background: var(--green); border-color: var(--green); }
+    .check:checked:after { content: "✓"; color: white; font-size: 12px; font-weight: 900; }
+    .task-main { min-width: 0; }
+    .task-title-line { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+    .task-title { font-size: 12px; font-weight: 800; color: #263147; overflow-wrap: anywhere; }
+    .is-done .task-title { text-decoration: line-through; color: #8993a4; }
+    .task-description { color: #8490a3; font-size: 10px; margin-top: 4px; line-height: 1.45; overflow-wrap: anywhere; }
+    .task-meta { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; margin-top: 7px; }
+    .tag { display: inline-flex; align-items: center; gap: 4px; border-radius: 6px; padding: 4px 7px; font-size: 9px; font-weight: 750; color: #758096; background: #f2f4f8; }
+    .tag.priority-high { color: #b33b3b; background: #fff0f0; }
+    .tag.priority-medium { color: #9b6b11; background: #fff6e5; }
+    .tag.priority-low { color: #64748b; background: #f1f4f8; }
+    .tag.overdue { color: #b33b3b; background: #fff0f0; }
+    .task-controls { display: flex; align-items: center; gap: 7px; }
+    .status-select {
+      border: 1px solid transparent; border-radius: 7px; padding: 7px 24px 7px 9px; font-size: 10px;
+      font-weight: 800; outline: none; cursor: pointer; max-width: 132px;
+    }
+    .status-select.todo { color: var(--amber); background: var(--amber-bg); }
+    .status-select.progress { color: #6c4ac2; background: #f1edff; }
+    .status-select.done { color: var(--green); background: var(--green-bg); }
+    .icon-btn {
+      width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid transparent;
+      border-radius: 8px; background: transparent; color: #8792a5; font-size: 14px;
+    }
+    .icon-btn:hover { background: #f3f5f9; color: #263147; }
+    .icon-btn.delete:hover { color: var(--red); background: var(--red-bg); }
+    .empty {
+      text-align: center; padding: 48px 15px 54px; color: var(--muted);
+    }
+    .empty-icon { width: 48px; height: 48px; display: grid; place-items: center; margin: 0 auto 12px; border-radius: 15px; background: #f0f3f9; font-size: 21px; }
+    .empty strong { display: block; color: #3b465b; font-size: 13px; margin-bottom: 5px; }
+    .empty span { font-size: 11px; }
+
+    .footer-line { display: flex; justify-content: space-between; gap: 12px; color: #98a1b1; font-size: 10px; padding: 0 21px 17px; }
+    .footer-line button { border: 0; padding: 0; background: none; color: #7c8ba7; font-size: 10px; font-weight: 700; }
+    .footer-line button:hover { color: var(--primary); text-decoration: underline; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(13, 21, 37, .52); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 18px; z-index: 20;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(100%, 530px); max-height: min(92vh, 760px); overflow: auto; background: white;
+      border-radius: 17px; box-shadow: 0 24px 80px rgba(0,0,0,.22); animation: modalIn .18s ease;
+    }
+    @keyframes modalIn { from { opacity: 0; transform: translateY(8px) scale(.99); } to { opacity: 1; transform: none; } }
+    .modal-head { padding: 21px 23px 16px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 15px; }
+    .modal-head h2 { font-size: 17px; margin: 0; letter-spacing: -.4px; }
+    .modal-head p { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+    .close-btn { border: 0; background: #f3f5f9; color: #6e788a; width: 30px; height: 30px; border-radius: 8px; font-size: 18px; }
+    .form { padding: 19px 23px 22px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; color: #536078; font-size: 10px; font-weight: 800; margin-bottom: 6px; }
+    .field input, .field select, .field textarea {
+      width: 100%; border: 1px solid #e1e6ee; background: #fcfdff; border-radius: 9px; outline: none;
+      padding: 10px 11px; font-size: 12px; color: var(--text); transition: .15s;
+    }
+    .field textarea { min-height: 72px; resize: vertical; }
+    .field input::placeholder, .field textarea::placeholder { color: #aab2c0; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 7px; }
+    .toast {
+      position: fixed; bottom: 22px; right: 22px; z-index: 40; background: #17243b; color: white;
+      border-radius: 10px; padding: 12px 16px; font-size: 11px; font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0,0,0,.18); opacity: 0; transform: translateY(10px); pointer-events: none; transition: .2s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .sidebar { width: 210px; flex-basis: 210px; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .task-row { grid-template-columns: 22px minmax(0,1fr); }
+      .task-controls { grid-column: 2; justify-content: flex-start; }
+    }
+    @media (max-width: 650px) {
+      .app { display: block; }
+      .sidebar { width: 100%; padding: 13px 15px; gap: 12px; }
+      .brand { padding: 0 3px; }
+      .brand-mark { width: 34px; height: 34px; }
+      .sidebar nav { display: none; }
+      .side-bottom { display: none; }
+      .main { padding: 22px 14px 34px; }
+      .topbar { display: block; }
+      .top-actions { margin-top: 15px; }
+      .top-actions .btn-primary { flex: 1; }
+      .welcome { padding: 17px; }
+      .welcome-date { display: none; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; gap: 9px; }
+      .stat-icon { width: 32px; height: 32px; flex-basis: 32px; }
+      .stat-number { font-size: 20px; }
+      .stat-label { font-size: 9px; }
+      .section-head { padding: 16px 14px 12px; }
+      .toolbar { padding: 0 14px 13px; }
+      .tools-right { width: 100%; }
+      .search-wrap { flex: 1; }
+      .search { width: 100%; }
+      .sort-select { max-width: 120px; }
+      .task-list { padding: 0 12px 14px; }
+      .task-row { padding: 12px 10px; gap: 9px; }
+      .task-controls { flex-wrap: wrap; }
+      .footer-line { padding: 0 14px 15px; }
+      .form-grid { grid-template-columns: 1fr; gap: 0; }
+      .modal-head, .form { padding-left: 17px; padding-right: 17px; }
+      .toast { left: 14px; right: 14px; bottom: 14px; text-align: center; }
+    }
+  
+    /* Refinamento visual — interface premium */
+    :root {
+      --bg: #f3f5fb;
+      --surface: #ffffff;
+      --surface-2: #f8faff;
+      --text: #182338;
+      --muted: #7c879b;
+      --line: #e7ebf3;
+      --primary: #4f63e9;
+      --primary-dark: #3d4fc9;
+      --nav: #121b31;
+      --nav-muted: #aab5ca;
+      --green: #15966a;
+      --green-bg: #e8f7f0;
+      --amber: #ad7416;
+      --amber-bg: #fff5e2;
+      --red: #c94c5b;
+      --red-bg: #fff0f2;
+      --blue-bg: #eef1ff;
+      --shadow: 0 16px 42px rgba(29, 43, 75, .07);
+      --radius: 18px;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse at 78% 0%, rgba(91, 112, 239, .075), transparent 28%),
+        linear-gradient(180deg, #f7f8fc 0%, #f1f4fa 100%);
+    }
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(91, 119, 232, .19), transparent 30%),
+        linear-gradient(180deg, #151f38 0%, #10182a 100%);
+      padding: 28px 17px 20px;
+      box-shadow: 8px 0 30px rgba(20, 30, 55, .055);
+      z-index: 5;
+    }
+    .brand { padding: 0 8px; gap: 12px; }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 14px;
+      background: linear-gradient(145deg, #7b8cff, #4d5de2 70%, #3948bb);
+      box-shadow: 0 9px 22px rgba(79, 99, 233, .34), inset 0 1px 0 rgba(255,255,255,.28);
+      font-size: 21px;
+    }
+    .brand-name { font-size: 17px; letter-spacing: -.55px; }
+    .brand-sub { color: #8e9bb5; font-size: 9px; letter-spacing: 1.55px; }
+    .nav-label { color: #7888a7; letter-spacing: 1.45px; padding-left: 13px; }
+    .nav { gap: 7px; }
+    .nav-btn {
+      min-height: 44px; border-radius: 11px; padding: 11px 13px;
+      font-size: 12px; letter-spacing: .05px;
+    }
+    .nav-btn.active {
+      background: linear-gradient(100deg, rgba(88, 111, 230, .28), rgba(88, 111, 230, .12));
+      color: #fff; box-shadow: inset 3px 0 #8798ff, 0 5px 16px rgba(0,0,0,.08);
+    }
+    .nav-icon { font-size: 17px; opacity: .95; }
+    .side-bottom {
+      border-top-color: rgba(255,255,255,.09);
+      color: #8794ae; font-size: 10px; line-height: 1.7;
+    }
+    .local-pill {
+      display: flex; align-items: center; width: fit-content;
+      padding: 7px 9px; border-radius: 20px;
+      background: rgba(65, 197, 138, .09); color: #b8e7d1;
+      font-size: 10px; margin-bottom: 10px;
+    }
+    .local-dot { box-shadow: 0 0 0 4px rgba(65,197,138,.1); }
+
+    .main {
+      padding: 36px clamp(20px, 4.2vw, 62px) 52px;
+      max-width: 1660px;
+    }
+    .topbar { align-items: center; margin-bottom: 28px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 7px;
+      color: #5969dc; font-size: 9px; letter-spacing: 1.75px;
+      margin-bottom: 10px;
+    }
+    .eyebrow:before {
+      content: ""; width: 17px; height: 2px; border-radius: 4px;
+      background: #6578f3;
+    }
+    h1 { font-size: clamp(27px, 3vw, 35px); letter-spacing: -1.45px; color: #19243a; }
+    .subtitle { color: #818ca0; font-size: 12px; margin-top: 9px; }
+    .btn {
+      border-color: #e5e9f1; border-radius: 11px; padding: 11px 15px;
+      box-shadow: 0 2px 5px rgba(23,32,51,.025);
+      font-size: 11px;
+    }
+    .btn:hover { border-color: #cbd4eb; box-shadow: 0 7px 16px rgba(31,48,90,.08); }
+    .btn-primary {
+      background: linear-gradient(135deg, #6175f2 0%, #485bdc 100%);
+      border-color: #5368e8;
+      box-shadow: 0 7px 17px rgba(79,99,233,.24), inset 0 1px 0 rgba(255,255,255,.2);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #5268e8 0%, #3d50ce 100%);
+      border-color: #465bd9;
+      box-shadow: 0 9px 21px rgba(79,99,233,.29);
+    }
+
+    .welcome {
+      min-height: 112px; border-radius: 19px; padding: 24px 27px;
+      margin-bottom: 21px;
+      background:
+        radial-gradient(circle at 82% 12%, rgba(255,255,255,.17), transparent 20%),
+        linear-gradient(112deg, #273a70 0%, #4359c9 55%, #6374ed 100%);
+      box-shadow: 0 13px 27px rgba(57, 77, 173, .17);
+    }
+    .welcome:before {
+      content: ""; position: absolute; width: 165px; height: 165px;
+      right: 20%; bottom: -130px; border: 1px solid rgba(255,255,255,.14);
+      border-radius: 50%; box-shadow: 0 0 0 20px rgba(255,255,255,.035), 0 0 0 42px rgba(255,255,255,.025);
+    }
+    .welcome:after {
+      width: 235px; height: 235px; right: 4%; top: -155px;
+      border-color: rgba(255,255,255,.15);
+      box-shadow: 0 0 0 25px rgba(255,255,255,.035), 0 0 0 53px rgba(255,255,255,.025);
+    }
+    .welcome-title { font-size: 16px; letter-spacing: -.25px; }
+    .welcome-text { color: #dbe2ff; font-size: 11px; }
+    .welcome-date { color: #dce3ff; font-size: 10px; }
+    .welcome-date strong { font-size: 15px; letter-spacing: -.2px; }
+
+    .stats { gap: 14px; margin-bottom: 25px; }
+    .stat {
+      position: relative; overflow: hidden;
+      border: 1px solid rgba(228,233,243,.9); border-radius: 16px;
+      padding: 18px 18px; gap: 13px;
+      box-shadow: 0 5px 16px rgba(30,44,77,.035);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .stat:after {
+      content: ""; position: absolute; width: 70px; height: 70px; right: -30px; bottom: -38px;
+      border-radius: 50%; background: rgba(105,125,240,.045);
+    }
+    .stat:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(30,44,77,.075); border-color: #dce2f1; }
+    .stat-icon { border-radius: 12px; width: 40px; height: 40px; flex-basis: 40px; font-size: 17px; }
+    .stat-icon.total { color: #5266df; background: linear-gradient(145deg, #eef1ff, #e4e9ff); }
+    .stat-icon.todo { color: #b47a1c; background: linear-gradient(145deg, #fff7e9, #ffefd0); }
+    .stat-icon.progress { color: #7959cf; background: linear-gradient(145deg, #f4f0ff, #eae3ff); }
+    .stat-icon.done { color: #168a62; background: linear-gradient(145deg, #eaf9f1, #dff4e9); }
+    .stat-number { font-size: 25px; color: #1e2a42; letter-spacing: -1px; }
+    .stat-label { color: #8993a6; font-size: 9px; letter-spacing: .55px; }
+
+    .content-card {
+      border: 1px solid rgba(228,233,243,.95); border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(28,42,73,.045);
+      overflow: hidden;
+    }
+    .section-head { padding: 21px 23px 15px; }
+    .section-title { font-size: 15px; color: #202c43; }
+    .section-hint { font-size: 10px; color: #8b95a8; margin-top: 5px; }
+    .toolbar { padding: 0 23px 16px; }
+    .filters {
+      padding: 4px; gap: 3px; border-radius: 10px; background: #f5f7fb;
+    }
+    .filter-btn { padding: 7px 10px; border-radius: 7px; font-size: 10px; }
+    .filter-btn.active {
+      color: #4b5fd9; background: white; border-color: #e7eaff;
+      box-shadow: 0 2px 6px rgba(32,48,93,.07);
+    }
+    .search {
+      width: 220px; height: 36px; border-radius: 10px;
+      background: #fafbfe; border-color: #e9edf4; font-size: 10px;
+    }
+    .sort-select {
+      height: 36px; border-radius: 10px; border-color: #e9edf4;
+      font-size: 10px; background-color: #fafbfe;
+    }
+    .task-list { padding: 0 23px 20px; }
+    .task-row {
+      position: relative; border: 1px solid #e9edf4; border-radius: 13px;
+      padding: 15px 15px; margin-top: 9px; gap: 13px;
+      box-shadow: 0 2px 7px rgba(27,40,70,.018);
+    }
+    .task-row:before {
+      content: ""; position: absolute; left: 0; top: 13px; bottom: 13px;
+      width: 3px; border-radius: 0 4px 4px 0; background: #c7d0e3;
+    }
+    .task-row:has(.status-select.progress):before { background: #9478e6; }
+    .task-row:has(.status-select.done):before { background: #36b486; }
+    .task-row:has(.status-select.todo):before { background: #e2b45f; }
+    .task-row:hover { border-color: #dce3f1; box-shadow: 0 8px 20px rgba(28,42,73,.06); }
+    .task-title { font-size: 12px; color: #27334a; letter-spacing: -.12px; }
+    .task-description { color: #8792a5; font-size: 10px; line-height: 1.55; margin-top: 5px; }
+    .task-meta { margin-top: 8px; gap: 6px; }
+    .tag {
+      border-radius: 6px; padding: 4px 7px; font-size: 9px;
+      font-weight: 750; letter-spacing: .03px;
+    }
+    .status-select {
+      border-radius: 8px; padding: 8px 25px 8px 10px;
+      font-size: 9px; border: 1px solid transparent;
+    }
+    .status-select.todo { background: #fff6e6; color: #a66e13; }
+    .status-select.progress { background: #f2efff; color: #7655ca; }
+    .status-select.done { background: #eaf8f1; color: #16845e; }
+    .icon-btn { border-radius: 9px; width: 32px; height: 32px; }
+    .check { width: 20px; height: 20px; border-radius: 7px; }
+    .empty { padding: 54px 15px 60px; }
+    .empty-icon { width: 54px; height: 54px; border-radius: 17px; color: #6477e8; background: #eef1ff; }
+    .empty strong { font-size: 13px; }
+    .footer-line {
+      border-top: 1px solid #f0f2f7; padding: 13px 23px 16px;
+      color: #9aa3b3; font-size: 9px;
+    }
+    .footer-line button { font-size: 9px; color: #7d89a2; }
+
+    .modal-backdrop { background: rgba(14, 22, 42, .56); backdrop-filter: blur(7px); }
+    .modal {
+      border: 1px solid rgba(255,255,255,.7); border-radius: 20px;
+      box-shadow: 0 28px 90px rgba(9,17,38,.28);
+    }
+    .modal-head { padding: 23px 25px 17px; }
+    .modal-head h2 { color: #1d2940; font-size: 17px; }
+    .modal-head p { color: #8994a7; font-size: 10px; }
+    .close-btn { border-radius: 9px; }
+    .form { padding: 20px 25px 24px; }
+    .field label { color: #536078; font-size: 10px; letter-spacing: .15px; }
+    .field input, .field select, .field textarea {
+      border-color: #e6eaf2; background: #fbfcff; border-radius: 10px;
+      padding: 11px 12px; font-size: 11px;
+    }
+    .toast {
+      border: 1px solid rgba(255,255,255,.1); border-radius: 12px;
+      background: #1b2944; padding: 13px 17px; font-size: 10px;
+      box-shadow: 0 14px 35px rgba(10,18,37,.24);
+    }
+
+    @media (max-width: 900px) {
+      .sidebar { width: 218px; flex-basis: 218px; }
+      .main { padding-left: 24px; padding-right: 24px; }
+      .stats { gap: 10px; }
+    }
+    @media (max-width: 650px) {
+      .sidebar {
+        position: relative; height: auto; width: 100%;
+        padding: 13px 15px; box-shadow: 0 5px 18px rgba(20,30,55,.09);
+      }
+      .main { padding: 22px 14px 34px; }
+      .topbar { margin-bottom: 20px; }
+      .welcome { border-radius: 15px; padding: 18px; }
+      .stats { gap: 8px; margin-bottom: 17px; }
+      .stat { border-radius: 13px; padding: 12px; }
+      .stat-icon { width: 32px; height: 32px; flex-basis: 32px; border-radius: 10px; }
+      .section-head { padding: 16px 14px 12px; }
+      .toolbar { padding: 0 14px 13px; }
+      .filters { width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+      .filter-btn { white-space: nowrap; }
+      .task-list { padding: 0 12px 14px; }
+      .task-row { border-radius: 11px; }
+      .footer-line { padding: 12px 14px 14px; }
+      .modal-head, .form { padding-left: 17px; padding-right: 17px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+
+  
+    /* Conta, autenticação e sincronização em nuvem */
+    .auth-gate {
+      position: fixed; inset: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: center;
+      padding: 22px;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(103,124,244,.2), transparent 28%),
+        radial-gradient(circle at 85% 85%, rgba(62,91,204,.17), transparent 30%),
+        linear-gradient(135deg, #111a30 0%, #1b2b50 55%, #293c75 100%);
+    }
+    .auth-gate.hidden { display: none; }
+    .auth-card {
+      width: min(100%, 430px); padding: 35px;
+      border: 1px solid rgba(255,255,255,.68); border-radius: 23px;
+      background: rgba(255,255,255,.98);
+      box-shadow: 0 30px 100px rgba(3,10,28,.34);
+    }
+    .auth-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 34px; }
+    .auth-brand .brand-name { color: #1b2942; }
+    .auth-brand .brand-sub { color: #8792a8; }
+    .auth-kicker { color: #5b6de0; font-size: 9px; font-weight: 850; letter-spacing: 1.7px; margin-bottom: 9px; }
+    .auth-card h1 { font-size: 27px; letter-spacing: -1px; }
+    .auth-description { margin: 9px 0 23px; color: #7d889d; font-size: 12px; line-height: 1.6; }
+    .auth-field { margin-bottom: 15px; }
+    .auth-field label { display: block; margin-bottom: 7px; color: #536078; font-size: 10px; font-weight: 800; }
+    .auth-field input {
+      width: 100%; height: 45px; padding: 0 13px; border: 1px solid #e4e9f2;
+      border-radius: 11px; outline: none; background: #fbfcff; color: #1c2940; font-size: 12px;
+    }
+    .auth-field input:focus { border-color: #8798f2; box-shadow: 0 0 0 3px rgba(79,99,233,.1); }
+    .auth-submit {
+      width: 100%; height: 45px; margin-top: 5px; border: 0; border-radius: 11px;
+      color: white; font-size: 12px; font-weight: 800;
+      background: linear-gradient(135deg, #6175f2, #485bdc);
+      box-shadow: 0 8px 18px rgba(79,99,233,.23);
+    }
+    .auth-submit:hover { filter: brightness(.97); transform: translateY(-1px); }
+    .auth-submit:disabled { opacity: .6; cursor: wait; transform: none; }
+    .auth-switch {
+      display: block; width: 100%; margin-top: 18px; border: 0; background: transparent;
+      color: #7d879a; font-size: 10px; text-align: center;
+    }
+    .auth-switch strong { color: #5366df; }
+    .auth-message {
+      min-height: 18px; margin-top: 13px; color: #5265d8; font-size: 10px;
+      line-height: 1.5; text-align: center;
+    }
+    .auth-message.error { color: #bd4652; }
+    .auth-security {
+      display: flex; justify-content: center; align-items: center; gap: 6px;
+      margin-top: 21px; padding-top: 17px; border-top: 1px solid #edf0f5;
+      color: #929bad; font-size: 9px;
+    }
+    .cloud-state {
+      display: inline-flex; align-items: center; gap: 7px; margin-right: 3px;
+      padding: 8px 10px; border: 1px solid #e8edf5; border-radius: 20px;
+      background: rgba(255,255,255,.76); color: #718097; font-size: 9px; font-weight: 750;
+      white-space: nowrap;
+    }
+    .cloud-dot { width: 7px; height: 7px; border-radius: 50%; background: #e0a43d; box-shadow: 0 0 0 3px rgba(224,164,61,.12); }
+    .cloud-state.saved .cloud-dot { background: #1aa576; box-shadow: 0 0 0 3px rgba(26,165,118,.12); }
+    .cloud-state.syncing .cloud-dot { background: #5470ed; box-shadow: 0 0 0 3px rgba(84,112,237,.12); animation: cloudPulse 1s infinite alternate; }
+    .cloud-state.error .cloud-dot { background: #d34d5b; box-shadow: 0 0 0 3px rgba(211,77,91,.12); }
+    @keyframes cloudPulse { to { opacity: .45; } }
+    .logout-btn { padding-left: 11px; padding-right: 11px; color: #8791a3; }
+    .import-label { cursor: pointer; }
+    @media (max-width: 650px) {
+      .auth-card { padding: 27px 22px; border-radius: 19px; }
+      .auth-brand { margin-bottom: 27px; }
+      .top-actions { flex-wrap: wrap; }
+      .cloud-state { order: 5; }
+      .logout-btn { margin-left: auto; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="auth-gate" id="authGate">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-mark">✓</div>
+        <div><div class="brand-name">TaskFlow</div><span class="brand-sub">GESTÃO DE ATIVIDADES</span></div>
+      </div>
+      <div class="auth-kicker">SEU ESPAÇO DE TRABALHO</div>
+      <h1 id="authTitle">Acesse sua conta</h1>
+      <p class="auth-description" id="authDescription">Entre para acessar suas tarefas sincronizadas na nuvem.</p>
+      <form id="authForm">
+        <div class="auth-field">
+          <label for="authEmail">E-mail</label>
+          <input id="authEmail" type="email" autocomplete="email" placeholder="voce@empresa.com" required>
+        </div>
+        <div class="auth-field">
+          <label for="authPassword">Senha</label>
+          <input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="Mínimo de 6 caracteres" required>
+        </div>
+        <button class="auth-submit" id="authSubmit" type="submit">Entrar</button>
+      </form>
+      <button class="auth-switch" id="authSwitch" type="button">Ainda não tem conta? <strong>Criar conta</strong></button>
+      <div class="auth-message" id="authMessage" role="status" aria-live="polite"></div>
+      <div class="auth-security"><span>🔒</span> Seus dados são privados e vinculados à sua conta.</div>
+    </div>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">✓</div>
+        <div><div class="brand-name">TaskFlow</div><span class="brand-sub">GESTÃO DE ATIVIDADES</span></div>
+      </div>
+
+      <nav>
+        <div class="nav-label">WORKSPACE</div>
+        <div class="nav">
+          <button class="nav-btn active" data-nav="all"><span class="nav-icon">▦</span> Visão geral</button>
+          <button class="nav-btn" data-nav="todo"><span class="nav-icon">◷</span> A fazer</button>
+          <button class="nav-btn" data-nav="progress"><span class="nav-icon">◉</span> Em andamento</button>
+          <button class="nav-btn" data-nav="done"><span class="nav-icon">✓</span> Concluídas</button>
+        </div>
+      </nav>
+
+      <div class="side-bottom">
+        <div class="local-pill"><span class="local-dot"></span> Sincronização em nuvem</div>
+        Suas tarefas ficam vinculadas à sua conta e disponíveis nos seus dispositivos.
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">CENTRAL DE ORGANIZAÇÃO</div>
+          <h1>Minhas tarefas</h1>
+          <p class="subtitle">Organize suas atividades, acompanhe o andamento e mantenha tudo em dia.</p>
+        </div>
+        <div class="top-actions">
+          <div class="cloud-state" id="cloudState"><span class="cloud-dot"></span><span id="cloudStateText">Conectando...</span></div>
+          <button class="btn" id="exportBtn" title="Baixar uma cópia das tarefas">⇩ Exportar</button>
+          <label class="btn import-label" for="importInput" title="Importar backup JSON">⇧ Importar</label>
+          <input id="importInput" type="file" accept="application/json,.json" hidden>
+          <button class="btn btn-primary" id="addBtn"><span style="font-size:17px;line-height:12px">+</span> Nova tarefa</button>
+          <button class="btn logout-btn" id="logoutBtn" title="Sair da conta">Sair</button>
+        </div>
+      </header>
+
+      <section class="welcome">
+        <div>
+          <div class="welcome-title">Olá! Vamos organizar sua rotina?</div>
+          <div class="welcome-text">Acompanhe suas entregas e atualize o status de cada atividade.</div>
+        </div>
+        <div class="welcome-date"><span id="todayLabel">HOJE</span><strong id="todayDate">—</strong></div>
+      </section>
+
+      <section class="stats" aria-label="Resumo das tarefas">
+        <div class="stat"><div class="stat-icon total">▦</div><div><div class="stat-number" id="countTotal">0</div><div class="stat-label">TOTAL DE TAREFAS</div></div></div>
+        <div class="stat"><div class="stat-icon todo">◷</div><div><div class="stat-number" id="countTodo">0</div><div class="stat-label">A FAZER</div></div></div>
+        <div class="stat"><div class="stat-icon progress">◉</div><div><div class="stat-number" id="countProgress">0</div><div class="stat-label">EM ANDAMENTO</div></div></div>
+        <div class="stat"><div class="stat-icon done">✓</div><div><div class="stat-number" id="countDone">0</div><div class="stat-label">CONCLUÍDAS</div></div></div>
+      </section>
+
+      <section class="content-card">
+        <div class="section-head">
+          <div>
+            <div class="section-title" id="listTitle">Todas as tarefas</div>
+            <div class="section-hint" id="listHint">Visualize e gerencie suas atividades em um só lugar.</div>
+          </div>
+          <button class="btn btn-primary btn-small" id="addBtnTop">+ Adicionar</button>
+        </div>
+
+        <div class="toolbar">
+          <div class="filters" id="filters">
+            <button class="filter-btn active" data-filter="all">Todas</button>
+            <button class="filter-btn" data-filter="todo">A fazer</button>
+            <button class="filter-btn" data-filter="progress">Em andamento</button>
+            <button class="filter-btn" data-filter="done">Concluídas</button>
+          </div>
+          <div class="tools-right">
+            <div class="search-wrap"><span>⌕</span><input class="search" id="searchInput" type="search" placeholder="Buscar tarefa..."></div>
+            <select class="sort-select" id="sortSelect" aria-label="Ordenar tarefas">
+              <option value="created">Mais recentes</option>
+              <option value="due">Data de entrega</option>
+              <option value="priority">Prioridade</option>
+              <option value="alpha">Ordem alfabética</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="task-list" id="taskList"></div>
+        <div class="footer-line">
+          <span id="resultCount">0 tarefas</span>
+          <button id="clearDoneBtn">Remover tarefas concluídas</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div><h2 id="modalTitle">Nova tarefa</h2><p>Preencha as informações da atividade.</p></div>
+        <button class="close-btn" id="closeModal" aria-label="Fechar">×</button>
+      </div>
+      <form class="form" id="taskForm">
+        <input type="hidden" id="taskId">
+        <div class="field">
+          <label for="taskTitle">Nome da tarefa *</label>
+          <input id="taskTitle" maxlength="120" required placeholder="Ex.: Atualizar cronograma">
+        </div>
+        <div class="field">
+          <label for="taskDescription">Descrição / observações</label>
+          <textarea id="taskDescription" maxlength="500" placeholder="Adicione detalhes, orientações ou observações..."></textarea>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="taskStatus">Status</label>
+            <select id="taskStatus">
+              <option value="todo">A fazer</option>
+              <option value="progress">Em andamento</option>
+              <option value="done">Concluída</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="taskPriority">Prioridade</label>
+            <select id="taskPriority">
+              <option value="medium">Média</option>
+              <option value="high">Alta</option>
+              <option value="low">Baixa</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="taskCategory">Categoria</label>
+            <input id="taskCategory" maxlength="40" placeholder="Ex.: Administrativo">
+          </div>
+          <div class="field">
+            <label for="taskDue">Data de entrega</label>
+            <input id="taskDue" type="date">
+          </div>
+        </div>
+        <div class="field">
+          <label for="taskRecurrence">Frequência / recorrência</label><div style="font-size:10px;color:#8994a6;margin:-2px 0 7px;line-height:1.4">A tarefa será criada automaticamente nos dias programados, mesmo que a ocorrência anterior ainda esteja pendente.</div>
+          <select id="taskRecurrence">
+            <option value="">Sem recorrência</option>
+            <option value="Diariamente">Diariamente</option>
+            <option value="Segundas-feiras">Segundas-feiras</option>
+            <option value="Terças-feiras">Terças-feiras</option>
+            <option value="Quartas-feiras">Quartas-feiras</option>
+            <option value="Quintas-feiras">Quintas-feiras</option>
+            <option value="Sextas-feiras">Sextas-feiras</option>
+            <option value="Aos sábados">Aos sábados</option>
+            <option value="Aos domingos">Aos domingos</option>
+            <option value="Semanalmente">Semanalmente</option>
+            <option value="Mensalmente">Mensalmente</option>
+            <option value="Personalizada">Personalizada (sem automação)</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn" id="cancelModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="saveTaskBtn">Salvar tarefa</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    (() => {
+      const STORAGE_KEY = "taskflow_atividades_v1";
+      const STORAGE_OWNER_KEY = "taskflow_owner_v1";
+      let supabaseClient = null;
+      let currentUser = null;
+      let cloudReady = false;
+      let cloudSaveTimer = null;
+      let cloudSaveBusy = false;
+      let cloudSavePending = false;
+      let cloudLoadingUserId = null;
+      let lastCloudUpdatedAt = null;
+      let authMode = "login";
+      const statuses = {
+        todo: { label: "A fazer", className: "todo" },
+        progress: { label: "Em andamento", className: "progress" },
+        done: { label: "Concluída", className: "done" }
+      };
+      const priorities = {
+        high: { label: "Alta", className: "priority-high" },
+        medium: { label: "Média", className: "priority-medium" },
+        low: { label: "Baixa", className: "priority-low" }
+      };
+
+      const initialTasks = [
+        { id: makeId(), title: "RDO Diário", description: "Preencher e acompanhar o Relatório Diário de Obra.", status: "todo", priority: "high", category: "Rotina", dueDate: "", recurrence: "Diariamente", createdAt: Date.now() - 5000 },
+        { id: makeId(), title: "Atualização Cronogramas", description: "Atualizar os cronogramas e registrar as alterações.", status: "todo", priority: "medium", category: "Planejamento", dueDate: "", recurrence: "Terças-feiras", createdAt: Date.now() - 4000 },
+        { id: makeId(), title: "Programação Semanal WAY", description: "Preparar e revisar a programação semanal.", status: "todo", priority: "high", category: "Planejamento", dueDate: "", recurrence: "Quartas-feiras", createdAt: Date.now() - 3000 },
+        { id: makeId(), title: "Conferências de contratos", description: "Conferir informações e documentos dos contratos.", status: "todo", priority: "medium", category: "Contratos", dueDate: "", recurrence: "Segundas-feiras", createdAt: Date.now() - 2000 },
+        { id: makeId(), title: "Envios de Documentos", description: "Organizar e realizar os envios de documentos.", status: "todo", priority: "medium", category: "Documentação", dueDate: "", recurrence: "Diariamente", createdAt: Date.now() - 1000 }
+      ];
+
+      let tasks = loadTasks();
+      let activeFilter = "all";
+      let toastTimer;
+
+      const $ = (id) => document.getElementById(id);
+      const taskList = $("taskList");
+      const modalBackdrop = $("modalBackdrop");
+      const form = $("taskForm");
+
+      function makeId() {
+        return (Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
+      }
+
+      function loadTasks() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (error) {
+          console.warn("Não foi possível ler as tarefas salvas.", error);
+        }
+        return initialTasks;
+      }
+
+      // Converte datas no formato YYYY-MM-DD para datas locais, sem problemas de fuso horário.
+      function parseLocalDate(value) {
+        if (!value) return new Date();
+        const [year, month, day] = value.split("-").map(Number);
+        return new Date(year, month - 1, day);
+      }
+
+      function toDateInputValue(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+      }
+
+      // Calcula a próxima data de execução de acordo com a recorrência escolhida.
+      function getNextOccurrenceDate(recurrence, fromDate, includeFrom = false) {
+        if (!recurrence || recurrence === "Personalizada") return "";
+        const base = typeof fromDate === "string" ? parseLocalDate(fromDate) : new Date(fromDate);
+        base.setHours(0, 0, 0, 0);
+
+        const weekdays = {
+          "Segundas-feiras": 1,
+          "Terças-feiras": 2,
+          "Quartas-feiras": 3,
+          "Quintas-feiras": 4,
+          "Sextas-feiras": 5,
+          "Aos sábados": 6,
+          "Aos domingos": 0
+        };
+
+        if (recurrence === "Diariamente") {
+          if (!includeFrom) base.setDate(base.getDate() + 1);
+          return toDateInputValue(base);
+        }
+
+        if (recurrence === "Semanalmente") {
+          base.setDate(base.getDate() + (includeFrom ? 0 : 7));
+          return toDateInputValue(base);
+        }
+
+        if (recurrence === "Mensalmente") {
+          const originalDay = base.getDate();
+          base.setDate(1);
+          base.setMonth(base.getMonth() + (includeFrom ? 0 : 1));
+          const lastDay = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate();
+          base.setDate(Math.min(originalDay, lastDay));
+          return toDateInputValue(base);
+        }
+
+        if (Object.prototype.hasOwnProperty.call(weekdays, recurrence)) {
+          const targetDay = weekdays[recurrence];
+          let difference = (targetDay - base.getDay() + 7) % 7;
+          if (difference === 0 && !includeFrom) difference = 7;
+          base.setDate(base.getDate() + difference);
+          return toDateInputValue(base);
+        }
+
+        return "";
+      }
+
+      // Migração: tarefas recorrentes antigas passam a ter uma primeira data agendada.
+      function normalizeRecurringTasks() {
+        const today = toDateInputValue(new Date());
+        let changed = false;
+        tasks.forEach(task => {
+          if (task.recurrence && task.recurrence !== "Personalizada") {
+            if (!task.seriesId) {
+              task.seriesId = task.id;
+              changed = true;
+            }
+            if (!task.dueDate) {
+              task.dueDate = getNextOccurrenceDate(task.recurrence, today, true);
+              changed = true;
+            }
+          }
+        });
+        if (changed) persist();
+      }
+
+      // Cria as ocorrências que venceram desde a última vez que o sistema foi aberto.
+      // Assim, tarefas diárias e semanais continuam sendo geradas mesmo se o navegador
+      // ficar fechado por alguns dias.
+      function generateDueRecurringOccurrences() {
+        const today = toDateInputValue(new Date());
+        const seriesIds = [...new Set(
+          tasks
+            .filter(task => task.recurrence && task.recurrence !== "Personalizada")
+            .map(task => task.seriesId || task.id)
+        )];
+        let changed = false;
+
+        seriesIds.forEach(seriesId => {
+          const seriesTasks = tasks
+            .filter(task => (task.seriesId || task.id) === seriesId &&
+              task.recurrence && task.recurrence !== "Personalizada" && task.dueDate)
+            .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+
+          if (!seriesTasks.length) return;
+
+          let latest = seriesTasks[seriesTasks.length - 1];
+          let nextDate = getNextOccurrenceDate(latest.recurrence, latest.dueDate, false);
+          let safety = 0;
+
+          while (nextDate && nextDate <= today && safety < 366) {
+            const existingOccurrence = tasks.find(task =>
+              (task.seriesId || task.id) === seriesId && task.dueDate === nextDate
+            );
+
+            if (existingOccurrence) {
+              latest = existingOccurrence;
+            } else {
+              const occurrence = {
+                ...latest,
+                id: makeId(),
+                seriesId,
+                nextTaskId: null,
+                status: "todo",
+                dueDate: nextDate,
+                createdAt: Date.now(),
+                updatedAt: null
+              };
+              tasks.push(occurrence);
+              latest = occurrence;
+              changed = true;
+            }
+
+            nextDate = getNextOccurrenceDate(latest.recurrence, latest.dueDate, false);
+            safety++;
+          }
+        });
+
+        return changed;
+      }
+
+      function persist() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+        } catch (error) {
+          showToast("Não foi possível salvar o cache local do navegador.");
+        }
+        if (cloudReady && currentUser) scheduleCloudSave();
+      }
+
+      function setCloudState(state, message) {
+        const el = $("cloudState");
+        const label = $("cloudStateText");
+        if (!el || !label) return;
+        el.classList.remove("saved", "syncing", "error");
+        if (state) el.classList.add(state);
+        label.textContent = message;
+      }
+
+      function scheduleCloudSave() {
+        if (!cloudReady || !currentUser) return;
+        setCloudState("syncing", "Sincronizando...");
+        clearTimeout(cloudSaveTimer);
+        cloudSaveTimer = setTimeout(() => { cloudSaveTimer = null; flushCloudSave(); }, 450);
+      }
+
+      async function flushCloudSave() {
+        if (!cloudReady || !currentUser) return;
+        if (cloudSaveBusy) {
+          cloudSavePending = true;
+          return;
+        }
+
+        cloudSaveBusy = true;
+        cloudSavePending = false;
+        const snapshot = JSON.parse(JSON.stringify(tasks));
+        const updatedAt = new Date().toISOString();
+
+        const { data, error } = await supabaseClient
+          .from("taskflow_data")
+          .upsert({
+            user_id: currentUser.id,
+            tasks: snapshot,
+            updated_at: updatedAt
+          }, { onConflict: "user_id" })
+          .select("updated_at")
+          .single();
+
+        cloudSaveBusy = false;
+
+        if (error) {
+          console.error("Erro ao sincronizar tarefas:", error);
+          setCloudState("error", "Falha na sincronização");
+        } else {
+          lastCloudUpdatedAt = data?.updated_at || updatedAt;
+          setCloudState("saved", "Salvo na nuvem");
+        }
+
+        if (cloudSavePending || JSON.stringify(tasks) !== JSON.stringify(snapshot)) {
+          flushCloudSave();
+        }
+      }
+
+      function setAuthMessage(message, isError = false) {
+        const el = $("authMessage");
+        el.textContent = message || "";
+        el.classList.toggle("error", Boolean(isError));
+      }
+
+      function setAuthMode(mode) {
+        authMode = mode;
+        const isSignup = mode === "signup";
+        $("authTitle").textContent = isSignup ? "Crie sua conta" : "Acesse sua conta";
+        $("authDescription").textContent = isSignup
+          ? "Cadastre seu acesso para manter suas tarefas salvas e sincronizadas."
+          : "Entre para acessar suas tarefas sincronizadas na nuvem.";
+        $("authSubmit").textContent = isSignup ? "Criar conta" : "Entrar";
+        $("authSwitch").innerHTML = isSignup
+          ? 'Já tem uma conta? <strong>Entrar</strong>'
+          : 'Ainda não tem conta? <strong>Criar conta</strong>';
+        $("authPassword").setAttribute("autocomplete", isSignup ? "new-password" : "current-password");
+        setAuthMessage("");
+      }
+
+      async function handleSignedIn(user) {
+        if (!user) return;
+        if (currentUser && currentUser.id === user.id && cloudReady) return;
+        if (cloudLoadingUserId === user.id) return;
+        cloudLoadingUserId = user.id;
+
+        currentUser = user;
+        cloudReady = false;
+        setCloudState("syncing", "Carregando nuvem...");
+
+        const { data, error } = await supabaseClient
+          .from("taskflow_data")
+          .select("tasks, updated_at")
+          .eq("user_id", user.id)
+          .maybeSingle();
+
+        if (error) {
+          console.error("Erro ao carregar tarefas:", error);
+          currentUser = null;
+          cloudLoadingUserId = null;
+          setCloudState("error", "Erro no banco de dados");
+          $("authGate").classList.remove("hidden");
+          setAuthMessage("Não foi possível acessar o banco de dados. Confira se executou o SQL de configuração no Supabase.", true);
+          return;
+        }
+
+        const localOwner = localStorage.getItem(STORAGE_OWNER_KEY);
+
+        if (data && Array.isArray(data.tasks)) {
+          tasks = data.tasks;
+          lastCloudUpdatedAt = data.updated_at || null;
+        } else {
+          // Migra os dados locais na primeira entrada. Não mistura dados de contas diferentes.
+          if (localOwner && localOwner !== user.id) {
+            tasks = initialTasks.map(task => ({ ...task, id: makeId(), createdAt: Date.now() }));
+          }
+          const initialUpdatedAt = new Date().toISOString();
+          const { data: initialData, error: saveError } = await supabaseClient
+            .from("taskflow_data")
+            .upsert({
+              user_id: user.id,
+              tasks,
+              updated_at: initialUpdatedAt
+            }, { onConflict: "user_id" })
+            .select("updated_at")
+            .single();
+
+          if (saveError) {
+            console.error("Erro ao iniciar os dados na nuvem:", saveError);
+            currentUser = null;
+            cloudLoadingUserId = null;
+            setCloudState("error", "Falha ao preparar a nuvem");
+            $("authGate").classList.remove("hidden");
+            setAuthMessage("A conta entrou, mas não foi possível gravar os dados. Verifique as permissões e as políticas RLS no Supabase.", true);
+            return;
+          }
+          lastCloudUpdatedAt = initialData?.updated_at || initialUpdatedAt;
+        }
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+        localStorage.setItem(STORAGE_OWNER_KEY, user.id);
+        cloudReady = true;
+        cloudLoadingUserId = null;
+        $("authGate").classList.add("hidden");
+        setCloudState("saved", "Salvo na nuvem");
+        render();
+      }
+
+      async function checkCloudUpdates() {
+        if (!cloudReady || !currentUser || cloudSaveBusy || cloudSaveTimer !== null) return;
+
+        const { data, error } = await supabaseClient
+          .from("taskflow_data")
+          .select("tasks, updated_at")
+          .eq("user_id", currentUser.id)
+          .maybeSingle();
+
+        if (error || !data || !data.updated_at) return;
+
+        const remoteTime = Date.parse(data.updated_at);
+        const localTime = lastCloudUpdatedAt ? Date.parse(lastCloudUpdatedAt) : 0;
+
+        if (remoteTime > localTime && Array.isArray(data.tasks)) {
+          tasks = data.tasks;
+          lastCloudUpdatedAt = data.updated_at;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+          render();
+          setCloudState("saved", "Sincronizado");
+          showToast("Tarefas atualizadas de outro dispositivo.");
+        }
+      }
+
+      async function initializeCloud() {
+        try {
+          const response = await fetch("/api/config", { cache: "no-store" });
+          if (!response.ok) throw new Error("Configuração do Supabase não encontrada.");
+          const config = await response.json();
+
+          if (!config.supabaseUrl || !config.supabaseAnonKey) {
+            throw new Error("Configure SUPABASE_URL e SUPABASE_ANON_KEY no Vercel.");
+          }
+          if (!window.supabase || !window.supabase.createClient) {
+            throw new Error("Não foi possível carregar o cliente do Supabase. Verifique sua conexão.");
+          }
+
+          supabaseClient = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
+
+          supabaseClient.auth.onAuthStateChange((event, session) => {
+            if (event === "SIGNED_IN" && session?.user) {
+              setTimeout(() => handleSignedIn(session.user), 0);
+            }
+            if (event === "SIGNED_OUT") {
+              currentUser = null;
+              cloudReady = false;
+              setCloudState("", "Desconectado");
+              $("authGate").classList.remove("hidden");
+              setAuthMode("login");
+            }
+          });
+
+          const { data, error } = await supabaseClient.auth.getSession();
+          if (error) throw error;
+          if (data.session?.user) {
+            await handleSignedIn(data.session.user);
+          } else {
+            $("authGate").classList.remove("hidden");
+            setCloudState("", "Aguardando acesso");
+          }
+        } catch (error) {
+          console.error("Falha ao iniciar o TaskFlow Cloud:", error);
+          $("authGate").classList.remove("hidden");
+          setAuthMessage(error.message || "Não foi possível conectar à nuvem. Confira a configuração do projeto.", true);
+          setCloudState("error", "Nuvem não configurada");
+          $("authSubmit").disabled = true;
+        }
+      }
+
+      function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+        })[char]);
+      }
+
+      function formatDate(dateString) {
+        if (!dateString) return "";
+        const date = new Date(dateString + "T00:00:00");
+        if (Number.isNaN(date.getTime())) return "";
+        return date.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
+      }
+
+      function isOverdue(task) {
+        if (!task.dueDate || task.status === "done") return false;
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        return new Date(task.dueDate + "T00:00:00") < today;
+      }
+
+      function showToast(message) {
+        const toast = $("toast");
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2500);
+      }
+
+      function updateStats() {
+        $("countTotal").textContent = tasks.length;
+        $("countTodo").textContent = tasks.filter(t => t.status === "todo").length;
+        $("countProgress").textContent = tasks.filter(t => t.status === "progress").length;
+        $("countDone").textContent = tasks.filter(t => t.status === "done").length;
+      }
+
+      function getVisibleTasks() {
+        const term = $("searchInput").value.trim().toLocaleLowerCase("pt-BR");
+        let list = tasks.filter(task => {
+          const matchesFilter = activeFilter === "all" || task.status === activeFilter;
+          const haystack = [task.title, task.description, task.category, task.recurrence].join(" ").toLocaleLowerCase("pt-BR");
+          return matchesFilter && (!term || haystack.includes(term));
+        });
+
+        const sort = $("sortSelect").value;
+        if (sort === "due") {
+          list.sort((a, b) => {
+            if (!a.dueDate && !b.dueDate) return (b.createdAt || 0) - (a.createdAt || 0);
+            if (!a.dueDate) return 1;
+            if (!b.dueDate) return -1;
+            return a.dueDate.localeCompare(b.dueDate);
+          });
+        } else if (sort === "priority") {
+          const rank = { high: 0, medium: 1, low: 2 };
+          list.sort((a, b) => (rank[a.priority] ?? 1) - (rank[b.priority] ?? 1));
+        } else if (sort === "alpha") {
+          list.sort((a, b) => a.title.localeCompare(b.title, "pt-BR"));
+        } else {
+          list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        }
+        return list;
+      }
+
+      function render() {
+        updateStats();
+        const list = getVisibleTasks();
+        $("resultCount").textContent = `${list.length} ${list.length === 1 ? "tarefa exibida" : "tarefas exibidas"}`;
+
+        const titles = {
+          all: ["Todas as tarefas", "Visualize e gerencie suas atividades em um só lugar."],
+          todo: ["Tarefas a fazer", "Atividades que ainda precisam ser iniciadas."],
+          progress: ["Em andamento", "Atividades que já foram iniciadas."],
+          done: ["Tarefas concluídas", "Atividades finalizadas."]
+        };
+        $("listTitle").textContent = titles[activeFilter][0];
+        $("listHint").textContent = titles[activeFilter][1];
+
+        if (!list.length) {
+          const hasSearch = $("searchInput").value.trim();
+          taskList.innerHTML = `<div class="empty"><div class="empty-icon">${hasSearch ? "⌕" : "✓"}</div><strong>${hasSearch ? "Nenhuma tarefa encontrada" : "Tudo limpo por aqui"}</strong><span>${hasSearch ? "Tente outro termo de busca." : "Adicione uma tarefa ou selecione outro filtro."}</span></div>`;
+          return;
+        }
+
+        taskList.innerHTML = list.map(task => {
+          const status = statuses[task.status] || statuses.todo;
+          const priority = priorities[task.priority] || priorities.medium;
+          const due = task.dueDate ? `<span class="tag ${isOverdue(task) ? "overdue" : ""}">${isOverdue(task) ? "⚠ Atrasada · " : "◷ "}${formatDate(task.dueDate)}</span>` : "";
+          const recurrence = task.recurrence ? `<span class="tag">↻ ${escapeHTML(task.recurrence)}</span>` : "";
+          const category = task.category ? `<span class="tag">${escapeHTML(task.category)}</span>` : "";
+          const description = task.description ? `<div class="task-description">${escapeHTML(task.description)}</div>` : "";
+          return `
+            <article class="task-row ${task.status === "done" ? "is-done" : ""}" data-id="${escapeHTML(task.id)}">
+              <input class="check" type="checkbox" aria-label="Marcar ${escapeHTML(task.title)} como concluída" data-action="toggle" ${task.status === "done" ? "checked" : ""}>
+              <div class="task-main">
+                <div class="task-title-line"><span class="task-title">${escapeHTML(task.title)}</span><span class="tag ${priority.className}">${priority.label}</span></div>
+                ${description}
+                <div class="task-meta">${category}${due}${recurrence}</div>
+              </div>
+              <div class="task-controls">
+                <select class="status-select ${status.className}" data-action="status" aria-label="Status da tarefa">
+                  <option value="todo" ${task.status === "todo" ? "selected" : ""}>A fazer</option>
+                  <option value="progress" ${task.status === "progress" ? "selected" : ""}>Em andamento</option>
+                  <option value="done" ${task.status === "done" ? "selected" : ""}>Concluída</option>
+                </select>
+                <button class="icon-btn" data-action="edit" title="Editar tarefa" aria-label="Editar">✎</button>
+                <button class="icon-btn delete" data-action="delete" title="Excluir tarefa" aria-label="Excluir">⌫</button>
+              </div>
+            </article>`;
+        }).join("");
+      }
+
+      function openModal(task = null) {
+        form.reset();
+        $("taskId").value = task?.id || "";
+        $("modalTitle").textContent = task ? "Editar tarefa" : "Nova tarefa";
+        $("saveTaskBtn").textContent = task ? "Salvar alterações" : "Salvar tarefa";
+        $("taskTitle").value = task?.title || "";
+        $("taskDescription").value = task?.description || "";
+        $("taskStatus").value = task?.status || "todo";
+        $("taskPriority").value = task?.priority || "medium";
+        $("taskCategory").value = task?.category || "";
+        $("taskDue").value = task?.dueDate || "";
+        $("taskRecurrence").value = task?.recurrence || "";
+        modalBackdrop.classList.add("open");
+        setTimeout(() => $("taskTitle").focus(), 50);
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove("open");
+      }
+
+      function saveTask(event) {
+        event.preventDefault();
+        const title = $("taskTitle").value.trim();
+        if (!title) {
+          $("taskTitle").focus();
+          return;
+        }
+        const id = $("taskId").value;
+        const existing = tasks.find(t => t.id === id);
+        const recurrence = $("taskRecurrence").value;
+        const selectedDueDate = $("taskDue").value;
+        const dueDate = selectedDueDate || (recurrence
+          ? getNextOccurrenceDate(recurrence, toDateInputValue(new Date()), true)
+          : "");
+        const oldSeriesId = existing?.seriesId || (existing?.recurrence && existing.recurrence !== "Personalizada" ? existing.id : null);
+        const task = {
+          id: id || makeId(),
+          title,
+          description: $("taskDescription").value.trim(),
+          status: $("taskStatus").value,
+          priority: $("taskPriority").value,
+          category: $("taskCategory").value.trim(),
+          dueDate,
+          recurrence,
+          seriesId: recurrence && recurrence !== "Personalizada" ? (existing?.seriesId || existing?.id || id || null) : null,
+          createdAt: existing?.createdAt || Date.now(),
+          updatedAt: Date.now()
+        };
+        if (!task.seriesId && recurrence && recurrence !== "Personalizada") task.seriesId = task.id;
+
+        if (existing) {
+          tasks = tasks.map(t => t.id === id ? task : t);
+
+          if (oldSeriesId && !task.seriesId) {
+            // Ao retirar a automação, cancela as próximas ocorrências ainda abertas.
+            tasks = tasks
+              .filter(t => t.id === id || t.seriesId !== oldSeriesId || t.status === "done")
+              .map(t => t.seriesId === oldSeriesId ? { ...t, seriesId: null, recurrence: "" } : t);
+          } else if (task.seriesId) {
+            // Atualiza os dados das ocorrências abertas da mesma rotina.
+            tasks = tasks.map(t => {
+              if (t.seriesId !== task.seriesId || t.id === task.id || t.status === "done") return t;
+              return {
+                ...t,
+                title: task.title,
+                description: task.description,
+                priority: task.priority,
+                category: task.category,
+                recurrence: task.recurrence
+              };
+            });
+          }
+          showToast("Tarefa atualizada com sucesso.");
+        } else {
+          tasks.unshift(task);
+          showToast(recurrence && recurrence !== "Personalizada" ? "Repetição automática programada." : "Tarefa adicionada com sucesso.");
+        }
+        persist();
+        closeModal();
+        render();
+      }
+
+      function updateStatus(id, status) {
+        const current = tasks.find(task => task.id === id);
+        if (!current) return;
+
+        tasks = tasks.map(task => task.id === id
+          ? {
+              ...task,
+              status,
+              updatedAt: Date.now(),
+              seriesId: task.seriesId || (
+                task.recurrence && task.recurrence !== "Personalizada" ? task.id : null
+              )
+            }
+          : task
+        );
+
+        persist();
+        render();
+        showToast(status === "done" ? "Tarefa concluída!" : "Status atualizado.");
+      }
+
+      function deleteTask(id) {
+        const task = tasks.find(t => t.id === id);
+        if (!task) return;
+
+        if (task.seriesId || (task.recurrence && task.recurrence !== "Personalizada")) {
+          const seriesId = task.seriesId || task.id;
+          if (!confirm(`"${task.title}" é uma tarefa recorrente. Deseja excluir a rotina inteira e todas as suas ocorrências?`)) return;
+          tasks = tasks.filter(t => t.seriesId !== seriesId && t.id !== seriesId);
+          showToast("Rotina recorrente excluída.");
+        } else {
+          if (!confirm(`Deseja realmente excluir a tarefa "${task.title}"?`)) return;
+          tasks = tasks.filter(t => t.id !== id);
+          showToast("Tarefa excluída.");
+        }
+
+        persist();
+        render();
+      }
+
+      function setFilter(filter) {
+        activeFilter = filter;
+        document.querySelectorAll("[data-filter]").forEach(btn => btn.classList.toggle("active", btn.dataset.filter === filter));
+        document.querySelectorAll("[data-nav]").forEach(btn => btn.classList.toggle("active", btn.dataset.nav === filter));
+        render();
+      }
+
+      function exportTasks() {
+        const blob = new Blob([JSON.stringify(tasks, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `taskflow-backup-${new Date().toISOString().slice(0,10)}.json`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        showToast("Cópia das tarefas exportada.");
+      }
+
+      $("addBtn").addEventListener("click", () => openModal());
+      $("addBtnTop").addEventListener("click", () => openModal());
+      $("closeModal").addEventListener("click", closeModal);
+      $("cancelModal").addEventListener("click", closeModal);
+      modalBackdrop.addEventListener("click", event => { if (event.target === modalBackdrop) closeModal(); });
+      document.addEventListener("keydown", event => { if (event.key === "Escape") closeModal(); });
+      form.addEventListener("submit", saveTask);
+      $("searchInput").addEventListener("input", render);
+      $("sortSelect").addEventListener("change", render);
+      $("exportBtn").addEventListener("click", exportTasks);
+
+      document.querySelectorAll("[data-filter]").forEach(btn => btn.addEventListener("click", () => setFilter(btn.dataset.filter)));
+      document.querySelectorAll("[data-nav]").forEach(btn => btn.addEventListener("click", () => setFilter(btn.dataset.nav)));
+
+      taskList.addEventListener("change", event => {
+        const row = event.target.closest(".task-row");
+        if (!row) return;
+        const id = row.dataset.id;
+        if (event.target.dataset.action === "status") updateStatus(id, event.target.value);
+        if (event.target.dataset.action === "toggle") updateStatus(id, event.target.checked ? "done" : "todo");
+      });
+
+      taskList.addEventListener("click", event => {
+        const button = event.target.closest("[data-action]");
+        if (!button) return;
+        const row = button.closest(".task-row");
+        if (!row) return;
+        const task = tasks.find(t => t.id === row.dataset.id);
+        if (!task) return;
+        if (button.dataset.action === "edit") openModal(task);
+        if (button.dataset.action === "delete") deleteTask(task.id);
+      });
+
+      $("clearDoneBtn").addEventListener("click", () => {
+        const doneCount = tasks.filter(t => t.status === "done").length;
+        if (!doneCount) {
+          showToast("Não há tarefas concluídas para remover.");
+          return;
+        }
+        if (!confirm(`Remover ${doneCount} ${doneCount === 1 ? "tarefa concluída" : "tarefas concluídas"}?`)) return;
+        tasks = tasks.filter(t => t.status !== "done");
+        persist();
+        render();
+        showToast("Tarefas concluídas removidas.");
+      });
+
+      $("authSwitch").addEventListener("click", () => setAuthMode(authMode === "login" ? "signup" : "login"));
+
+      $("authForm").addEventListener("submit", async event => {
+        event.preventDefault();
+        if (!supabaseClient) {
+          setAuthMessage("A conexão com a nuvem ainda não está configurada.", true);
+          return;
+        }
+
+        const email = $("authEmail").value.trim();
+        const password = $("authPassword").value;
+        const submit = $("authSubmit");
+        submit.disabled = true;
+        submit.textContent = authMode === "signup" ? "Criando conta..." : "Entrando...";
+        setAuthMessage("");
+
+        try {
+          if (authMode === "signup") {
+            const { data, error } = await supabaseClient.auth.signUp({
+              email,
+              password,
+              options: { emailRedirectTo: window.location.origin }
+            });
+            if (error) throw error;
+
+            if (data.session?.user) {
+              await handleSignedIn(data.session.user);
+            } else {
+              setAuthMessage("Conta criada! Confira seu e-mail para confirmar o cadastro e depois entre no TaskFlow.");
+            }
+          } else {
+            const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+            if (error) throw error;
+            await handleSignedIn(data.user);
+          }
+        } catch (error) {
+          setAuthMessage(error.message || "Não foi possível autenticar. Tente novamente.", true);
+        } finally {
+          submit.disabled = false;
+          submit.textContent = authMode === "signup" ? "Criar conta" : "Entrar";
+        }
+      });
+
+      $("logoutBtn").addEventListener("click", async () => {
+        if (!supabaseClient) return;
+        const { error } = await supabaseClient.auth.signOut();
+        if (error) showToast("Não foi possível sair da conta.");
+      });
+
+      $("importInput").addEventListener("change", async event => {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        try {
+          const imported = JSON.parse(await file.text());
+          if (!Array.isArray(imported) || imported.some(item => !item || typeof item.title !== "string")) {
+            throw new Error("Formato de backup inválido.");
+          }
+          tasks = imported.map(item => ({
+            ...item,
+            id: item.id || makeId(),
+            status: statuses[item.status] ? item.status : "todo",
+            priority: priorities[item.priority] ? item.priority : "medium"
+          }));
+          normalizeRecurringTasks();
+          generateDueRecurringOccurrences();
+          persist();
+          render();
+          showToast("Backup importado e enviado para a nuvem.");
+        } catch (error) {
+          showToast(error.message || "Não foi possível importar o backup.");
+        } finally {
+          event.target.value = "";
+        }
+      });
+
+      const now = new Date();
+      $("todayLabel").textContent = now.toLocaleDateString("pt-BR", { weekday: "long" }).toLocaleUpperCase("pt-BR");
+      $("todayDate").textContent = now.toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" });
+
+      normalizeRecurringTasks();
+      generateDueRecurringOccurrences();
+      persist();
+      render();
+
+      // Verifica a agenda periodicamente para gerar tarefas quando virar o dia.
+      setInterval(() => {
+        if (generateDueRecurringOccurrences()) {
+          persist();
+          render();
+          showToast("Novas tarefas recorrentes foram adicionadas.");
+        }
+      }, 60 * 1000);
+
+      initializeCloud();
+      setInterval(checkCloudUpdates, 20000);
+      window.addEventListener("focus", checkCloudUpdates);
+    })();
+  </script>
+</body>
+</html>
