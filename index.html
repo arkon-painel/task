@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#151f38">
-  <meta name="description" content="Organize tarefas, acompanhe prazos e programe atividades recorrentes com o TaskFlow.">
-  <title>TaskFlow Cloud — Gestão de tarefas</title>
+  <meta name="description" content="Organize tarefas, acompanhe prazos e programe atividades recorrentes com o Arkon Tarefas.">
+  <title>Arkon Tarefas — Gestão de tarefas na nuvem</title>
   <style>
     :root {
       --bg: #f4f6fa;
@@ -594,19 +594,322 @@
       .logout-btn { margin-left: auto; }
     }
 
-  </style>
+  
+    /* Arkon Tarefas — refinamento visual e motion */
+    :root {
+      --primary-2: #7d6bff;
+      --accent: #8fd3ff;
+      --glass: rgba(255,255,255,.76);
+      --glass-line: rgba(255,255,255,.46);
+      --card-shadow: 0 18px 48px rgba(25, 37, 66, .10);
+      --card-shadow-soft: 0 8px 24px rgba(25, 37, 66, .07);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      width: 28rem;
+      height: 28rem;
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(30px);
+      opacity: .42;
+      animation: orbFloat 18s ease-in-out infinite alternate;
+    }
+    body::before {
+      top: -8rem;
+      right: -7rem;
+      background: radial-gradient(circle, rgba(107,127,255,.33) 0%, rgba(107,127,255,0) 70%);
+    }
+    body::after {
+      left: -10rem;
+      bottom: -12rem;
+      background: radial-gradient(circle, rgba(102,227,255,.22) 0%, rgba(102,227,255,0) 72%);
+      animation-duration: 22s;
+      animation-direction: alternate-reverse;
+    }
+
+    .app, .auth-gate { position: relative; z-index: 1; }
+
+    .main > * {
+      animation: revealUp .65s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .main > *:nth-child(2) { animation-delay: .05s; }
+    .main > *:nth-child(3) { animation-delay: .10s; }
+    .main > *:nth-child(4) { animation-delay: .15s; }
+
+    .auth-card {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.97), rgba(251,252,255,.96)),
+        radial-gradient(circle at top right, rgba(125,107,255,.16), transparent 28%);
+      box-shadow: 0 30px 90px rgba(8,16,36,.30);
+      animation: revealScale .7s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .auth-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.34) 18%, transparent 36%);
+      transform: translateX(-120%);
+      animation: sweep 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .sidebar::before {
+      content: "";
+      position: absolute;
+      top: 110px;
+      left: 16px;
+      right: 16px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);
+      opacity: .8;
+    }
+
+    .content-card,
+    .stat,
+    .welcome,
+    .task-row,
+    .modal,
+    .auth-card {
+      backdrop-filter: blur(14px);
+    }
+
+    .content-card {
+      background: linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,255,255,.95));
+      border: 1px solid rgba(230,236,247,.95);
+      box-shadow: var(--card-shadow);
+    }
+
+    .welcome {
+      overflow: hidden;
+      animation: revealUp .72s cubic-bezier(.2,.8,.2,1) both, panelFloat 6s ease-in-out infinite;
+      border: 1px solid rgba(255,255,255,.16);
+    }
+    .welcome .welcome-title,
+    .welcome .welcome-text,
+    .welcome .welcome-date {
+      position: relative;
+      z-index: 2;
+    }
+
+    .stat {
+      background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.98));
+      box-shadow: var(--card-shadow-soft);
+      transform-origin: center bottom;
+      animation: revealUp .55s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .stat:nth-child(1) { animation-delay: .08s; }
+    .stat:nth-child(2) { animation-delay: .14s; }
+    .stat:nth-child(3) { animation-delay: .20s; }
+    .stat:nth-child(4) { animation-delay: .26s; }
+
+    .brand-mark,
+    .stat-icon,
+    .empty-icon {
+      position: relative;
+      overflow: hidden;
+    }
+    .brand-mark::after,
+    .stat-icon::after,
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 18%, rgba(255,255,255,.38) 38%, transparent 58%);
+      transform: translateX(-125%);
+      animation: sweep 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .btn,
+    .nav-btn,
+    .filter-btn,
+    .icon-btn,
+    .status-select,
+    .field input,
+    .field select,
+    .field textarea,
+    .auth-field input,
+    .task-row,
+    .stat,
+    .content-card {
+      transition:
+        transform .22s cubic-bezier(.2,.8,.2,1),
+        box-shadow .22s cubic-bezier(.2,.8,.2,1),
+        border-color .22s ease,
+        background-color .22s ease,
+        color .22s ease,
+        opacity .22s ease;
+    }
+
+    .btn:hover,
+    .icon-btn:hover,
+    .nav-btn:hover,
+    .filter-btn:hover,
+    .stat:hover,
+    .task-row:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #5f73ff 0%, #7a63ff 48%, #4b5ee6 100%);
+      background-size: 180% 180%;
+      animation: gradientShift 8s ease infinite;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 12px 26px rgba(95,115,255,.30);
+    }
+
+    .search,
+    .sort-select,
+    .field input,
+    .field select,
+    .field textarea,
+    .auth-field input {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus,
+    .auth-field input:focus,
+    .search:focus,
+    .sort-select:focus {
+      transform: translateY(-1px);
+    }
+
+    .task-row {
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.96), rgba(253,254,255,.98));
+      animation: revealUp .45s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .task-row:nth-child(1) { animation-delay: .02s; }
+    .task-row:nth-child(2) { animation-delay: .05s; }
+    .task-row:nth-child(3) { animation-delay: .08s; }
+    .task-row:nth-child(4) { animation-delay: .11s; }
+    .task-row:nth-child(5) { animation-delay: .14s; }
+    .task-row::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(98,114,255,.45), transparent);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform .26s ease;
+    }
+    .task-row:hover::after { transform: scaleX(1); }
+
+    .check {
+      transition: transform .18s ease, border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+    }
+    .check:hover { transform: scale(1.05); }
+    .check:checked { box-shadow: 0 8px 18px rgba(21,150,106,.22); }
+
+    .modal {
+      background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(251,252,255,.98));
+      box-shadow: 0 34px 90px rgba(7,15,34,.26);
+    }
+
+    .toast.show {
+      animation: toastIn .32s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate3d(0,0,0) scale(1); }
+      100% { transform: translate3d(1.5rem,-1.2rem,0) scale(1.08); }
+    }
+    @keyframes revealUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes revealScale {
+      from { opacity: 0; transform: translateY(16px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes sweep {
+      0% { transform: translateX(-130%); }
+      48%, 100% { transform: translateX(145%); }
+    }
+    @keyframes panelFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 650px) {
+      body::before, body::after { width: 18rem; height: 18rem; }
+      .btn-primary::after, .brand-mark::after, .stat-icon::after { animation-duration: 7s; }
+      .main > * { animation-duration: .45s; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body::before,
+      body::after,
+      .auth-card::before,
+      .brand-mark::after,
+      .stat-icon::after,
+      .btn-primary::after {
+        animation: none !important;
+      }
+    }
+
+  
+/* Arkon design system — 2026 */
+:root{--bg:#f5f6fa;--surface:#fff;--text:#182236;--muted:#647087;--line:#e2e7ef;--primary:#5355dc;--primary-dark:#4245bd;--nav:#131c30;--nav-muted:#aebad1;--blue-bg:#eceeff;--green:#087f5b;--amber:#965c0b;--red:#be4051}
+body{background:#f5f6fa;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px}
+body::before,body::after{display:none}
+.app{position:relative;z-index:1;min-height:100vh}.auth-gate{position:fixed;inset:0;z-index:100;background:#e9edf6;overflow:auto;display:flex;align-items:center;justify-content:center;padding:32px;transition:opacity .3s ease;opacity:1}.auth-gate.hidden{display:none}
+.auth-shell{width:min(100%,1050px);display:grid;grid-template-columns:1.12fr 1fr;min-height:630px;border-radius:28px;overflow:hidden;box-shadow:0 30px 95px #27365c22;background:#fff;animation:revealScale .55s cubic-bezier(.2,.8,.2,1) both}
+.auth-intro{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:38px 40px 28px;background:radial-gradient(ellipse at 100% 10%,#5350b0 0%,transparent 52%),linear-gradient(155deg,#161d39,#23295b 70%,#353482);color:#fff;isolation:isolate}
+.auth-intro:before{content:"";position:absolute;z-index:-1;width:420px;height:420px;border:1px solid #ffffff1a;border-radius:50%;right:-200px;top:70px;box-shadow:0 0 0 35px #ffffff09,0 0 0 75px #ffffff07,0 0 0 115px #ffffff05;animation:orbFloat 14s ease-in-out infinite alternate}
+.intro-label{font-size:10px;letter-spacing:2px;font-weight:750;color:#d8dcff;display:flex;align-items:center;gap:9px}.intro-dot{width:8px;height:8px;border-radius:50%;background:#a5b4fc;box-shadow:0 0 0 5px #a5b4fc22}.intro-copy{margin:53px 0 26px;animation:revealUp .7s .1s both}.intro-index{font-size:10px;letter-spacing:1.7px;color:#b9c2fc;font-weight:700;margin-bottom:14px}.intro-copy h2{font-size:clamp(37px,5vw,59px);line-height:1.04;letter-spacing:-2.8px;margin:0;font-weight:780}.intro-copy em{font-style:normal;color:#b9bfff}.intro-copy p{font-size:14px;line-height:1.65;color:#cbd2ed;max-width:300px;margin:18px 0 0}
+.intro-preview{border:1px solid #ffffff24;background:#ffffff0b;backdrop-filter:blur(8px);border-radius:16px;padding:16px;animation:revealUp .7s .2s both;max-width:355px}.preview-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;margin-bottom:15px}.preview-live{color:#a5e7c8;font-size:10px}.preview-line{display:flex;align-items:center;gap:9px;margin:8px 0;background:#ffffff0c;border:1px solid #ffffff10;padding:10px;border-radius:10px;font-size:11px;font-weight:650}.preview-line small{display:block;color:#b4bddd;font-weight:400;font-size:9px;margin-top:3px}.preview-line b{margin-left:auto;font-size:9px;color:#a7edca;background:#72dda420;padding:5px 7px;border-radius:5px;white-space:nowrap}.preview-line b.preview-pending{color:#ffe0a5;background:#ffda8a19}.preview-check,.preview-clock{display:grid;place-items:center;border-radius:8px;width:25px;height:25px;background:#77e2b320;color:#bcf5d7;font-size:15px}.preview-clock{background:#ffe0a51a;color:#ffe0a5}.preview-meter{height:4px;background:#ffffff1c;border-radius:8px;margin-top:14px;overflow:hidden}.preview-meter i{display:block;width:67%;height:100%;border-radius:8px;background:#b6b9ff;animation:meterIn 1s .35s both}.intro-footer{margin-top:auto;padding-top:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px;font-size:9px;letter-spacing:1px;color:#d8dcff}.intro-footer span{letter-spacing:0;color:#b9c1df}
+.auth-card{align-self:center;width:100%;border:0;border-radius:0;background:#fff;box-shadow:none;padding:40px 48px;animation:revealUp .6s .12s both;overflow:visible}.auth-card::before{display:none}.auth-brand{margin-bottom:32px}.brand-mark{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#7477f3,#4d46ce);box-shadow:0 7px 17px #5658df35}.brand-mark svg{width:27px;height:27px}.brand-name{font-size:19px;font-weight:800;letter-spacing:-.7px}.brand-sub{font-size:9px;letter-spacing:1.3px}.auth-kicker{color:#5555cf;font-size:10px}.auth-card h1{font-size:32px;line-height:1.15;letter-spacing:-1.2px}.auth-description{font-size:14px;color:#647087;line-height:1.65;margin-bottom:25px}.auth-field label,.field label{font-size:12px;color:#34435b;font-weight:700}.auth-field input{height:48px;font-size:14px;border-radius:10px;border-color:#dce2eb;background:#fbfcfe}.password-wrap{position:relative}.password-wrap input{padding-right:78px}.password-toggle{position:absolute;right:7px;top:6px;bottom:6px;border:0;background:transparent;color:#5355bc;font-size:11px;font-weight:700;padding:0 8px;border-radius:7px}.password-toggle:hover{background:#eeefff}.auth-submit{height:48px;font-size:14px;background:#5355dc;box-shadow:0 8px 18px #5355dc30;transition:transform .18s,background .18s,box-shadow .18s}.auth-submit:hover{background:#4446c5}.auth-submit:disabled{cursor:not-allowed}.auth-switch,.auth-message{font-size:12px}.auth-security{font-size:11px;color:#69768a}.auth-switch strong{color:#5355c9}
+.sidebar{width:248px;flex-basis:248px;padding:29px 17px;background:linear-gradient(180deg,#161e33,#101827);gap:38px}.sidebar::before{display:none}.nav-label{font-size:10px;color:#97a4be}.nav-btn{min-height:47px;font-size:13px}.nav-btn.active{background:#5458d32b;box-shadow:inset 3px 0 #a4a8ff}.nav-icon{display:grid;place-items:center;width:22px}.nav-icon svg{width:18px;height:18px}.side-bottom{font-size:12px}.local-pill{font-size:11px}.main{padding:35px clamp(24px,3vw,54px) 52px;max-width:1600px}.topbar{flex-wrap:wrap;gap:17px;margin-bottom:24px}h1{font-size:34px;letter-spacing:-1.3px}.eyebrow{font-size:10px}.subtitle{font-size:13px;line-height:1.55;color:#647087}.top-actions{flex-wrap:wrap;gap:8px}.btn{font-size:12px;min-height:39px;border-radius:9px;padding:10px 13px;box-shadow:none}.btn-primary{background:#5355dc;animation:none;box-shadow:0 5px 12px #5355dc23}.btn-primary:hover{background:#4648c4}.btn-primary::after,.brand-mark::after,.stat-icon::after{display:none}.btn:active,.icon-btn:active,.filter-btn:active{transform:scale(.97)}.cloud-state{font-size:11px}.logout-btn{color:#536078}.welcome{background:linear-gradient(115deg,#27315c,#4a4ac0 70%,#6a68db);min-height:133px;padding:25px;gap:24px;animation:revealUp .55s .04s both;box-shadow:0 9px 24px #383e8c20}.welcome-title{font-size:20px;letter-spacing:-.4px}.welcome-text{font-size:13px;line-height:1.5;max-width:330px}.welcome-date{font-size:10px;min-width:100px}.welcome-date strong{font-size:13px}.hero-progress{width:clamp(150px,23%,240px);z-index:2;flex-shrink:0}.hero-progress-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#eef0ff;font-size:11px;font-weight:650}.hero-progress-top strong{font-size:21px;letter-spacing:-.7px;color:#fff}.hero-track{height:7px;background:#ffffff29;border-radius:10px;margin:8px 0;overflow:hidden}.hero-track>div{height:100%;background:#c4f5e3;border-radius:10px;width:0;transition:width .6s cubic-bezier(.2,.8,.2,1)}.hero-progress small{font-size:10px;color:#e0e3ff}.stat{padding:18px 15px;gap:12px;box-shadow:0 3px 12px #25355308;border-radius:14px;animation:revealUp .45s both}.stat-icon{width:44px;height:44px;flex-basis:44px}.stat-number{font-size:29px}.stat-label{font-size:10px;letter-spacing:.3px;color:#647087;white-space:normal;line-height:1.3}.content-card{border-radius:16px;box-shadow:0 6px 22px #25355309;background:#fff}.section-head{padding:22px 24px 16px}.section-title{font-size:18px}.section-hint{font-size:12px;color:#647087}.toolbar{padding:0 24px 17px}.filter-btn{font-size:12px;padding:8px 11px}.search,.sort-select{font-size:12px;height:39px;border-color:#e0e5ed;color:#4b5870}.search-wrap span svg{width:16px;height:16px;display:block}.search-wrap span{left:10px}.task-list{padding:0 24px 20px}.task-row{border-radius:12px;padding:15px 16px;gap:13px;animation:revealUp .26s both;background:#fff;box-shadow:none}.task-row.is-done{background:#f8fcfa}.task-title{font-size:14px;font-weight:750;color:#243147}.task-description{font-size:12px;color:#637086;line-height:1.5}.tag{font-size:10px;padding:4px 7px;color:#536078}.status-select{font-size:11px;padding:9px 23px 9px 9px;max-width:146px}.status-select.todo{color:#89560b}.status-select.progress{color:#6544af}.status-select.done{color:#087554}.icon-btn{width:35px;height:35px;color:#6e7b91}.icon-btn svg{width:17px;height:17px}.check{width:21px;height:21px}.footer-line,.footer-line button{font-size:11px;color:#647087}.modal{border-radius:18px;max-width:550px;background:#fff}.modal-head h2{font-size:21px}.modal-head p{font-size:12px}.field input,.field select,.field textarea{font-size:13px;padding:11px 12px}.modal-backdrop{display:flex;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility .22s ease}.modal-backdrop.open{opacity:1;visibility:visible;pointer-events:auto}.modal-backdrop .modal{transform:translateY(12px) scale(.98);transition:transform .22s cubic-bezier(.2,.8,.2,1);animation:none}.modal-backdrop.open .modal{transform:translateY(0) scale(1)}.toast{font-size:12px}.empty strong{font-size:15px}.empty span{font-size:12px}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,label.import-label:focus-visible{outline:2px solid #696bf0;outline-offset:3px}
+@keyframes meterIn{from{width:0}to{width:67%}}
+@media(max-width:1100px){.sidebar{width:218px;flex-basis:218px}.welcome-date{display:none}.stat{padding:14px 12px}.stat-icon{width:36px;height:36px;flex-basis:36px}.stat-number{font-size:25px}.auth-card{padding:34px 34px}}
+@media(max-width:760px){.auth-gate{padding:16px;align-items:center}.auth-shell{grid-template-columns:1fr;min-height:0;max-width:460px;border-radius:20px}.auth-intro{display:none}.auth-card{padding:29px 26px}.auth-card h1{font-size:28px}.auth-brand{margin-bottom:25px}.auth-description{font-size:13px}.hero-progress{width:100%}.welcome{flex-wrap:wrap;gap:13px}.welcome-title{font-size:18px}.main{padding:23px 16px 32px}.sidebar{width:100%;height:auto;padding:15px;position:relative;gap:12px}.app{display:block}.sidebar nav,.side-bottom{display:none}.topbar{display:block}.top-actions{margin-top:16px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.section-head{padding:16px 14px 12px}.toolbar{padding:0 14px 13px}.task-list{padding:0 12px 14px}.task-row{padding:12px;grid-template-columns:22px minmax(0,1fr)}.task-controls{grid-column:2;flex-wrap:wrap}.filters{width:100%;overflow-x:auto;flex-wrap:nowrap}.filter-btn{white-space:nowrap;font-size:11px}.tools-right{width:100%}.search-wrap{flex:1}.search{width:100%}.footer-line{padding:13px 14px}.stat-label{font-size:9px}.stat-number{font-size:24px}}
+@media(max-height:760px) and (min-width:761px){.auth-gate{padding:20px}.auth-shell{min-height:570px}.auth-intro{padding:28px 34px 23px}.intro-copy{margin:30px 0 20px}.intro-copy h2{font-size:49px}.auth-card{padding-top:24px;padding-bottom:24px}}
+@media(max-height:630px){.auth-gate{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+</style>
 </head>
 <body>
 
   <div class="auth-gate" id="authGate">
-    <div class="auth-card">
+    <div class="auth-shell"><section class="auth-intro" aria-label="Apresentação do Arkon Tarefas">
+      <div class="intro-label"><span class="intro-dot"></span> ARKON / WORKSPACE</div>
+      <div class="intro-copy"><div class="intro-index">01 / PRODUTIVIDADE</div><h2>Organize.<br>Priorize.<br><em>Realize.</em></h2><p>Seu trabalho, suas prioridades e suas rotinas em um único lugar.</p></div>
+      <div class="intro-preview" aria-hidden="true"><div class="preview-head"><span>Visão geral</span><span class="preview-live">● Em dia</span></div><div class="preview-line"><span class="preview-check">✓</span><span>Planejamento semanal<small>Rotina de trabalho</small></span><b>Feito</b></div><div class="preview-line"><span class="preview-clock">◷</span><span>Organizar entregas<small>Próximas atividades</small></span><b class="preview-pending">A fazer</b></div><div class="preview-meter"><i></i></div></div>
+      <div class="intro-footer">ARKON TAREFAS <span>Gestão de atividades na nuvem</span></div></section><div class="auth-card">
       <div class="auth-brand">
-        <div class="brand-mark">✓</div>
-        <div><div class="brand-name">TaskFlow</div><span class="brand-sub">GESTÃO DE ATIVIDADES</span></div>
+        <div class="brand-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 19 8-14 8 14M7.5 13h9" stroke-width="2.5"/><path d="m14.5 17 2.5 2.5 5-6" stroke-width="2.2"/></svg></div>
+        <div><div class="brand-name">Arkon Tarefas</div><span class="brand-sub">GESTÃO DE TAREFAS</span></div>
       </div>
       <div class="auth-kicker">SEU ESPAÇO DE TRABALHO</div>
       <h1 id="authTitle">Acesse sua conta</h1>
-      <p class="auth-description" id="authDescription">Entre para acessar suas tarefas sincronizadas na nuvem.</p>
+      <p class="auth-description" id="authDescription">Acesse seu espaço de trabalho e continue de onde parou.</p>
       <form id="authForm">
         <div class="auth-field">
           <label for="authEmail">E-mail</label>
@@ -614,30 +917,30 @@
         </div>
         <div class="auth-field">
           <label for="authPassword">Senha</label>
-          <input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="Mínimo de 6 caracteres" required>
+          <div class="password-wrap"><input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="Mínimo de 6 caracteres" required><button type="button" id="togglePassword" class="password-toggle" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></div>
         </div>
         <button class="auth-submit" id="authSubmit" type="submit">Entrar</button>
       </form>
       <button class="auth-switch" id="authSwitch" type="button">Ainda não tem conta? <strong>Criar conta</strong></button>
       <div class="auth-message" id="authMessage" role="status" aria-live="polite"></div>
       <div class="auth-security"><span>🔒</span> Seus dados são privados e vinculados à sua conta.</div>
-    </div>
+    </div></div>
   </div>
 
-  <div class="app">
+  <div class="app" inert>
     <aside class="sidebar">
       <div class="brand">
-        <div class="brand-mark">✓</div>
-        <div><div class="brand-name">TaskFlow</div><span class="brand-sub">GESTÃO DE ATIVIDADES</span></div>
+        <div class="brand-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 19 8-14 8 14M7.5 13h9" stroke-width="2.5"/><path d="m14.5 17 2.5 2.5 5-6" stroke-width="2.2"/></svg></div>
+        <div><div class="brand-name">Arkon Tarefas</div><span class="brand-sub">GESTÃO DE TAREFAS</span></div>
       </div>
 
       <nav>
-        <div class="nav-label">WORKSPACE</div>
+        <div class="nav-label">ESPAÇO DE TRABALHO</div>
         <div class="nav">
-          <button class="nav-btn active" data-nav="all"><span class="nav-icon">▦</span> Visão geral</button>
-          <button class="nav-btn" data-nav="todo"><span class="nav-icon">◷</span> A fazer</button>
-          <button class="nav-btn" data-nav="progress"><span class="nav-icon">◉</span> Em andamento</button>
-          <button class="nav-btn" data-nav="done"><span class="nav-icon">✓</span> Concluídas</button>
+          <button class="nav-btn active" data-nav="all"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span> Visão geral</button>
+          <button class="nav-btn" data-nav="todo"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span> A fazer</button>
+          <button class="nav-btn" data-nav="progress"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"/><path d="M12 7v5l4 2"/><path d="M3 8h.01M6 4.5h.01"/></svg></span> Em andamento</button>
+          <button class="nav-btn" data-nav="done"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span> Concluídas</button>
         </div>
       </nav>
 
@@ -651,8 +954,8 @@
       <header class="topbar">
         <div>
           <div class="eyebrow">CENTRAL DE ORGANIZAÇÃO</div>
-          <h1>Minhas tarefas</h1>
-          <p class="subtitle">Organize suas atividades, acompanhe o andamento e mantenha tudo em dia.</p>
+          <h1>Arkon Tarefas</h1>
+          <p class="subtitle">Planeje sua rotina, acompanhe os prazos e organize suas entregas.</p>
         </div>
         <div class="top-actions">
           <div class="cloud-state" id="cloudState"><span class="cloud-dot"></span><span id="cloudStateText">Conectando...</span></div>
@@ -666,17 +969,17 @@
 
       <section class="welcome">
         <div>
-          <div class="welcome-title">Olá! Vamos organizar sua rotina?</div>
-          <div class="welcome-text">Acompanhe suas entregas e atualize o status de cada atividade.</div>
+          <div class="welcome-title">Bem-vindo ao Arkon Tarefas</div>
+          <div class="welcome-text">Um panorama das suas atividades, em tempo real.</div>
         </div>
-        <div class="welcome-date"><span id="todayLabel">HOJE</span><strong id="todayDate">—</strong></div>
+        <div class="hero-progress"><div class="hero-progress-top"><span>Progresso das tarefas</span><strong id="completionPercent">0%</strong></div><div class="hero-track" id="completionTrack" role="progressbar" aria-label="Tarefas concluídas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="completionBar"></div></div><small id="completionText">0 de 0 concluídas</small></div><div class="welcome-date"><span id="todayLabel">HOJE</span><strong id="todayDate">—</strong></div>
       </section>
 
       <section class="stats" aria-label="Resumo das tarefas">
-        <div class="stat"><div class="stat-icon total">▦</div><div><div class="stat-number" id="countTotal">0</div><div class="stat-label">TOTAL DE TAREFAS</div></div></div>
-        <div class="stat"><div class="stat-icon todo">◷</div><div><div class="stat-number" id="countTodo">0</div><div class="stat-label">A FAZER</div></div></div>
-        <div class="stat"><div class="stat-icon progress">◉</div><div><div class="stat-number" id="countProgress">0</div><div class="stat-label">EM ANDAMENTO</div></div></div>
-        <div class="stat"><div class="stat-icon done">✓</div><div><div class="stat-number" id="countDone">0</div><div class="stat-label">CONCLUÍDAS</div></div></div>
+        <div class="stat"><div class="stat-icon total"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><div><div class="stat-number" id="countTotal">0</div><div class="stat-label">TOTAL DE TAREFAS</div></div></div>
+        <div class="stat"><div class="stat-icon todo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><div class="stat-number" id="countTodo">0</div><div class="stat-label">A FAZER</div></div></div>
+        <div class="stat"><div class="stat-icon progress"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"/><path d="M12 7v5l4 2"/><path d="M3 8h.01M6 4.5h.01"/></svg></div><div><div class="stat-number" id="countProgress">0</div><div class="stat-label">EM ANDAMENTO</div></div></div>
+        <div class="stat"><div class="stat-icon done"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></div><div><div class="stat-number" id="countDone">0</div><div class="stat-label">CONCLUÍDAS</div></div></div>
       </section>
 
       <section class="content-card">
@@ -696,7 +999,7 @@
             <button class="filter-btn" data-filter="done">Concluídas</button>
           </div>
           <div class="tools-right">
-            <div class="search-wrap"><span>⌕</span><input class="search" id="searchInput" type="search" placeholder="Buscar tarefa..."></div>
+            <div class="search-wrap"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></span><input class="search" id="searchInput" type="search" placeholder="Buscar tarefa..."></div>
             <select class="sort-select" id="sortSelect" aria-label="Ordenar tarefas">
               <option value="created">Mais recentes</option>
               <option value="due">Data de entrega</option>
@@ -1053,7 +1356,7 @@
         $("authTitle").textContent = isSignup ? "Crie sua conta" : "Acesse sua conta";
         $("authDescription").textContent = isSignup
           ? "Cadastre seu acesso para manter suas tarefas salvas e sincronizadas."
-          : "Entre para acessar suas tarefas sincronizadas na nuvem.";
+          : "Acesse seu espaço de trabalho e continue de onde parou.";
         $("authSubmit").textContent = isSignup ? "Criar conta" : "Entrar";
         $("authSwitch").innerHTML = isSignup
           ? 'Já tem uma conta? <strong>Entrar</strong>'
@@ -1084,6 +1387,7 @@
           cloudLoadingUserId = null;
           setCloudState("error", "Erro no banco de dados");
           $("authGate").classList.remove("hidden");
+          document.querySelector(".app").inert = true;
           setAuthMessage("Não foi possível acessar o banco de dados. Confira se executou o SQL de configuração no Supabase.", true);
           return;
         }
@@ -1115,6 +1419,7 @@
             cloudLoadingUserId = null;
             setCloudState("error", "Falha ao preparar a nuvem");
             $("authGate").classList.remove("hidden");
+          document.querySelector(".app").inert = true;
             setAuthMessage("A conta entrou, mas não foi possível gravar os dados. Verifique as permissões e as políticas RLS no Supabase.", true);
             return;
           }
@@ -1126,6 +1431,7 @@
         cloudReady = true;
         cloudLoadingUserId = null;
         $("authGate").classList.add("hidden");
+        document.querySelector(".app").inert = false;
         setCloudState("saved", "Salvo na nuvem");
         normalizeRecurringTasks();
         if (generateDueRecurringOccurrences()) persist();
@@ -1179,6 +1485,7 @@
               cloudReady = false;
               setCloudState("", "Desconectado");
               $("authGate").classList.remove("hidden");
+          document.querySelector(".app").inert = true;
               setAuthMode("login");
             }
           });
@@ -1189,11 +1496,13 @@
             await handleSignedIn(data.session.user);
           } else {
             $("authGate").classList.remove("hidden");
+          document.querySelector(".app").inert = true;
             setCloudState("", "Aguardando acesso");
           }
         } catch (error) {
-          console.error("Falha ao iniciar o TaskFlow Cloud:", error);
+          console.error("Falha ao iniciar o Arkon Tarefas:", error);
           $("authGate").classList.remove("hidden");
+          document.querySelector(".app").inert = true;
           setAuthMessage(error.message || "Não foi possível conectar à nuvem. Confira a configuração do projeto.", true);
           setCloudState("error", "Nuvem não configurada");
           $("authSubmit").disabled = true;
@@ -1232,7 +1541,13 @@
         $("countTotal").textContent = tasks.length;
         $("countTodo").textContent = tasks.filter(t => t.status === "todo").length;
         $("countProgress").textContent = tasks.filter(t => t.status === "progress").length;
-        $("countDone").textContent = tasks.filter(t => t.status === "done").length;
+        const completed = tasks.filter(t => t.status === "done").length;
+        $("countDone").textContent = completed;
+        const percent = tasks.length ? Math.round(completed / tasks.length * 100) : 0;
+        $("completionPercent").textContent = percent + "%";
+        $("completionBar").style.width = percent + "%";
+        $("completionTrack").setAttribute("aria-valuenow", percent);
+        $("completionText").textContent = `${completed} de ${tasks.length} concluídas`;
       }
 
       function getVisibleTasks() {
@@ -1303,8 +1618,8 @@
                   <option value="progress" ${task.status === "progress" ? "selected" : ""}>Em andamento</option>
                   <option value="done" ${task.status === "done" ? "selected" : ""}>Concluída</option>
                 </select>
-                <button class="icon-btn" data-action="edit" title="Editar tarefa" aria-label="Editar">✎</button>
-                <button class="icon-btn delete" data-action="delete" title="Excluir tarefa" aria-label="Excluir">⌫</button>
+                <button class="icon-btn" data-action="edit" title="Editar tarefa" aria-label="Editar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 5 5M4 20l4-1 12-12a2.8 2.8 0 0 0-4-4L4 15l-1 5Z"/></svg></button>
+                <button class="icon-btn delete" data-action="delete" title="Excluir tarefa" aria-label="Excluir"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>
               </div>
             </article>`;
         }).join("");
@@ -1444,7 +1759,7 @@
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
         link.href = url;
-        link.download = `taskflow-backup-${new Date().toISOString().slice(0,10)}.json`;
+        link.download = `arkon-tarefas-backup-${new Date().toISOString().slice(0,10)}.json`;
         document.body.appendChild(link);
         link.click();
         link.remove();
@@ -1498,6 +1813,13 @@
         showToast("Tarefas concluídas removidas.");
       });
 
+      $("togglePassword").addEventListener("click", () => {
+        const input = $("authPassword"), visible = input.type === "password";
+        input.type = visible ? "text" : "password";
+        $("togglePassword").textContent = visible ? "Ocultar" : "Mostrar";
+        $("togglePassword").setAttribute("aria-label", visible ? "Ocultar senha" : "Mostrar senha");
+        $("togglePassword").setAttribute("aria-pressed", String(visible));
+      });
       $("authSwitch").addEventListener("click", () => setAuthMode(authMode === "login" ? "signup" : "login"));
 
       $("authForm").addEventListener("submit", async event => {
@@ -1526,7 +1848,7 @@
             if (data.session?.user) {
               await handleSignedIn(data.session.user);
             } else {
-              setAuthMessage("Conta criada! Confira seu e-mail para confirmar o cadastro e depois entre no TaskFlow.");
+              setAuthMessage("Conta criada! Confira seu e-mail para confirmar o cadastro e depois entre no Arkon Tarefas.");
             }
           } else {
             const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
