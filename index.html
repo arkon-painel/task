@@ -1127,6 +1127,8 @@
         cloudLoadingUserId = null;
         $("authGate").classList.add("hidden");
         setCloudState("saved", "Salvo na nuvem");
+        normalizeRecurringTasks();
+        if (generateDueRecurringOccurrences()) persist();
         render();
       }
 
@@ -1156,13 +1158,12 @@
 
       async function initializeCloud() {
         try {
-          const response = await fetch("/api/config", { cache: "no-store" });
-          if (!response.ok) throw new Error("Configuração do Supabase não encontrada.");
-          const config = await response.json();
+          // Credenciais públicas do projeto; a autorização é feita pelo Supabase Auth e RLS.
+          const config = {
+            supabaseUrl: "https://xnkhcwjnicwxhougpklu.supabase.co",
+            supabaseAnonKey: "sb_publishable_vlN0-FNxUaPxtfMFxSy9UA_0eFx73nG"
+          };
 
-          if (!config.supabaseUrl || !config.supabaseAnonKey) {
-            throw new Error("Configure SUPABASE_URL e SUPABASE_ANON_KEY no Vercel.");
-          }
           if (!window.supabase || !window.supabase.createClient) {
             throw new Error("Não foi possível carregar o cliente do Supabase. Verifique sua conexão.");
           }
