@@ -4,7 +4,7 @@
   "crons": [
     {
       "path": "/api/daily-alerts",
-      "schedule": "0 11 * * *"
+      "schedule": "45 12 * * *"
     }
   ],
   "functions": {
