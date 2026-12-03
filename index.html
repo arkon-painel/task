@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#151f38">
   <meta name="description" content="Organize tarefas, acompanhe prazos e programe atividades recorrentes com o Arkon Tarefas.">
-  <title>Arkon Tarefas — Gestão de tarefas na nuvem</title>
+  <title>Arkon Tarefas — Gestão de tarefas</title>
   <style>
     :root {
       --bg: #f4f6fa;
@@ -1822,6 +1822,26 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
   .sidebar-collapse, .sidebar-collapse svg { transition: none !important; }
 }
 
+
+/* Alertas diários por e-mail */
+#emailAlertsBtn {margin-top:9px; border-top:1px solid #dce4ed; color:#45546a;}
+.email-alert-dialog {border:1px solid #dfe7f1;border-radius:22px;padding:24px;width:min(480px,calc(100% - 28px));max-height:90dvh;overflow:auto;color:#172235;background:#fff;box-shadow:0 24px 75px #11182735;}
+.email-alert-dialog::backdrop {background:#0e172b78;backdrop-filter:blur(4px);}
+.email-alert-dialog[open] {animation:alertIn .24s ease both;}
+@keyframes alertIn {from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.email-alert-head {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;}
+.email-alert-head h2 {font-size:21px;margin:0;}
+.email-alert-dialog p {font-size:14px;line-height:1.55;color:#54647a;margin:10px 0;}
+.email-alert-address {background:#eff5fc;padding:12px;border-radius:10px;overflow-wrap:anywhere;font-size:14px;font-weight:650;}
+.email-alert-option {display:flex;align-items:center;gap:12px;padding:16px 0;font-size:15px;font-weight:650;cursor:pointer;}
+.email-alert-option input {width:22px;height:22px;accent-color:#4168dc;flex:none;}
+.email-alert-actions {display:flex;justify-content:flex-end;gap:10px;margin-top:18px;}
+.email-alert-actions .btn {font-size:14px;min-height:44px;}
+#emailAlertsMessage {min-height:20px;color:#53647c;font-size:13px;}
+#emailAlertsMessage[data-error=true] {color:#ac3040;}
+@media(max-width:760px){.email-alert-dialog{padding:20px;}.email-alert-dialog h2{font-size:19px;}}
+@media(prefers-reduced-motion:reduce){.email-alert-dialog[open]{animation:none;}}
+
 </style>
 </head>
 <body>
@@ -1881,6 +1901,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
           <button class="nav-btn" data-nav="todo"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="nav-text">A fazer</span></button>
           <button class="nav-btn" data-nav="progress"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"/><path d="M12 7v5l4 2"/><path d="M3 8h.01M6 4.5h.01"/></svg></span><span class="nav-text">Em andamento</span></button>
           <button class="nav-btn" data-nav="done"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><span class="nav-text">Concluídas</span></button>
+          <button class="nav-btn" id="emailAlertsBtn" type="button" title="Alertas por e-mail" aria-label="Alertas por e-mail"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg></span><span class="nav-text">Alertas por e-mail</span></button>
         </div>
       </nav>
 
@@ -2046,6 +2067,16 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       </div>
     </main>
   </div>
+
+<dialog id="emailAlertsDialog" class="email-alert-dialog" aria-labelledby="emailAlertsTitle">
+  <div class="email-alert-head"><h2 id="emailAlertsTitle">Alertas por e-mail</h2><button type="button" class="close-btn" id="emailAlertsClose" aria-label="Fechar">×</button></div>
+  <p>Receba um resumo das tarefas do dia, atrasadas e em andamento, inclusive quando o sistema estiver fechado.</p>
+  <p>Destinatário: e-mail confirmado da sua conta</p><div class="email-alert-address" id="emailAlertsAddress"></div>
+  <label class="email-alert-option"><input type="checkbox" id="emailAlertsEnabled" disabled> Receber resumo diário</label>
+  <p>Programado para a faixa das 08h às 09h, horário de Brasília (inclusive fins de semana).</p>
+  <div id="emailAlertsMessage" role="status" aria-live="polite"></div>
+  <div class="email-alert-actions"><button class="btn" type="button" id="emailAlertsCancel">Fechar</button><button class="btn btn-primary" type="button" id="emailAlertsSave" disabled>Salvar preferência</button></div>
+</dialog>
 
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
@@ -2564,6 +2595,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
               setTimeout(() => handleSignedIn(session.user), 0);
             }
             if (event === "SIGNED_OUT") {
+              if ($("emailAlertsDialog").open) $("emailAlertsDialog").close();
               currentUser = null;
               cloudReady = false;
               setCloudState("", "Desconectado");
@@ -3010,6 +3042,60 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         } finally {
           submit.disabled = false;
           submit.textContent = authMode === "signup" ? "Criar conta" : "Entrar";
+        }
+      });
+
+      // Preferências independentes da lista de tarefas; protegidas por RLS.
+      const emailDialog = $("emailAlertsDialog");
+      let emailDialogVersion = 0;
+      function emailAlertMessage(message, error = false) {
+        $("emailAlertsMessage").textContent = message;
+        $("emailAlertsMessage").dataset.error = String(error);
+      }
+      emailDialog.addEventListener("close", () => { emailDialogVersion++; });
+      $("emailAlertsClose").addEventListener("click", () => emailDialog.close());
+      $("emailAlertsCancel").addEventListener("click", () => emailDialog.close());
+      $("emailAlertsBtn").addEventListener("click", async () => {
+        if (!cloudReady || !currentUser) return;
+        if (mobileViewport.matches) closeMobileSidebar();
+        const user = currentUser, version = ++emailDialogVersion;
+        $("emailAlertsAddress").textContent = user.email || "E-mail indisponível";
+        $("emailAlertsEnabled").checked = false;
+        $("emailAlertsEnabled").disabled = true;
+        $("emailAlertsSave").disabled = true;
+        emailAlertMessage("Carregando preferência...");
+        if (!emailDialog.open) emailDialog.showModal();
+        try {
+          const {data,error} = await supabaseClient.from("arkon_email_preferences").select("enabled").eq("user_id",user.id).maybeSingle();
+          if (error) throw error;
+          if (version !== emailDialogVersion || currentUser?.id !== user.id) return;
+          $("emailAlertsEnabled").checked = data?.enabled === true;
+          $("emailAlertsEnabled").disabled = false;
+          $("emailAlertsSave").disabled = false;
+          emailAlertMessage(data?.enabled ? "Resumo diário ativado." : "Resumo diário desativado.");
+        } catch(e) {
+          if (version === emailDialogVersion) emailAlertMessage("Não foi possível carregar. Confira a migração SQL de alertas no Supabase.",true);
+        }
+      });
+      $("emailAlertsSave").addEventListener("click", async () => {
+        if (!cloudReady || !currentUser) return;
+        const user = currentUser, version = emailDialogVersion;
+        const enabled = $("emailAlertsEnabled").checked;
+        $("emailAlertsSave").disabled = true;
+        $("emailAlertsEnabled").disabled = true;
+        emailAlertMessage("Salvando preferência...");
+        try {
+          const {error} = await supabaseClient.from("arkon_email_preferences").upsert({user_id:user.id,enabled},{onConflict:"user_id"});
+          if(error) throw error;
+          if(version !== emailDialogVersion || currentUser?.id !== user.id) return;
+          emailAlertMessage(enabled ? "Preferência salva. O envio depende da configuração do servidor." : "Alertas desativados.");
+        } catch(e) {
+          if(version === emailDialogVersion) emailAlertMessage("Não foi possível salvar. Tente novamente.",true);
+        } finally {
+          if(version === emailDialogVersion && currentUser?.id === user.id) {
+            $("emailAlertsSave").disabled = false;
+            $("emailAlertsEnabled").disabled = false;
+          }
         }
       });
 
