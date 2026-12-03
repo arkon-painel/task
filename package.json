@@ -1,6 +1,9 @@
+
 {
-  "name": "taskflow-cloud",
-  "version": "1.0.0",
+  "name": "arkon-tarefas",
+  "version": "3.1.0",
   "private": true,
-  "description": "TaskFlow com sincroniza\u00e7\u00e3o em nuvem via Supabase e hospedagem Vercel"
+  "dependencies": {
+    "@supabase/supabase-js": "^2.0.0"
+  }
 }
