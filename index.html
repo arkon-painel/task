@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#151f38">
   <meta name="description" content="Organize tarefas, acompanhe prazos e programe atividades recorrentes com o Arkon Tarefas.">
-  <title>Arkon Tarefas — Gestão de tarefas</title>
+  <title>Arkon Tarefas — Gestão de tarefas na nuvem</title>
   <style>
     :root {
       --bg: #f4f6fa;
@@ -1968,6 +1968,10 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
 @media(max-width:760px){.app.overview-mode .dashboard-aside{grid-template-columns:1fr}.overview-cta{flex-direction:column;align-items:stretch}.app.sidebar-collapsed .task-sub-nav:not([hidden]){display:grid!important}.app.sidebar-collapsed .task-nav-chevron{display:grid!important}.app.sidebar-collapsed .account-identity-copy{display:grid}.app.sidebar-collapsed .account-identity{justify-content:flex-start}.account-dialog .field input{font-size:16px}.account-dialog .btn{min-height:44px;font-size:13px}.task-sub-nav .nav-btn{min-height:44px}.app.sidebar-collapsed .task-sub-nav .nav-btn{padding:8px 8px;gap:8px}.account-delete-actions .btn{flex:1}}
 @media(prefers-reduced-motion:reduce){.task-sub-nav{animation:none}.task-nav-chevron{transition:none}}
 
+/* Cronogramas e subcontratadas */
+.mg-page{display:none;min-width:0;animation:fadeIn .24s ease}.app.schedule-mode #schedulePage,.app.vendors-mode #vendorsPage{display:block}.app.schedule-mode .summary-grid,.app.schedule-mode .dashboard-grid,.app.vendors-mode .summary-grid,.app.vendors-mode .dashboard-grid,.app.schedule-mode #addBtn,.app.schedule-mode #exportBtn,.app.schedule-mode .import-label,.app.vendors-mode #addBtn,.app.vendors-mode #exportBtn,.app.vendors-mode .import-label{display:none!important}.mg-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 20px;padding:24px;border-radius:20px;background:linear-gradient(115deg,#edf4ff,#fff);border:1px solid #e0e8f5}.mg-hero h2{font-size:25px;margin:5px 0 8px;color:#172235;letter-spacing:-.6px}.mg-hero p,.mg-card-head p{font-size:13px;color:#607089;margin:0;line-height:1.5}.mg-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mg-actions .btn,.mg-actions input,.mg-actions select{min-height:40px}.mg-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.mg-stat{background:#fff;border:1px solid #e3e9f2;border-radius:15px;padding:17px;min-width:0}.mg-stat span{font-size:12px;color:#58687e;display:block}.mg-stat strong{display:block;font-size:30px;letter-spacing:-1px;color:#172235;margin-top:8px}.mg-stat small{font-size:11px;color:#78879a}.mg-card{padding:0;overflow:hidden}.mg-card-head{padding:20px;display:flex;align-items:center;justify-content:space-between;gap:14px}.mg-card-head h3{font-size:17px;margin:0 0 6px}.mg-filters{display:flex;flex-wrap:wrap;gap:12px;padding:0 20px 16px}.mg-filters label{display:grid;gap:6px;flex:1 1 145px;min-width:0;font-size:12px;font-weight:650;color:#42536a}.mg-filters input,.mg-filters select,.mg-actions input,.mg-actions select{width:100%;min-width:0;border:1px solid #dce4ee;border-radius:9px;padding:9px;background:white;color:#26364c;font-size:13px}.mg-actions input,.mg-actions select{width:auto}.mg-scroll{overflow-x:auto;border-top:1px solid #e6ecf3;max-width:100%;max-height:68vh}.mg-gantt-table{border-collapse:separate;border-spacing:0;min-width:940px;width:100%;font-size:12px;table-layout:fixed}.mg-gantt-table th,.mg-gantt-table td{padding:10px 12px;text-align:left;border-bottom:1px solid #e9eef5;vertical-align:middle}.mg-gantt-table th{position:sticky;top:0;background:#f6f8fc;z-index:2;font-size:11px;color:#465871}.mg-gantt-table th:first-child,.mg-gantt-table td:first-child{width:250px;position:sticky;left:0;background:#fff;z-index:1;border-right:1px solid #e5ebf3}.mg-gantt-table th:first-child{z-index:3;background:#f6f8fc}.mg-gantt-table th:nth-child(2){width:100px}.mg-gantt-table th:nth-child(3){width:112px}.mg-gantt-table th:nth-child(4){width:96px}.mg-gantt-table th:last-child{width:80px}.mg-gantt-table td strong{display:block;overflow-wrap:anywhere;font-size:12px}.mg-gantt-table td small{display:block;color:#64748b;line-height:1.5;margin-top:3px;overflow-wrap:anywhere}.mg-gantt-table td.mg-timeline-cell,.mg-gantt-table th.mg-timeline-cell{padding:0;position:relative}.mg-axis{display:flex;height:42px;align-items:stretch;min-width:380px}.mg-axis span{display:flex;align-items:center;justify-content:center;border-right:1px solid #dce5ef;font-size:11px;white-space:nowrap;overflow:hidden}.mg-track{position:relative;min-height:52px;overflow:hidden;background:#fafcfe}.mg-tick{position:absolute;top:0;bottom:0;border-left:1px solid #e5ebf3}.mg-today{position:absolute;top:0;bottom:0;border-left:2px solid #e5992d;z-index:1}.mg-bar{position:absolute;top:19px;height:15px;border-radius:5px;background:#4f78df;min-width:3px;overflow:hidden;z-index:2}.mg-bar i{display:block;height:100%;background:#152e7740}.mg-bar.late{background:#d85160}.mg-bar.done{background:#25976b}.mg-bar.cancelled{background:#a4afbf}.mg-milestone{position:absolute;top:20px;width:12px;height:12px;transform:translateX(-50%) rotate(45deg);background:#4f78df;border-radius:2px;z-index:2}.mg-milestone.late{background:#d85160}.mg-milestone.done{background:#25976b}.mg-milestone.cancelled{background:#a4afbf}.mg-legend{padding:0 20px 13px;display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:#607089}.mg-legend span{display:inline-flex;gap:6px;align-items:center}.mg-legend i{width:10px;height:10px;border-radius:3px}.mg-pill{display:inline-block;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:650;background:#edf2ff;color:#3554a0;white-space:nowrap}.mg-pill.late{background:#fff0f0;color:#b73a44}.mg-pill.done,.mg-pill.active{background:#e5f5ee;color:#13784e}.mg-pill.cancelled,.mg-pill.closed,.mg-pill.unscheduled{background:#edf0f4;color:#556477}.mg-pill.paused{background:#fff4df;color:#93641d}.mg-footer{padding:12px 20px;font-size:12px;color:#64748b;line-height:1.5}.mg-notice{padding:13px 16px;margin-bottom:12px;background:#edf4ff;border:1px solid #dce6f8;border-radius:10px;color:#3554a0;font-size:13px}.mg-notice.error{background:#fff1f1;color:#a62735;border-color:#f4cbd0}.mg-vendor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:14px;padding:0 20px 20px}.mg-vendor{min-width:0;border:1px solid #e1e8f1;background:white;border-radius:14px;padding:16px;display:grid;gap:12px}.mg-vendor-head{display:flex;gap:9px;justify-content:space-between;align-items:flex-start}.mg-vendor h4{font-size:16px;margin:0;overflow-wrap:anywhere}.mg-vendor p{margin:0;font-size:12px;color:#64748b;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}.mg-vendor-numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.mg-vendor-numbers div{background:#f5f7fb;border-radius:8px;padding:9px}.mg-vendor-numbers b{display:block;font-size:19px}.mg-vendor-numbers small{font-size:10px;color:#64748b}.mg-vendor-track{height:7px;background:#eef1f6;border-radius:8px;overflow:hidden}.mg-vendor-track i{display:block;height:100%;background:#4f78df}.mg-empty{padding:26px;text-align:center;font-size:13px;color:#65758a;grid-column:1/-1}.mg-form-error{font-size:13px;color:#b73a44}.mg-vendor .btn,.mg-gantt-table .btn{font-size:11px;min-height:34px}.mg-vendor .mg-actions{margin-top:auto}.ld-table th,.ld-table td{white-space:nowrap}.ld-table td.doc-title{white-space:normal}.mg-page [hidden]{display:none!important}
+@media(max-width:760px){.mg-hero,.mg-card-head{align-items:stretch;flex-direction:column;padding:15px}.mg-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mg-stat{padding:12px}.mg-stat strong{font-size:25px}.mg-filters{padding:0 13px 13px}.mg-filters input,.mg-filters select,.mg-actions input,.mg-actions select{font-size:16px;min-height:44px}.mg-actions .btn,.mg-vendor .btn,.mg-gantt-table .btn{min-height:44px}.mg-vendor-grid{grid-template-columns:1fr;padding:0 13px 13px}.mg-gantt-table th:first-child,.mg-gantt-table td:first-child{width:165px;position:static}.mg-gantt-table{min-width:850px}.mg-hero h2{font-size:22px}.mg-legend{padding-left:13px}.mg-gantt-table td strong{font-size:12px}}
+
 </style>
 </head>
 <body>
@@ -2031,6 +2035,8 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
           <button class="nav-btn task-sub-btn" type="button" data-nav="done"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><span class="nav-text">Concluídas</span></button>
           </div>
           <button class="nav-btn" id="ldNavBtn" type="button" title="Lista de Documentos" aria-label="Lista de Documentos"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5a1.5 1.5 0 0 1 1-1.5Z"/><path d="M14 3.5V8h4M9 12h6M9 15.5h6M9 19h4"/></svg></span><span class="nav-text">LD</span></button>
+          <button class="nav-btn" id="scheduleNavBtn" type="button" title="Cronogramas" aria-label="Cronogramas"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M7 14h5m-2 3h7"/></svg></span><span class="nav-text">Cronogramas</span></button>
+          <button class="nav-btn" id="vendorsNavBtn" type="button" title="Subcontratadas" aria-label="Subcontratadas"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="13" height="18" rx="2"/><path d="M16 10h5v11H3M7 7h1m3 0h1M7 11h1m3 0h1M7 15h1m3 0h1M9 21v-3"/></svg></span><span class="nav-text">Subcontratadas</span></button>
           <button class="nav-btn" id="emailAlertsBtn" type="button" title="Alertas por e-mail" aria-label="Alertas por e-mail"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg></span><span class="nav-text">Alertas por e-mail</span></button>
         </div>
       </nav>
@@ -2246,7 +2252,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
           <div class="ld-table-wrap" id="ldTableWrap">
             <table class="ld-table">
               <thead><tr>
-                <th>ITEM</th><th>TIPO</th><th>PROJ.</th><th>TH</th><th>DISCIPLINA</th><th>CLASSIFICAÇÃO</th><th>OBRA</th><th>Nº DOCUMENTO</th><th>TÍTULO DO DOCUMENTO</th><th>DATA BASE</th><th>DATA EMISSÃO</th><th>REV. INICIAL</th><th>DATA REV. ATUAL</th><th>VERSÃO</th><th>FORMA</th><th>Nº PÁGINAS</th><th>STATUS</th><th>AVANÇO</th><th>AÇÕES</th>
+                <th>ITEM</th><th>TIPO</th><th>PROJ.</th><th>TH</th><th>DISCIPLINA</th><th>CLASSIFICAÇÃO</th><th>OBRA</th><th>Nº DOCUMENTO</th><th>TÍTULO DO DOCUMENTO</th><th>DATA BASE</th><th>DATA EMISSÃO</th><th>REV. INICIAL</th><th>DATA REV. ATUAL</th><th>VERSÃO</th><th>FORMA</th><th>Nº PÁGINAS</th><th>STATUS</th><th>AVANÇO</th><th>ENTREGA PREVISTA</th><th>ENTREGA REALIZADA</th><th>SUBCONTRATADA</th><th>AÇÕES</th>
               </tr></thead>
               <tbody id="ldTableBody"></tbody>
             </table>
@@ -2254,8 +2260,27 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
           <div class="ld-note">O Arkon Tarefas armazenará somente os dados cadastrais da Lista de Documentos. Planilhas são lidas localmente; apenas os dados extraídos são gravados. Nenhum PDF, DWG ou arquivo original será armazenado.</div>
         </section>
       </section>
+<section class="mg-page" id="schedulePage" aria-labelledby="scheduleTitle">
+  <div class="mg-hero"><div><span class="eyebrow">PLANEJAMENTO INTEGRADO</span><h2 id="scheduleTitle">Cronogramas</h2><p>Datas e avanço da LD, atividades adicionais e entregas de subcontratadas em uma única visão.</p></div><div class="mg-actions"><button class="btn" id="mgScheduleRefresh" type="button">Atualizar</button><button class="btn btn-primary" id="mgNewActivity" type="button">+ Nova atividade</button></div></div>
+  <div class="mg-notice" id="mgScheduleMessage" role="status" hidden></div>
+  <div class="mg-stats" id="mgScheduleStats"></div>
+  <section class="content-card mg-card"><div class="mg-card-head"><div><h3>Planejamento de entregas</h3><p>Selecione uma LD para acompanhar seu cronograma. Clique em Editar para atualizar a origem do registro.</p></div><div class="mg-actions"><button class="btn" id="mgPrevMonth" type="button" aria-label="Mês anterior">‹</button><input id="mgMonth" type="month" aria-label="Mês do cronograma"><button class="btn" id="mgNextMonth" type="button" aria-label="Próximo mês">›</button><select id="mgSpan" aria-label="Período"><option value="1">1 mês</option><option value="3" selected>3 meses</option><option value="6">6 meses</option></select></div></div>
+  <div class="mg-filters"><label>Lista de documentos<select id="mgScheduleList"></select></label><label>Subcontratada<select id="mgScheduleVendor"></select></label><label>Situação<select id="mgScheduleStatus"><option value="all">Todas</option><option value="late">Atrasadas</option><option value="open">Pendentes</option><option value="done">Entregues</option><option value="unscheduled">Sem prazo</option><option value="cancelled">Canceladas</option></select></label><label>Pesquisar<input id="mgScheduleSearch" type="search" placeholder="Documento, projeto ou atividade"></label></div>
+  <div class="mg-legend"><span><i style="background:#4f78df"></i>Planejada</span><span><i style="background:#d85160"></i>Atrasada</span><span><i style="background:#25976b"></i>Entregue</span><span>◆ Marco de entrega (sem início)</span><span>● Hoje</span></div>
+  <div class="mg-scroll" id="mgGantt" tabindex="0" aria-label="Cronograma gráfico com rolagem horizontal"></div><div class="mg-footer" id="mgScheduleFooter"></div></section>
+</section>
+<section class="mg-page" id="vendorsPage" aria-labelledby="vendorsTitle">
+  <div class="mg-hero"><div><span class="eyebrow">GESTÃO DE TERCEIROS</span><h2 id="vendorsTitle">Subcontratadas</h2><p>Contratos, responsáveis, entregas vinculadas e indicadores de desempenho calculados a partir da LD e do cronograma.</p></div><div class="mg-actions"><button class="btn" id="mgVendorRefresh" type="button">Atualizar</button><button class="btn btn-primary" id="mgNewVendor" type="button">+ Nova subcontratada</button></div></div>
+  <div class="mg-notice" id="mgVendorMessage" role="status" hidden></div><div class="mg-stats" id="mgVendorStats"></div>
+  <section class="content-card mg-card"><div class="mg-card-head"><div><h3>Empresas cadastradas</h3><p>Selecione uma empresa para visualizar suas entregas no cronograma.</p></div></div><div class="mg-filters"><label>Pesquisar<input type="search" id="mgVendorSearch" placeholder="Empresa, contrato ou escopo"></label><label>Situação<select id="mgVendorStatus"><option value="all">Todas</option><option value="active">Ativa</option><option value="paused">Suspensa</option><option value="closed">Encerrada</option></select></label></div><div class="mg-vendor-grid" id="mgVendorCards"></div></section>
+</section>
+
     </main>
   </div>
+
+<dialog id="mgVendorDialog" class="ld-dialog" aria-labelledby="mgVendorDialogTitle"><div class="ld-dialog-head"><div><h2 id="mgVendorDialogTitle">Nova subcontratada</h2><p>Cadastro compartilhado entre as contas autenticadas.</p></div><button class="close-btn" type="button" data-mg-close="mgVendorDialog" aria-label="Fechar">×</button></div><form id="mgVendorForm"><div class="ld-dialog-body"><input type="hidden" id="mgVendorId"><div class="ld-form-grid two">
+<div class="field full"><label for="mgVendorName">Empresa *</label><input id="mgVendorName" required maxlength="180"></div><div class="field"><label for="mgVendorContract">Contrato / pedido</label><input id="mgVendorContract" maxlength="100"></div><div class="field"><label for="mgVendorContact">Responsável</label><input id="mgVendorContact" maxlength="150"></div><div class="field"><label for="mgVendorEmail">E-mail de contato</label><input id="mgVendorEmail" type="email" maxlength="200"></div><div class="field"><label for="mgVendorPhone">Telefone</label><input id="mgVendorPhone" type="tel" maxlength="50"></div><div class="field"><label for="mgVendorStart">Início contratual</label><input id="mgVendorStart" type="date"></div><div class="field"><label for="mgVendorEnd">Término contratual</label><input id="mgVendorEnd" type="date"></div><div class="field"><label for="mgVendorState">Situação</label><select id="mgVendorState"><option value="active">Ativa</option><option value="paused">Suspensa</option><option value="closed">Encerrada</option></select></div><div class="field full"><label for="mgVendorScope">Escopo contratado</label><textarea id="mgVendorScope" maxlength="2000" rows="3"></textarea></div><div class="field full"><label for="mgVendorNotes">Observações</label><textarea id="mgVendorNotes" maxlength="2000" rows="3"></textarea></div></div><p class="mg-form-error" id="mgVendorFormError" role="alert"></p></div><div class="ld-dialog-actions"><button class="btn" type="button" data-mg-close="mgVendorDialog">Cancelar</button><button class="btn btn-primary" id="mgVendorSave" type="submit">Salvar empresa</button></div></form></dialog>
+<dialog id="mgActivityDialog" class="ld-dialog" aria-labelledby="mgActivityTitle"><div class="ld-dialog-head"><div><h2 id="mgActivityTitle">Nova atividade</h2><p>Use para marcos e atividades adicionais. Documentos são editados diretamente na LD.</p></div><button class="close-btn" type="button" data-mg-close="mgActivityDialog" aria-label="Fechar">×</button></div><form id="mgActivityForm"><div class="ld-dialog-body"><input type="hidden" id="mgActivityId"><div class="ld-form-grid two"><div class="field full"><label for="mgActivityName">Título *</label><input id="mgActivityName" required maxlength="240"></div><div class="field"><label for="mgActivityList">LD vinculada (opcional)</label><select id="mgActivityList"></select></div><div class="field"><label for="mgActivityVendor">Subcontratada</label><select id="mgActivityVendor"></select></div><div class="field"><label for="mgActivityStart">Início previsto</label><input type="date" id="mgActivityStart"></div><div class="field"><label for="mgActivityDue">Entrega prevista</label><input type="date" id="mgActivityDue"></div><div class="field"><label for="mgActivityActual">Entrega realizada</label><input type="date" id="mgActivityActual"></div><div class="field"><label for="mgActivityState">Status</label><select id="mgActivityState"><option value="DE">Em desenvolvimento</option><option value="AN">Em análise</option><option value="AP">Concluída</option><option value="CA">Cancelada</option></select></div><div class="field"><label for="mgActivityProgress">Avanço (%)</label><input type="number" min="0" max="100" step="0.01" id="mgActivityProgress" value="0"></div><div class="field full"><label for="mgActivityNotes">Observações</label><textarea id="mgActivityNotes" maxlength="2000" rows="3"></textarea></div></div><p class="mg-form-error" id="mgActivityFormError" role="alert"></p></div><div class="ld-dialog-actions"><button class="btn" id="mgActivityDelete" type="button">Excluir atividade</button><button class="btn" type="button" data-mg-close="mgActivityDialog">Cancelar</button><button class="btn btn-primary" id="mgActivitySave" type="submit">Salvar atividade</button></div></form></dialog>
 
 <dialog id="ldListDialog" class="ld-dialog" aria-labelledby="ldListDialogTitle">
   <div class="ld-dialog-head"><div><h2 id="ldListDialogTitle">Nova Lista de Documentos</h2><p>Identificação e controle da revisão da LD.</p></div><button class="close-btn" id="ldListClose" type="button" aria-label="Fechar">×</button></div>
@@ -2278,7 +2303,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
   <div class="ld-dialog-head"><div><h2 id="ldDocDialogTitle">Adicionar documento</h2><p>Cadastre somente os metadados. Não anexe o arquivo.</p></div><button class="close-btn" id="ldDocClose" type="button" aria-label="Fechar">×</button></div>
   <form id="ldDocForm">
     <div class="ld-dialog-body">
-      <input type="hidden" id="ldDocId">
+      <input type="hidden" id="ldDocId"><input type="hidden" id="ldDocListId">
       <div class="ld-section-label">Identificação do documento</div>
       <div class="ld-form-grid">
         <div class="field"><label for="ldItem">Item</label><input id="ldItem" type="number" min="1" step="1" placeholder="1"></div>
@@ -2304,8 +2329,10 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         <div class="field"><label for="ldForma">Forma</label><input id="ldForma" maxlength="30" placeholder="A1"></div>
         <div class="field"><label for="ldPageCount">Nº de páginas do documento</label><input id="ldPageCount" type="number" min="0" step="1" placeholder="1"></div>
         <div class="field"><label for="ldDocStatus">Status</label><select id="ldDocStatus"><option value="DE">DE — Em desenvolvimento</option><option value="AN">AN — Em análise</option><option value="AP">AP — Aprovado</option><option value="CA">CA — Cancelado</option></select></div>
-        <div class="field"><label for="ldProgress">Avanço (%)</label><input id="ldProgress" type="number" min="0" max="100" step="1" value="0" placeholder="0 a 100"></div>
+        <div class="field"><label for="ldProgress">Avanço (%)</label><input id="ldProgress" type="number" min="0" max="100" step="0.01" value="0" placeholder="0 a 100"></div>
       </div>
+      <div class="ld-section-label">Planejamento e subcontratação — vinculado ao cronograma</div>
+      <div class="ld-form-grid two"><div class="field"><label for="ldPlanStart">Início previsto</label><input id="ldPlanStart" type="date"></div><div class="field"><label for="ldDelivery">Entrega prevista</label><input id="ldDelivery" type="date"></div><div class="field"><label for="ldActualDelivery">Entrega realizada</label><input id="ldActualDelivery" type="date"></div><div class="field"><label for="ldSubcontractor">Subcontratada</label><select id="ldSubcontractor"><option value="">Sem subcontratada</option></select></div></div><p class="ld-help">A alteração da entrega prevista reflete diretamente no cronograma; a data-base e a emissão inicial não são modificadas.</p>
     </div>
     <div class="ld-dialog-actions"><button class="btn" id="ldDocCancel" type="button">Cancelar</button><button class="btn btn-primary" type="submit" id="ldDocSave">Salvar informações</button></div>
   </form>
@@ -2330,7 +2357,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       <div class="ld-excel-message" id="ldExcelMessage" role="status" aria-live="polite">Escolha uma planilha Excel ou CSV.</div>
       <div id="ldExcelPreview" hidden>
         <div class="ld-excel-preview-head"><strong>Prévia da importação</strong><span id="ldExcelSummary"></span></div>
-        <div class="ld-excel-preview-table"><table class="ld-table"><thead><tr><th>ITEM</th><th>TIPO</th><th>PROJ.</th><th>TH</th><th>DISCIPLINA</th><th>CLASSIFICAÇÃO</th><th>OBRA</th><th>Nº DOCUMENTO</th><th>TÍTULO</th><th>DATA BASE</th><th>DATA EMISSÃO</th><th>REV. INICIAL</th><th>DATA REV. ATUAL</th><th>VERSÃO</th><th>FORMA</th><th>Nº PÁGINAS</th><th>STATUS</th><th>AVANÇO</th></tr></thead><tbody id="ldExcelPreviewBody"></tbody></table></div>
+        <div class="ld-excel-preview-table"><table class="ld-table"><thead><tr><th>ITEM</th><th>TIPO</th><th>PROJ.</th><th>TH</th><th>DISCIPLINA</th><th>CLASSIFICAÇÃO</th><th>OBRA</th><th>Nº DOCUMENTO</th><th>TÍTULO</th><th>DATA BASE</th><th>DATA EMISSÃO</th><th>REV. INICIAL</th><th>DATA REV. ATUAL</th><th>VERSÃO</th><th>FORMA</th><th>Nº PÁGINAS</th><th>STATUS</th><th>AVANÇO</th><th>INÍCIO PREVISTO</th><th>ENTREGA PREVISTA</th><th>ENTREGA REALIZADA</th></tr></thead><tbody id="ldExcelPreviewBody"></tbody></table></div>
         <p class="ld-help">Exibição das primeiras 20 linhas válidas; todos os registros válidos serão importados.</p>
         <pre id="ldExcelWarnings" hidden></pre>
       </div>
@@ -2486,6 +2513,8 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       let activeLdId = null;
       let ldReady = false;
       let ldLoadError = "";
+      let mgVendors=[],mgActivities=[],mgReady=false,mgLoadError="",ldLoading=false;
+      let ldLoadVersion=0;
 
       const $ = (id) => document.getElementById(id);
       const taskList = $("taskList");
@@ -2789,6 +2818,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         if (currentUser?.id === user.id && cloudReady) return;
         if (cloudLoadingUserId === user.id) return;
         resetTaskSession();
+        mgReset();ldLoadVersion++;ldLoading=false;ldLists=[];ldDocuments=[];activeLdId=null;ldReady=false;ldLoadError="";
         const version = taskSessionVersion;
         cloudLoadingUserId = user.id;
         currentUser = user;
@@ -2912,6 +2942,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
               form.reset();
               $("searchInput").value = "";
               setFilter("all");
+              mgReset();ldLoadVersion++;ldLoading=false;
               ldLists = [];
               ldDocuments = [];
               activeLdId = null;
@@ -3089,16 +3120,20 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         $("overviewNavBtn").classList.toggle("active",activePage === "overview");
         $("tasksNavBtn").classList.toggle("active",activePage === "tasks");
         $("ldNavBtn").classList.toggle("active",activePage === "ld");
+        $("scheduleNavBtn").classList.toggle("active",activePage === "schedule");
+        $("vendorsNavBtn").classList.toggle("active",activePage === "vendors");
         document.querySelectorAll("[data-nav]").forEach(btn => btn.classList.toggle("active",activePage === "tasks" && btn.dataset.nav === activeFilter));
       }
       function setActivePage(page) {
         activePage = page;
-        for (const name of ["ld","overview","tasks"]) appShell.classList.toggle(name+"-mode",page===name);
+        for (const name of ["ld","overview","tasks","schedule","vendors"]) appShell.classList.toggle(name+"-mode",page===name);
         if(page !== "tasks") setTasksMenu(false);
         updateNavigation();
-        $("pageMainTitle").textContent = page === "ld" ? "Lista de Documentos" : page === "tasks" ? "Tarefas" : "Visão geral";
-        $("pageMainSubtitle").textContent = page === "ld" ? "Controle os dados, revisões, status e avanço dos documentos do projeto." : page === "tasks" ? "Gerencie suas atividades, prazos e rotinas." : "Acompanhe os indicadores e o progresso das suas atividades.";
-        if (page === "ld") { renderLd(); if (currentUser && cloudReady && !ldExcelBusy) loadLdData(); }
+        $("pageMainTitle").textContent = page === "schedule" ? "Cronogramas" : page === "vendors" ? "Subcontratadas" : page === "ld" ? "Lista de Documentos" : page === "tasks" ? "Tarefas" : "Visão geral";
+        $("pageMainSubtitle").textContent = page === "schedule" ? "Planeje e acompanhe as entregas da equipe." : page === "vendors" ? "Acompanhe empresas, contratos e entregas vinculadas." : page === "ld" ? "Controle os dados, revisões, status e avanço dos documentos do projeto." : page === "tasks" ? "Gerencie suas atividades, prazos e rotinas." : "Acompanhe os indicadores e o progresso das suas atividades.";
+        if (page === "ld") renderLd();
+        if (page === "schedule" || page === "vendors") renderManagement();
+        if (["ld","schedule","vendors"].includes(page) && mgCanRefresh()) loadLdData();
       }
       function openTasks(filter="all") { setActivePage("tasks"); setTasksMenu(true); setFilter(filter); }
 
@@ -3110,15 +3145,17 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       }
 
       async function loadLdData() {
-        if (!supabaseClient || !currentUser) return;
-        const owner = currentUser.id;
+        if (!supabaseClient || !currentUser || ldLoading) return;
+        const owner = currentUser.id, version = ++ldLoadVersion, session = taskSessionVersion;
+        const stillCurrent=()=>currentUser?.id===owner && version===ldLoadVersion && session===taskSessionVersion;
+        ldLoading=true;
         ldReady = false;
         ldLoadError = "";
         try {
           const fetchAll = async table => {
             const result = [];
             for (let offset = 0; ; offset += 500) {
-              if (currentUser?.id !== owner) throw new Error("Sessão encerrada.");
+              if (!stillCurrent()) throw new Error("Sessão encerrada.");
               const {data,error} = await supabaseClient.from(table).select("*").order("id").range(offset,offset+499);
               if (error) throw error;
               result.push(...(data || []));
@@ -3126,22 +3163,31 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
             }
           };
           const [listsResult,docsResult] = await Promise.all([fetchAll("arkon_document_lists"),fetchAll("arkon_ld_documents")]);
-          if (currentUser?.id !== owner) return;
+          if (!stillCurrent()) return;
           ldLists = listsResult.sort((a,b)=>String(b.updated_at).localeCompare(String(a.updated_at)));
           ldDocuments = docsResult.sort((a,b)=>(a.item_number ?? Infinity)-(b.item_number ?? Infinity)||String(a.document_number).localeCompare(String(b.document_number)));
           if (!activeLdId || !ldLists.some(list => list.id === activeLdId)) activeLdId = ldLists[0]?.id || null;
           ldReady = true;
+          try {
+            const [vendors,activities]=await Promise.all([fetchAll("arkon_subcontractors"),fetchAll("arkon_schedule_activities")]);
+            if(!stillCurrent())return;
+            mgVendors=vendors.sort((a,b)=>a.name.localeCompare(b.name));mgActivities=activities;mgReady=true;mgLoadError="";
+          } catch(e) {
+            if(!stillCurrent())return;
+            mgReady=false;mgLoadError="Não foi possível carregar a gestão. Execute supabase-gestao.sql e confira a conexão.";console.error(e);
+          }
         } catch (error) {
-          if (currentUser?.id !== owner) return;
+          if (!stillCurrent()) return;
           console.error("Erro ao carregar Lista de Documentos:", error);
+          mgReady=false;mgLoadError="Não foi possível carregar a LD vinculada.";
           ldLists = [];
           ldDocuments = [];
           activeLdId = null;
           ldLoadError = error.code === "42P01"
             ? "As tabelas da Lista de Documentos ainda não foram criadas. Execute o arquivo supabase-ld.sql no SQL Editor do Supabase."
             : "Não foi possível carregar a LD. Confira as tabelas e as políticas RLS no Supabase.";
-        }
-        renderLd();
+        } finally { if(version===ldLoadVersion) ldLoading=false; }
+        if(stillCurrent()) renderLd();
       }
 
       function activeLd() {
@@ -3160,6 +3206,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       }
 
       function renderLd() {
+        renderManagement();
         const select = $("ldListSelect");
         if (!select) return;
         const currentValue = activeLdId || "";
@@ -3186,7 +3233,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         const term = $("ldSearch").value.trim().toLocaleLowerCase("pt-BR");
         const statusFilter = $("ldStatusFilter").value;
         const filtered = docs.filter(doc => {
-          const haystack = [doc.item_number, doc.doc_type, doc.project_code, doc.th, doc.discipline, doc.classification, doc.work, doc.document_number, doc.document_title, doc.current_version, doc.status].join(" ").toLocaleLowerCase("pt-BR");
+          const haystack = [doc.item_number, doc.doc_type, doc.project_code, doc.th, doc.discipline, doc.classification, doc.work, doc.document_number, doc.document_title, doc.current_version, doc.status, doc.delivery_date, mgVendorName(doc.subcontractor_id)].join(" ").toLocaleLowerCase("pt-BR");
           return (!term || haystack.includes(term)) && (statusFilter === "all" || doc.status === statusFilter);
         });
         $("ldResultCount").textContent = `${filtered.length} ${filtered.length === 1 ? "documento" : "documentos"}`;
@@ -3203,7 +3250,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
           const detail = !list
             ? "Crie a identificação da lista, informe a revisão e depois cadastre os documentos."
             : (docs.length ? "Altere os filtros ou pesquise por outro termo." : "Adicione documentos individualmente ou cole várias linhas copiadas da planilha.");
-          $("ldTableBody").innerHTML = `<tr><td colspan="19"><div class="ld-empty"><div class="ld-empty-icon">${iconSvg("check",24)}</div><strong>${empty}</strong><p>${detail}</p>${!list ? '<button class="btn btn-primary" type="button" id="ldEmptyCreate">Criar primeira LD</button>' : (!docs.length ? '<button class="btn btn-primary" type="button" id="ldEmptyAdd">Adicionar documento</button>' : "")}</div></td></tr>`;
+          $("ldTableBody").innerHTML = `<tr><td colspan="22"><div class="ld-empty"><div class="ld-empty-icon">${iconSvg("check",24)}</div><strong>${empty}</strong><p>${detail}</p>${!list ? '<button class="btn btn-primary" type="button" id="ldEmptyCreate">Criar primeira LD</button>' : (!docs.length ? '<button class="btn btn-primary" type="button" id="ldEmptyAdd">Adicionar documento</button>' : "")}</div></td></tr>`;
           $("ldEmptyCreate")?.addEventListener("click", () => openLdListDialog());
           $("ldEmptyAdd")?.addEventListener("click", () => openLdDocDialog());
           return;
@@ -3229,6 +3276,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
             <td>${escapeHTML(doc.page_count ?? "—")}</td>
             <td>${ldStatusBadge(doc.status)}</td>
             <td><div class="ld-progress"><i><b style="width:${progress}%"></b></i><strong>${progress}%</strong></div></td>
+            <td>${escapeHTML(ldDate(doc.delivery_date))}</td><td>${escapeHTML(ldDate(doc.actual_delivery_date))}</td><td>${escapeHTML(mgVendorName(doc.subcontractor_id))}</td>
             <td><div class="ld-actions"><button class="icon-btn" type="button" data-ld-action="edit" title="Editar informações" aria-label="Editar">${iconSvg("check",16)}</button><button class="icon-btn delete" type="button" data-ld-action="delete" title="Excluir registro" aria-label="Excluir">${iconSvg("alert",16)}</button></div></td>
           </tr>`;
         }).join("");
@@ -3281,10 +3329,13 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         if (!activeLd()) { showToast("Crie ou selecione uma LD antes de adicionar documentos."); return; }
         $("ldDocForm").reset();
         $("ldDocId").value = doc?.id || "";
+        $("ldDocListId").value = doc?.list_id || activeLdId;
+        mgFillSelect("ldSubcontractor",mgVendorOptions(),"Sem subcontratada",doc?.subcontractor_id||"");
+        $("ldSubcontractor").disabled=!mgReady;
         $("ldDocDialogTitle").textContent = doc ? "Editar informações do documento" : "Adicionar documento";
         $("ldDocSave").textContent = doc ? "Salvar alterações" : "Salvar informações";
         const fields = {
-          ldItem: "item_number", ldType: "doc_type", ldProjectCode: "project_code", ldTH: "th", ldDiscipline: "discipline", ldClassification: "classification", ldWork: "work", ldDocumentNumber: "document_number", ldDocumentTitle: "document_title", ldBaseDate: "base_date", ldInitialDate: "initial_issue_date", ldInitialRevision: "initial_revision", ldCurrentDate: "current_revision_date", ldVersion: "current_version", ldForma: "forma", ldPageCount: "page_count", ldDocStatus: "status", ldProgress: "progress"
+          ldItem: "item_number", ldType: "doc_type", ldProjectCode: "project_code", ldTH: "th", ldDiscipline: "discipline", ldClassification: "classification", ldWork: "work", ldDocumentNumber: "document_number", ldDocumentTitle: "document_title", ldBaseDate: "base_date", ldInitialDate: "initial_issue_date", ldInitialRevision: "initial_revision", ldCurrentDate: "current_revision_date", ldVersion: "current_version", ldForma: "forma", ldPageCount: "page_count", ldDocStatus: "status", ldProgress: "progress", ldPlanStart:"planned_start",ldDelivery:"delivery_date",ldActualDelivery:"actual_delivery_date"
         };
         Object.entries(fields).forEach(([elementId, key]) => { $(elementId).value = doc?.[key] ?? ({ldDocStatus:"DE",ldProgress:0}[elementId] ?? ""); });
         $("ldDocDialog").showModal();
@@ -3292,12 +3343,13 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
 
       async function saveLdDoc(event) {
         event.preventDefault();
-        if (!currentUser || !cloudReady || !activeLd()) return;
+        if (!currentUser || !cloudReady || !$("ldDocListId").value) return;
+        const owner=currentUser.id,session=taskSessionVersion;
         const id = $("ldDocId").value;
         const intOrNull = value => value === "" ? null : Math.max(0, parseInt(value, 10));
         const payload = {
           user_id: currentUser.id,
-          list_id: activeLdId,
+          list_id: $("ldDocListId").value,
           item_number: intOrNull($("ldItem").value),
           doc_type: $("ldType").value.trim(),
           project_code: $("ldProjectCode").value.trim(),
@@ -3316,8 +3368,13 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
           page_count: intOrNull($("ldPageCount").value),
           status: $("ldDocStatus").value,
           progress: Math.max(0, Math.min(100, Number($("ldProgress").value || 0))),
+          planned_start: $("ldPlanStart").value||null,
+          delivery_date: $("ldDelivery").value||null,
+          actual_delivery_date: $("ldActualDelivery").value||null,
+          ...(mgReady?{subcontractor_id:$("ldSubcontractor").value||null}:{}),
           updated_at: new Date().toISOString()
         };
+        if(payload.planned_start && payload.delivery_date && payload.delivery_date<payload.planned_start){showToast("A entrega prevista não pode anteceder o início.");return;}
         if (!payload.document_number || !payload.document_title) { showToast("Informe o número e o título do documento."); return; }
         const button = $("ldDocSave"); button.disabled = true; button.textContent = "Salvando...";
         try {
@@ -3326,6 +3383,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
             : supabaseClient.from("arkon_ld_documents").insert(payload);
           const { data, error } = await query.select("*").single();
           if (error) throw error;
+          if(currentUser?.id!==owner||taskSessionVersion!==session)return;
           if (id) ldDocuments = ldDocuments.map(item => item.id === id ? data : item);
           else ldDocuments.push(data);
           $("ldDocDialog").close(); renderLd(); showToast(id ? "Documento atualizado." : "Informações do documento cadastradas.");
@@ -3370,6 +3428,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
 
           ldLists = ldLists.filter(item => item.id !== list.id);
           ldDocuments = ldDocuments.filter(doc => doc.list_id !== list.id);
+          mgActivities=mgActivities.map(a=>a.list_id===list.id?{...a,list_id:null}:a);
           activeLdId = ldLists[0]?.id || null;
           renderLd();
           showToast(`LD "${list.code}" excluída com ${linkedDocs.length} documento(s) vinculado(s).`);
@@ -3436,6 +3495,9 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         if (number < 0 || title < 0 || number === title) return null;
         const map = {item_number:pick(/^ITEM$/), doc_type:pick(/^TIP(?:O)?$/), project_code:pick(/^PROJ(?:ETO)?(?: CODIGO)?$/), th:pick(/^TH$/), discipline:pick(/^DISCIPLINA$/), classification:pick(/^CLASSIFICACAO$/), work:pick(/^OBRA$/), document_number:number, document_title:title,
           base_date:pick(/^DATA\s+BA(?:SE)?$/, title+1), initial_issue_date:pick(/^(?:DATA\s+)?(?:EMISSAO(?: INICIAL)?|DATA INICIAL)$/,title+1), initial_revision:pick(/^REV(?:ISAO)? INICIAL$/,title+1), current_revision_date:pick(/^DATA\s+(?:REV(?:ISAO)?(?: ATUAL)?|ATUAL)$/,title+1), current_version:pick(/^(?:VER|VERSAO|REV(?:ISAO)? ATUAL)$/,title+1), forma:pick(/^FORM(?:A|ATO)?$/,title+1), page_count:pick(/^(?:(?:N|NO|NUM|NUMERO)\s+(?:DE\s+)?)?PAG(?:I|IN|INA|INAS|S)?$/,title+1), status:pick(/^STAT(?:U|US)?$/,title+1), progress:pick(/^(?:AVANCO(?: FINANCEIRO)?|AF|PERCENTUAL(?: DE AVANCO)?)$/,title+1)};
+        map.planned_start=pick(/^(?:DATA (?:DE )?)?INICIO (?:PREVISTO|PLANEJADO)$/);
+        map.delivery_date=pick(/^(?:(?:DATA (?:DE )?)?ENTREGA (?:PREVISTA|PREVISTO|PLANEJADA)|PRAZO (?:DE )?ENTREGA|DATA PREVISTA(?: DE ENTREGA)?)$/);
+        map.actual_delivery_date=pick(/^(?:DATA (?:DE )?)?ENTREGA (?:REAL|REALIZADA|EFETIVA)$/);
         const dates = labels.map((s,i)=>i).filter(i=>i>title && /^DATA$/.test(labels[i]));
         for (const field of ['base_date','initial_issue_date','current_revision_date']) {
           if (map[field] < 0 && dates.length) map[field] = dates.shift();
@@ -3508,7 +3570,8 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
           try {
             const row={document_number:number,document_title:title};
             for (const k of ['doc_type','project_code','th','discipline','classification','work','initial_revision','current_version','forma']) row[k]=txt(k);
-            for (const k of ['base_date','initial_issue_date','current_revision_date']) {try{row[k]=ldExcelDate(get(k),date1904);}catch(e){throw new Error(k+': '+e.message);}}
+            for (const k of ['base_date','initial_issue_date','current_revision_date','planned_start','delivery_date','actual_delivery_date']) {try{row[k]=ldExcelDate(get(k),date1904);}catch(e){throw new Error(k+': '+e.message);}}
+            if(row.planned_start&&row.delivery_date&&row.delivery_date<row.planned_start)throw new Error('Entrega prevista anterior ao início');
             row.item_number=ldExcelInteger(get('item_number'));
             row.page_count=ldExcelInteger(get('page_count'));
             row.status=ldExcelStatus(get('status'));
@@ -3566,12 +3629,12 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
           $('ldExcelWarnings').textContent=warnings.slice(0,30).join('\n')+(warnings.length>30?`\n... e mais ${warnings.length-30} avisos.`:'');
           $('ldExcelWarnings').hidden=!warnings.length;
           const cols=Object.keys(ldExcelFieldNames);
-          $('ldExcelPreviewBody').innerHTML=result.rows.slice(0,20).map(row=>'<tr>'+cols.map(k=>`<td>${escapeHTML(k==='progress'?row[k]+'%':k.endsWith('_date')?ldDate(row[k]):(row[k]??'—'))}</td>`).join('')+'</tr>').join('');
+          $('ldExcelPreviewBody').innerHTML=result.rows.slice(0,20).map(row=>'<tr>'+cols.map(k=>`<td>${escapeHTML(k==='progress'?row[k]+'%':(k.endsWith('_date')||k==='planned_start')?ldDate(row[k]):(row[k]??'—'))}</td>`).join('')+'</tr>').join('');
           $('ldExcelPreview').hidden=false;$('ldExcelSave').disabled=!ldExcelRows.length;
           ldExcelMessage(ldExcelRows.length?'Confira os dados e o destino antes de confirmar.':'Nenhum documento válido nesta aba.',!ldExcelRows.length);
         } catch(e){ldExcelMessage(e.message,true);}
       }
-      const ldExcelFieldNames={item_number:'ITEM',doc_type:'TIPO',project_code:'PROJ.',th:'TH',discipline:'DISCIPLINA',classification:'CLASSIFICAÇÃO',work:'OBRA',document_number:'Nº DOCUMENTO',document_title:'TÍTULO',base_date:'DATA BASE',initial_issue_date:'DATA EMISSÃO',initial_revision:'REV. INICIAL',current_revision_date:'DATA REV. ATUAL',current_version:'VERSÃO',forma:'FORMA',page_count:'Nº PÁGINAS',status:'STATUS',progress:'AVANÇO'};
+      const ldExcelFieldNames={item_number:'ITEM',doc_type:'TIPO',project_code:'PROJ.',th:'TH',discipline:'DISCIPLINA',classification:'CLASSIFICAÇÃO',work:'OBRA',document_number:'Nº DOCUMENTO',document_title:'TÍTULO',base_date:'DATA BASE',initial_issue_date:'DATA EMISSÃO',initial_revision:'REV. INICIAL',current_revision_date:'DATA REV. ATUAL',current_version:'VERSÃO',forma:'FORMA',page_count:'Nº PÁGINAS',status:'STATUS',progress:'AVANÇO',planned_start:'INÍCIO PREVISTO',delivery_date:'ENTREGA PREVISTA',actual_delivery_date:'ENTREGA REALIZADA'};
       function resetLdExcel() {ldExcelToken++;ldExcelBook=null;ldExcelRows=[];ldExcelOwner=null;$('ldExcelForm').reset();$('ldExcelSheet').innerHTML='<option value="">Selecione um arquivo</option>';$('ldExcelSheet').disabled=true;$('ldExcelPreview').hidden=true;$('ldExcelSave').disabled=true;ldExcelMessage('Escolha uma planilha Excel ou CSV.');}
       function openLdExcel() {
         if(!currentUser||!cloudReady||!ldReady||ldExcelBusy) return showToast('Aguarde o carregamento da LD ou confira a configuração do Supabase.');
@@ -3980,6 +4043,63 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         }
       });
 
+      // Gestão integrada: os documentos são a própria fonte de dados do cronograma.
+      const mgVendorStates={active:'Ativa',paused:'Suspensa',closed:'Encerrada'};
+      const mgStateLabels={late:'Atrasada',open:'Pendente',done:'Entregue',unscheduled:'Sem prazo',cancelled:'Cancelada'};
+      const mgDayMs=86400000;
+      let mgBusy=false;
+      function mgToday(){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());return ['year','month','day'].map(k=>p.find(x=>x.type===k).value).join('-');}
+      function mgDateNum(v){return v&&/^\d{4}-\d{2}-\d{2}$/.test(v)?Date.parse(v+'T00:00:00Z'):NaN;}
+      function mgPct(v){return Math.max(0,Math.min(100,Number(v)||0));}
+      function mgState(r){if(r.status==='CA')return 'cancelled';if(r.actual_delivery_date||r.status==='AP')return 'done';if(!r.delivery_date)return 'unscheduled';return r.delivery_date<mgToday()?'late':'open';}
+      function mgRows(){return [...ldDocuments.map(d=>({...d,kind:'document',title:d.document_title,code:d.document_number})),...mgActivities.map(a=>({...a,kind:'activity',code:'Atividade adicional'}))];}
+      function mgVendorName(id){return mgVendors.find(v=>v.id===id)?.name||'Sem subcontratada';}
+      function mgListName(id){return ldLists.find(l=>l.id===id)?.code||'Sem LD';}
+      function mgFillSelect(id,rows,empty,selected,all=false){const el=$(id); const old=selected===undefined?el.value:selected;el.replaceChildren(new Option(empty,all?'all':''));for(const r of rows)el.add(new Option(r.label,r.id));if([...el.options].some(o=>o.value===old))el.value=old;}
+      function mgVendorOptions(){return mgVendors.map(v=>({id:v.id,label:v.name+(v.contract_number?' · '+v.contract_number:'')}));}
+      function mgListOptions(){return ldLists.map(l=>({id:l.id,label:l.code+' · Rev. '+(l.revision||'—')}));}
+      function mgStats(rows){const live=rows.filter(r=>r.status!=='CA');return {total:rows.length,done:live.filter(r=>mgState(r)==='done').length,late:live.filter(r=>mgState(r)==='late').length,unscheduled:live.filter(r=>mgState(r)==='unscheduled').length,average:live.length?Math.round(live.reduce((s,r)=>s+mgPct(r.progress),0)/live.length):0};}
+      function mgStat(label,value,detail){return `<div class="mg-stat"><span>${escapeHTML(label)}</span><strong>${escapeHTML(value)}</strong><small>${escapeHTML(detail)}</small></div>`;}
+      function mgNotice(id){const el=$(id);el.hidden=mgReady&&!mgLoadError;el.classList.toggle('error',!!mgLoadError);el.textContent=mgLoadError||'Carregando dados compartilhados…';}
+      function mgMonthBounds(){const month=$('mgMonth').value||mgToday().slice(0,7);const [y,m]=month.split('-').map(Number);const span=Number($('mgSpan').value)||3;const start=Date.UTC(y,m-1,1),end=Date.UTC(y,m-1+span,1);const size=end-start;const months=Array.from({length:span},(_,i)=>{const a=Date.UTC(y,m-1+i,1),b=Date.UTC(y,m+i,1);return {left:(a-start)/size*100,width:(b-a)/size*100,label:new Intl.DateTimeFormat('pt-BR',{month:'short',year:'2-digit',timeZone:'UTC'}).format(new Date(a))};});return{start,end,size,months};}
+      function mgTrack(r,b){const end=mgDateNum(r.delivery_date),start=mgDateNum(r.planned_start),today=mgDateNum(mgToday());const pos=v=>(v-b.start)/b.size*100;const state=mgState(r);let parts=b.months.slice(1).map(m=>`<i class="mg-tick" style="left:${m.left}%"></i>`).join('');if(today>=b.start&&today<b.end)parts+=`<i class="mg-today" style="left:${pos(today)}%" title="Hoje"></i>`;if(Number.isFinite(end)){if(Number.isFinite(start)&&start<=end){const a=Math.max(start,b.start),z=Math.min(end+mgDayMs,b.end);if(z>a)parts+=`<span class="mg-bar ${state}" style="left:${pos(a)}%;width:${(z-a)/b.size*100}%" title="${escapeHTML(ldDate(r.planned_start)+' a '+ldDate(r.delivery_date))}"><i style="width:${mgPct(r.progress)}%"></i></span>`;}else if(end>=b.start&&end<b.end){parts+=`<span class="mg-milestone ${state}" style="left:${pos(end+mgDayMs/2)}%" title="${escapeHTML(ldDate(r.delivery_date))}"></span>`;}}return `<div class="mg-track">${parts}</div>`;}
+      function renderManagement(){if(activePage==='schedule')renderSchedule();if(activePage==='vendors')renderVendors();}
+      function renderSchedule(){
+        mgNotice('mgScheduleMessage');$('mgNewActivity').disabled=!mgReady||!ldReady||mgBusy;
+        mgFillSelect('mgScheduleList',mgListOptions(),'Todas as LDs',undefined,true);mgFillSelect('mgScheduleVendor',[{id:'none',label:'Sem subcontratada'},...mgVendorOptions()],'Todas as empresas',undefined,true);
+        const list=$('mgScheduleList').value,vendor=$('mgScheduleVendor').value,status=$('mgScheduleStatus').value,term=$('mgScheduleSearch').value.trim().toLocaleLowerCase('pt-BR');
+        const scoped=mgRows().filter(r=>(list==='all'||r.list_id===list)&&(vendor==='all'||(vendor==='none'?!r.subcontractor_id:r.subcontractor_id===vendor))&&(!term||[r.title,r.code,r.project_code,r.discipline,mgListName(r.list_id),mgVendorName(r.subcontractor_id)].join(' ').toLocaleLowerCase('pt-BR').includes(term)));
+        const stats=mgStats(scoped);$('mgScheduleStats').innerHTML=[mgStat('Registros',stats.total,'Documentos e atividades'),mgStat('Entregues',stats.done,'Entrega registrada ou aprovado'),mgStat('Atrasadas',stats.late,'Prazo vencido e não entregue'),mgStat('Sem prazo',stats.unscheduled,'A programar')].join('');
+        const rows=scoped.filter(r=>status==='all'||mgState(r)===status).sort((a,b)=>(a.delivery_date||'9999').localeCompare(b.delivery_date||'9999')||String(a.title).localeCompare(String(b.title)));
+        const bounds=mgMonthBounds();const axis=bounds.months.map(m=>`<span style="width:${m.width}%">${escapeHTML(m.label)}</span>`).join('');
+        $('mgGantt').innerHTML=`<table class="mg-gantt-table"><thead><tr><th>Documento / atividade</th><th>Entrega prevista</th><th>Situação</th><th>Avanço</th><th class="mg-timeline-cell"><div class="mg-axis">${axis}</div></th><th>Ações</th></tr></thead><tbody>${rows.length?rows.map(r=>`<tr><td><strong>${escapeHTML(r.title)}</strong><small>${escapeHTML(r.code)} · ${escapeHTML(mgListName(r.list_id))}</small><small>${escapeHTML(mgVendorName(r.subcontractor_id))}</small></td><td>${escapeHTML(ldDate(r.delivery_date))}${r.actual_delivery_date?`<small>Real: ${escapeHTML(ldDate(r.actual_delivery_date))}</small>`:''}</td><td><span class="mg-pill ${mgState(r)}">${mgStateLabels[mgState(r)]}</span></td><td>${mgPct(r.progress)}%</td><td class="mg-timeline-cell">${mgTrack(r,bounds)}</td><td><button class="btn" type="button" data-mg-edit="${escapeHTML(r.id)}" data-mg-kind="${r.kind}" ${!mgReady||!ldReady?'disabled':''}>Editar</button></td></tr>`).join(''):'<tr><td colspan="6"><div class="mg-empty">Nenhum registro encontrado. Cadastre documentos na LD ou crie uma atividade.</div></td></tr>'}</tbody></table>`;
+        $('mgScheduleFooter').textContent=`${rows.length} registro(s) exibido(s) · O gráfico apresenta apenas os prazos dentro do período selecionado. Registros sem data permanecem na lista. Avanço vem da origem; entrega e aprovação não são a mesma informação.`;
+      }
+      function renderVendors(){
+        mgNotice('mgVendorMessage');$('mgNewVendor').disabled=!mgReady||mgBusy;const rows=mgRows();const term=$('mgVendorSearch').value.trim().toLocaleLowerCase('pt-BR'),status=$('mgVendorStatus').value;
+        const assigned=rows.filter(r=>r.subcontractor_id);$('mgVendorStats').innerHTML=[mgStat('Empresas',mgVendors.length,'Total cadastrado'),mgStat('Ativas',mgVendors.filter(v=>v.status==='active').length,'Contratos ativos'),mgStat('Entregas vinculadas',assigned.length,'Documentos e atividades'),mgStat('Atrasadas',mgStats(assigned).late,'Entregas vencidas')].join('');
+        const filtered=mgVendors.filter(v=>(status==='all'||v.status===status)&&[v.name,v.contract_number,v.contact,v.scope].join(' ').toLocaleLowerCase('pt-BR').includes(term));
+        $('mgVendorCards').innerHTML=filtered.length?filtered.map(v=>{const linked=rows.filter(r=>r.subcontractor_id===v.id),s=mgStats(linked);const next=linked.filter(r=>['late','open'].includes(mgState(r))&&r.delivery_date).sort((a,b)=>a.delivery_date.localeCompare(b.delivery_date))[0];return `<article class="mg-vendor"><div class="mg-vendor-head"><div><h4>${escapeHTML(v.name)}</h4><p>${escapeHTML(v.contract_number||'Sem nº de contrato')}</p></div><span class="mg-pill ${v.status}">${mgVendorStates[v.status]||'—'}</span></div><p>${escapeHTML(v.scope||'Escopo não informado')}</p><p>Responsável: ${escapeHTML(v.contact||'—')}<br>Contato: ${escapeHTML([v.email,v.phone].filter(Boolean).join(' · ')||'—')}<br>Vigência: ${escapeHTML(ldDate(v.start_date))} a ${escapeHTML(ldDate(v.end_date))}</p><div class="mg-vendor-numbers"><div><b>${s.total}</b><small>Vinculadas</small></div><div><b>${s.done}</b><small>Entregues</small></div><div><b>${s.late}</b><small>Atrasadas</small></div></div><p>Avanço médio: <strong>${s.average}%</strong> · ${s.unscheduled} sem prazo</p><div class="mg-vendor-track"><i style="width:${s.average}%"></i></div><p>Prazo pendente mais próximo: ${escapeHTML(next?ldDate(next.delivery_date)+' · '+next.title:'—')}</p><div class="mg-actions"><button class="btn btn-primary" data-mg-vendor-plan="${escapeHTML(v.id)}" type="button">Ver entregas</button><button class="btn" data-mg-vendor-edit="${escapeHTML(v.id)}" type="button">Editar</button><button class="btn btn-danger" data-mg-vendor-delete="${escapeHTML(v.id)}" type="button">Excluir</button></div></article>`;}).join(''):'<div class="mg-empty">Nenhuma subcontratada encontrada. Cadastre uma empresa e vincule seus documentos na LD.</div>';
+      }
+      function mgOpenVendor(v=null){if(!mgReady||!currentUser||mgBusy)return; $('mgVendorForm').reset();$('mgVendorFormError').textContent='';$('mgVendorId').value=v?.id||'';$('mgVendorDialogTitle').textContent=v?'Editar subcontratada':'Nova subcontratada';const map={mgVendorName:'name',mgVendorContract:'contract_number',mgVendorContact:'contact',mgVendorEmail:'email',mgVendorPhone:'phone',mgVendorStart:'start_date',mgVendorEnd:'end_date',mgVendorState:'status',mgVendorScope:'scope',mgVendorNotes:'notes'};Object.entries(map).forEach(([id,k])=>$(id).value=v?.[k]??(k==='status'?'active':''));$('mgVendorDialog').showModal();}
+      function mgOpenActivity(a=null){if(!mgReady||!ldReady||!currentUser||mgBusy)return;$('mgActivityForm').reset();$('mgActivityFormError').textContent='';$('mgActivityId').value=a?.id||'';$('mgActivityTitle').textContent=a?'Editar atividade':'Nova atividade';mgFillSelect('mgActivityList',mgListOptions(),'Sem LD',a ? (a.list_id||'') : ($('mgScheduleList').value==='all'?'':$('mgScheduleList').value));mgFillSelect('mgActivityVendor',mgVendorOptions(),'Sem subcontratada',a ? (a.subcontractor_id||'') : (['all','none'].includes($('mgScheduleVendor').value)?'':$('mgScheduleVendor').value));const map={mgActivityName:'title',mgActivityStart:'planned_start',mgActivityDue:'delivery_date',mgActivityActual:'actual_delivery_date',mgActivityState:'status',mgActivityProgress:'progress',mgActivityNotes:'notes'};Object.entries(map).forEach(([id,k])=>$(id).value=a?.[k]??(k==='status'?'DE':k==='progress'?0:''));$('mgActivityDelete').hidden=!a;$('mgActivityDialog').showModal();}
+      async function mgSave(event,kind){event.preventDefault();if(mgBusy||!mgReady||!currentUser||!cloudReady)return;const vendor=kind==='vendor',prefix=vendor?'mgVendor':'mgActivity',errorEl=$(prefix+'FormError'),button=$(prefix+'Save'),id=$(prefix+'Id').value,owner=currentUser.id,session=taskSessionVersion,table=vendor?'arkon_subcontractors':'arkon_schedule_activities';const val=k=>$(prefix+k).value.trim();let payload=vendor?{name:val('Name'),contract_number:val('Contract'),contact:val('Contact'),email:val('Email'),phone:val('Phone'),start_date:val('Start')||null,end_date:val('End')||null,status:val('State'),scope:val('Scope'),notes:val('Notes')}:{title:val('Name'),list_id:val('List')||null,subcontractor_id:val('Vendor')||null,planned_start:val('Start')||null,delivery_date:val('Due')||null,actual_delivery_date:val('Actual')||null,status:val('State'),progress:mgPct(val('Progress')),notes:val('Notes')};const start=vendor?payload.start_date:payload.planned_start,end=vendor?payload.end_date:payload.delivery_date;if(!(vendor?payload.name:payload.title)){errorEl.textContent='Informe o nome ou título.';return;}if(start&&end&&end<start){errorEl.textContent='A data final não pode anteceder a inicial.';return;}payload={...payload,user_id:owner,updated_at:new Date().toISOString()};mgBusy=true;button.disabled=true;errorEl.textContent='Salvando…';try{const q=id?supabaseClient.from(table).update(payload).eq('id',id):supabaseClient.from(table).insert(payload);const {data,error}=await q.select('*').single();if(error)throw error;if(currentUser?.id!==owner||taskSessionVersion!==session)return;const arr=vendor?mgVendors:mgActivities;if(id){const i=arr.findIndex(r=>r.id===id);if(i>=0)arr[i]=data;else arr.push(data);}else arr.push(data);$(prefix+'Dialog').close();renderManagement();showToast(vendor?'Subcontratada salva.':'Atividade salva.');}catch(e){if(currentUser?.id===owner)errorEl.textContent='Não foi possível salvar: '+(e.message||'Confira a conexão.');}finally{mgBusy=false;button.disabled=false;renderManagement();}}
+      async function mgDelete(kind,id){if(mgBusy||!mgReady||!currentUser||!cloudReady)return;const vendor=kind==='vendor',row=(vendor?mgVendors:mgActivities).find(r=>r.id===id);if(!row)return;if(!confirm(vendor?`Excluir a empresa ${row.name}? Os documentos e atividades serão mantidos, mas ficarão sem esta subcontratada.`:`Excluir a atividade ${row.title}?`))return;const owner=currentUser.id,session=taskSessionVersion;mgBusy=true;try{const {data,error}=await supabaseClient.from(vendor?'arkon_subcontractors':'arkon_schedule_activities').delete().eq('id',id).select('id').maybeSingle();if(error||!data)throw error||new Error('Registro não encontrado.');if(currentUser?.id!==owner||taskSessionVersion!==session)return;if(vendor){mgVendors=mgVendors.filter(v=>v.id!==id);ldDocuments=ldDocuments.map(d=>d.subcontractor_id===id?{...d,subcontractor_id:null}:d);mgActivities=mgActivities.map(a=>a.subcontractor_id===id?{...a,subcontractor_id:null}:a);}else{mgActivities=mgActivities.filter(a=>a.id!==id);if($('mgActivityDialog').open)$('mgActivityDialog').close();}renderLd();showToast('Registro excluído.');}catch(e){showToast('Não foi possível excluir: '+(e.message||'Verifique a conexão.'));}finally{mgBusy=false;renderManagement();}}
+      function mgShiftMonth(delta){const [y,m]=($('mgMonth').value||mgToday().slice(0,7)).split('-').map(Number);const d=new Date(Date.UTC(y,m-1+delta,1));$('mgMonth').value=d.toISOString().slice(0,7);renderSchedule();}
+      function mgCanRefresh(){return currentUser&&cloudReady&&!ldExcelBusy&&!mgBusy&&!ldLoading&&!document.hidden&&!['ldListDialog','ldDocDialog','ldPasteDialog','ldExcelDialog','mgVendorDialog','mgActivityDialog'].some(id=>$(id).open);}
+      function mgReset(){mgVendors=[];mgActivities=[];mgReady=false;mgLoadError='';for(const id of ['mgVendorDialog','mgActivityDialog','ldDocDialog','ldListDialog','ldPasteDialog'])if($(id).open)$(id).close();}
+      $('mgMonth').value=mgToday().slice(0,7);
+      for(const [id,page] of [['scheduleNavBtn','schedule'],['vendorsNavBtn','vendors']])$(id).addEventListener('click',()=>{setActivePage(page);if(mobileViewport.matches)closeMobileSidebar();});
+      for(const id of ['mgScheduleList','mgScheduleVendor','mgScheduleStatus','mgMonth','mgSpan'])$(id).addEventListener('change',renderSchedule);
+      $('mgScheduleSearch').addEventListener('input',renderSchedule);$('mgVendorSearch').addEventListener('input',renderVendors);$('mgVendorStatus').addEventListener('change',renderVendors);
+      $('mgPrevMonth').addEventListener('click',()=>mgShiftMonth(-1));$('mgNextMonth').addEventListener('click',()=>mgShiftMonth(1));
+      $('mgNewActivity').addEventListener('click',()=>mgOpenActivity());$('mgNewVendor').addEventListener('click',()=>mgOpenVendor());
+      $('mgScheduleRefresh').addEventListener('click',()=>{if(mgCanRefresh())loadLdData();});$('mgVendorRefresh').addEventListener('click',()=>{if(mgCanRefresh())loadLdData();});
+      $('mgVendorForm').addEventListener('submit',e=>mgSave(e,'vendor'));$('mgActivityForm').addEventListener('submit',e=>mgSave(e,'activity'));$('mgActivityDelete').addEventListener('click',()=>mgDelete('activity',$('mgActivityId').value));
+      document.querySelectorAll('[data-mg-close]').forEach(b=>b.addEventListener('click',()=>{if(!mgBusy)$(b.dataset.mgClose).close();}));for(const id of ['mgVendorDialog','mgActivityDialog'])$(id).addEventListener('cancel',e=>{if(mgBusy)e.preventDefault();});
+      $('mgGantt').addEventListener('click',e=>{const b=e.target.closest('[data-mg-edit]');if(!b||!mgReady||!ldReady)return;if(b.dataset.mgKind==='activity'){const a=mgActivities.find(x=>x.id===b.dataset.mgEdit);if(a)mgOpenActivity(a);}else{const d=ldDocuments.find(x=>x.id===b.dataset.mgEdit);if(d){activeLdId=d.list_id;openLdDocDialog(d);}}});
+      $('mgVendorCards').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.mgVendorPlan){setActivePage('schedule');$('mgScheduleList').value='all';$('mgScheduleVendor').value=b.dataset.mgVendorPlan;$('mgScheduleStatus').value='all';$('mgScheduleSearch').value='';renderSchedule();}if(b.dataset.mgVendorEdit){const v=mgVendors.find(x=>x.id===b.dataset.mgVendorEdit);if(v)mgOpenVendor(v);}if(b.dataset.mgVendorDelete)mgDelete('vendor',b.dataset.mgVendorDelete);});
+
       // Módulo Lista de Documentos: somente metadados, sem upload de arquivos.
       $("ldNavBtn").addEventListener("click", () => {
         setActivePage("ld");
@@ -4113,7 +4233,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         if($("accountDeleteConfirm").value!=="EXCLUIR")return accountMessage("Digite EXCLUIR para confirmar.",true);
         const owner=currentUser.id,password=$("accountDeletePassword").value;
         if(!password)return;
-        if(cloudSaveBusy||cloudSaveTimer!==null||ldExcelBusy)return accountMessage("Aguarde as gravações em andamento e tente novamente.",true);
+        if(cloudSaveBusy||cloudSaveTimer!==null||ldExcelBusy||mgBusy)return accountMessage("Aguarde as gravações em andamento e tente novamente.",true);
         setAccountBusy(true);accountMessage("Confirmando senha e excluindo conta...");
         try {
           const {data,error}=await supabaseClient.auth.getSession();if(error||!data.session?.access_token||currentUser?.id!==owner||data.session.user.id!==owner)throw new Error("Sessão inválida. Entre novamente.");
@@ -4122,6 +4242,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
           if(currentUser?.id!==owner)return;
           resetTaskSession();currentUser=null;renderAccountIdentity();
           try{localStorage.removeItem(STORAGE_KEY);localStorage.removeItem(STORAGE_OWNER_KEY);}catch(_){}
+          mgReset();ldLoadVersion++;ldLoading=false;
           ldLists=[];ldDocuments=[];activeLdId=null;ldReady=false;ldLoadError="";renderLd();render();
           accountDialog.close();appShell.inert=true;$("authGate").classList.remove("hidden");$("authPassword").value="";$("authEmail").value="";
           setActivePage("overview");setAuthMode("login");
@@ -4133,7 +4254,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
 
       $("logoutBtn").addEventListener("click", async () => {
         if (!supabaseClient) return;
-        if (cloudSaveBusy) { showToast("Aguarde a sincronização antes de sair."); return; }
+        if (cloudSaveBusy || mgBusy || ldExcelBusy) { showToast("Aguarde a sincronização antes de sair."); return; }
         if (cloudSaveTimer !== null) {
           clearTimeout(cloudSaveTimer);
           cloudSaveTimer = null;
@@ -4193,13 +4314,13 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       setInterval(checkCloudUpdates, 20000);
       // Mantém a LD compartilhada atualizada entre diferentes contas/dispositivos.
       setInterval(() => {
-        if (activePage === "ld" && currentUser && cloudReady && !ldExcelBusy && !document.hidden) {
+        if (["ld","schedule","vendors"].includes(activePage) && mgCanRefresh()) {
           loadLdData();
         }
       }, 30000);
       window.addEventListener("focus", checkCloudUpdates);
       window.addEventListener("focus", () => {
-        if (activePage === "ld" && currentUser && cloudReady && !ldExcelBusy) loadLdData();
+        if (["ld","schedule","vendors"].includes(activePage) && mgCanRefresh()) loadLdData();
       });
     })();
   </script>
