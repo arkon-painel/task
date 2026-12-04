@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#151f38">
   <meta name="description" content="Organize tarefas, acompanhe prazos e programe atividades recorrentes com o Arkon Tarefas.">
-  <title>Arkon Tarefas — Gestão de tarefas</title>
+  <title>Arkon Tarefas — Gestão de tarefas na nuvem</title>
   <style>
     :root {
       --bg: #f4f6fa;
@@ -2073,6 +2073,43 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
 @media(max-width:760px){.news-hero{display:grid;padding:20px;border-radius:16px;gap:15px}.news-hero h2{font-size:22px}.news-hero p{font-size:11px}.news-hero-actions{display:grid;grid-template-columns:1fr 1fr}.news-hero-actions .btn{width:100%;font-size:11px}.news-layout{grid-template-columns:1fr;gap:12px}.news-side{position:static;grid-template-columns:1fr 1fr;order:-1}.news-side-card{padding:12px}.news-side-card h3{font-size:11px}.news-side-card p,.news-side-stat{font-size:9px}.news-side-stat strong{font-size:12px}.news-toolbar{align-items:stretch;padding:11px;gap:9px}.news-tabs{order:2}.news-search{width:100%;order:1}.news-post-head{padding:13px 13px 8px}.news-post-body{padding:0 13px 12px}.news-post-foot{padding:10px 13px}.news-post-title{font-size:15px}.news-post-text{font-size:11px}.news-gallery img{height:160px}.news-gallery:not(.one) img{height:125px}.news-gallery img:first-child:nth-last-child(n+3){height:175px}.news-dialog{width:calc(100% - 12px);max-height:94dvh;border-radius:17px 17px 10px 10px}.news-dialog-head{padding:17px 16px 12px}.news-form{padding:14px 16px 18px}.news-form-actions{position:sticky;bottom:0;background:#fff;padding:10px 0 0}.news-form-actions .btn{flex:1}.news-side{grid-template-columns:1fr 1fr}}
 @media(max-width:390px){.news-side{grid-template-columns:1fr}.news-hero-actions{grid-template-columns:1fr}.news-post-head{gap:8px}.news-avatar{width:34px;height:34px;flex-basis:34px}}
 
+
+/* Painel compacto de notícias na Visão geral. O mural completo permanece acessível pelo botão Ver mural. */
+.nav-btn[hidden],.news-dashboard-actions [hidden]{display:none!important}
+.news-dashboard-card{display:flex;flex-direction:column;min-width:0;gap:12px;min-height:100%;}
+.news-dashboard-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+.news-dashboard-heading{display:flex;align-items:center;gap:10px;min-width:0;}
+.news-dashboard-icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:11px;background:#eef1ff;color:#5358cb;}
+.news-dashboard-heading h2{margin:0;color:#253249;font-size:13px;letter-spacing:-.1px;}
+.news-dashboard-heading p{margin:4px 0 0;color:#8b97a8;font-size:10px;line-height:1.4;}
+.news-dashboard-live{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:999px;background:#eaf7f0;color:#21805b;font-size:9px;font-weight:800;white-space:nowrap;}
+.news-dashboard-live i{width:6px;height:6px;border-radius:50%;background:#27a36c;box-shadow:0 0 0 3px #27a36c1b;}
+.news-dashboard-list{display:grid;gap:8px;min-width:0;}
+.news-dashboard-item{width:100%;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;border:1px solid #edf0f5;border-radius:11px;padding:8px;background:#fff;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease;}
+.news-dashboard-item:hover{background:#f8f9ff;border-color:#dfe4ff;transform:translateY(-1px);}
+.news-dashboard-thumb{width:58px;height:58px;flex:0 0 58px;object-fit:cover;border-radius:8px;background:#f0f3f8;}
+.news-dashboard-thumb-placeholder{display:grid;place-items:center;color:#6573cf;background:#eef1ff;}
+.news-dashboard-item-copy{display:grid;gap:4px;min-width:0;flex:1;}
+.news-dashboard-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;}
+.news-dashboard-category{font-size:8px;text-transform:uppercase;letter-spacing:.35px;color:#4c59c6;background:#eef0ff;border-radius:5px;padding:3px 5px;white-space:nowrap;}
+.news-dashboard-category.aviso,.news-dashboard-category.comunicado{color:#98651b;background:#fff5df;}
+.news-dashboard-category.qualidade{color:#177b57;background:#e8f6ef;}
+.news-dashboard-category.bom-dia{color:#a15d1b;background:#fff0e1;}
+.news-dashboard-meta time{font-size:8px;color:#98a2b1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.news-dashboard-item-copy>strong{font-size:10px;line-height:1.35;color:#26354b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.news-dashboard-item-copy>small{font-size:9px;line-height:1.4;color:#78869a;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.news-dashboard-empty{min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:13px;text-align:center;border:1px dashed #dce3ed;border-radius:11px;color:#7d8ba0;font-size:10px;line-height:1.5;}
+.news-dashboard-empty strong{font-size:11px;color:#394960;}
+.news-dashboard-empty small{font-size:9px;max-width:220px;}
+.news-dashboard-empty-icon{width:27px;height:27px;display:grid;place-items:center;border-radius:9px;background:#eef1ff;color:#5863ce;font-size:16px;}
+.news-dashboard-actions{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:auto;padding-top:2px;}
+.news-dashboard-actions .btn{min-height:33px;font-size:9px;padding:7px 9px;}
+.news-dashboard-actions .btn-primary{color:#fff;}
+.app.overview-mode .dashboard-aside{grid-template-columns:repeat(4,minmax(0,1fr));}
+.app.overview-mode .news-dashboard-card{grid-column:auto;}
+@media(max-width:1200px){.app.overview-mode .dashboard-aside{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:760px){.app.overview-mode .dashboard-aside{grid-template-columns:1fr;}.news-dashboard-card{min-height:0}.news-dashboard-item{padding:9px}.news-dashboard-thumb{width:64px;height:64px;flex-basis:64px}.news-dashboard-item-copy>strong{font-size:12px}.news-dashboard-item-copy>small{font-size:10px}.news-dashboard-meta time{font-size:9px}.news-dashboard-actions .btn{min-height:40px;font-size:11px}}
+
 </style>
 </head>
 <body>
@@ -2138,7 +2175,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
           <button class="nav-btn" id="ldNavBtn" type="button" title="Lista de Documentos" aria-label="Lista de Documentos"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5a1.5 1.5 0 0 1 1-1.5Z"/><path d="M14 3.5V8h4M9 12h6M9 15.5h6M9 19h4"/></svg></span><span class="nav-text">LD</span></button>
           <button class="nav-btn" id="scheduleNavBtn" type="button" title="Cronogramas" aria-label="Cronogramas"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M7 14h5m-2 3h7"/></svg></span><span class="nav-text">Cronogramas</span></button>
           <button class="nav-btn" id="vendorsNavBtn" type="button" title="Subcontratadas" aria-label="Subcontratadas"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="13" height="18" rx="2"/><path d="M16 10h5v11H3M7 7h1m3 0h1M7 11h1m3 0h1M7 15h1m3 0h1M9 21v-3"/></svg></span><span class="nav-text">Subcontratadas</span></button>
-          <button class="nav-btn" id="newsNavBtn" type="button" title="Notícias" aria-label="Notícias"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h14a2 2 0 0 1 2 2v13H6a3 3 0 0 1-3-3v-10a2 2 0 0 1 1-2Z"/><path d="M7 8h9M7 12h9M7 16h5M3 7v10"/></svg></span><span class="nav-text">Notícias</span><span class="news-nav-dot" id="newsNavDot" hidden></span></button>
+          <button class="nav-btn" id="newsNavBtn" type="button" title="Gerenciar notícias" aria-label="Gerenciar notícias" hidden><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h14a2 2 0 0 1 2 2v13H6a3 3 0 0 1-3-3v-10a2 2 0 0 1 1-2Z"/><path d="M7 8h9M7 12h9M7 16h5M3 7v10"/></svg></span><span class="nav-text">Gerenciar notícias</span><span class="news-nav-dot" id="newsNavDot" hidden></span></button>
           <button class="nav-btn" id="emailAlertsBtn" type="button" title="Alertas por e-mail" aria-label="Alertas por e-mail"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg></span><span class="nav-text">Alertas por e-mail</span></button>
         </div>
       </nav>
@@ -2295,6 +2332,18 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
               <div class="priority-row"><div><span>Alta</span><b id="priorityHighCount">0</b></div><div class="priority-track"><i id="priorityHighBar" class="priority-high-bar"></i></div></div>
               <div class="priority-row"><div><span>Média</span><b id="priorityMediumCount">0</b></div><div class="priority-track"><i id="priorityMediumBar" class="priority-medium-bar"></i></div></div>
               <div class="priority-row"><div><span>Baixa</span><b id="priorityLowCount">0</b></div><div class="priority-track"><i id="priorityLowBar" class="priority-low-bar"></i></div></div>
+            </div>
+          </section>
+
+          <section class="insight-card news-dashboard-card" id="newsDashboardCard" aria-labelledby="newsDashboardTitle">
+            <div class="news-dashboard-head">
+              <div class="news-dashboard-heading"><span class="news-dashboard-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h14a2 2 0 0 1 2 2v13H6a3 3 0 0 1-3-3v-10a2 2 0 0 1 1-2Z"/><path d="M7 8h9M7 12h9M7 16h5M3 7v10"/></svg></span><div><h2 id="newsDashboardTitle">Notícias da equipe</h2><p>Comunicados e registros da Qualidade</p></div></div>
+              <span class="news-dashboard-live"><i></i> Mural</span>
+            </div>
+            <div class="news-dashboard-list" id="newsDashboardList" aria-live="polite"><div class="news-dashboard-empty">Carregando notícias...</div></div>
+            <div class="news-dashboard-actions">
+              <button class="btn btn-small" id="newsDashboardViewAll" type="button">Ver mural completo <span aria-hidden="true">→</span></button>
+              <button class="btn btn-small btn-primary" id="newsDashboardPublish" type="button" hidden>＋ Publicar</button>
             </div>
           </section>
 
@@ -3001,6 +3050,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
           await loadLdData();
           if (!stillCurrent()) return;
           setupNewsRealtime();
+          loadNews(true); // alimenta o painel de notícias da Visão geral para todas as contas autenticadas
           $("authGate").classList.add("hidden");
           appShell.inert = false;
           setCloudState("saved", "Salvo na nuvem");
@@ -3260,7 +3310,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         $("ldNavBtn").classList.toggle("active",activePage === "ld");
         $("scheduleNavBtn").classList.toggle("active",activePage === "schedule");
         $("vendorsNavBtn").classList.toggle("active",activePage === "vendors");
-        $("newsNavBtn").classList.toggle("active",activePage === "news");
+        $("newsNavBtn").classList.toggle("active",activePage === "news" && newsCanPublish);
         document.querySelectorAll("[data-nav]").forEach(btn => btn.classList.toggle("active",activePage === "tasks" && btn.dataset.nav === activeFilter));
       }
       function setActivePage(page) {
@@ -4367,12 +4417,32 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
           newsPosts=await Promise.all((postsResult.data||[]).map(async post=>({...post,image_urls:await newsSignedImages(post.image_paths||[])})));
           if(currentUser?.id!==owner||session!==taskSessionVersion)return;
           newsReady=true;$("newsNewPostBtn").disabled=!newsCanPublish;$("newsGoodMorningBtn").disabled=!newsCanPublish;
-          $("newsPermissionHint").textContent=newsCanPublish?"Sua conta está autorizada a publicar no mural. Todos os usuários autenticados podem visualizar as notícias.":"Todos os usuários autenticados podem visualizar. A publicação é restrita aos usuários autorizados da equipe de Qualidade.";
+          // O menu de gestão e os controles de publicação aparecem somente para contas autorizadas da Qualidade.
+          $("newsNavBtn").hidden=!newsCanPublish;$("newsDashboardPublish").hidden=!newsCanPublish;
+          $("newsPermissionHint").textContent=newsCanPublish?"Sua conta está autorizada a publicar e gerenciar suas notícias. Todos os usuários autenticados podem visualizar o mural.":"Sua conta possui acesso de visualização. Publicações são restritas às contas autorizadas da equipe de Qualidade.";
           newsStatus(newsCanPublish?"Mural atualizado. Você tem permissão para publicar.":"Mural atualizado. Sua conta possui acesso de visualização.");renderNews();
-        }catch(error){if(currentUser?.id===owner){console.error("Erro ao carregar mural:",error);newsStatus("Não foi possível carregar o mural. Execute supabase-noticias.sql e confira as políticas do Supabase Storage.",true);$("newsFeed").innerHTML='<div class="news-empty"><div class="news-empty-icon">!</div><strong>Mural indisponível</strong><span>Verifique a instalação da estrutura de notícias no Supabase e tente atualizar.</span></div>';}}
+        }catch(error){if(currentUser?.id===owner){console.error("Erro ao carregar mural:",error);newsReady=false;newsStatus("Não foi possível carregar o mural. Verifique a instalação de notícias no Supabase e tente novamente.",true);$("newsFeed").innerHTML='<div class="news-empty"><div class="news-empty-icon">!</div><strong>Mural indisponível</strong><span>Verifique a instalação da estrutura de notícias no Supabase e tente atualizar.</span></div>';$("newsDashboardList").innerHTML='<div class="news-dashboard-empty"><strong>Notícias indisponíveis</strong><small>Não foi possível conectar ao mural. Tente atualizar a página.</small></div>';}}
         finally{newsLoading=false;}
       }
+      function renderNewsDashboard(){
+        const target=$("newsDashboardList");
+        if(!target)return;
+        if(!currentUser){target.innerHTML='<div class="news-dashboard-empty">Entre na sua conta para visualizar os comunicados.</div>';return;}
+        if(!newsReady){target.innerHTML='<div class="news-dashboard-empty">Carregando notícias do mural...</div>';return;}
+        const posts=newsPosts.slice(0,3);
+        if(!posts.length){target.innerHTML=`<div class="news-dashboard-empty"><span class="news-dashboard-empty-icon">✦</span><strong>Nenhuma notícia publicada</strong><small>${newsCanPublish?'Compartilhe o primeiro comunicado com a equipe.':'As novidades publicadas pela Qualidade aparecerão aqui.'}</small></div>`;return;}
+        target.innerHTML=posts.map(post=>{
+          const category=post.category||"geral";
+          const summary=String(post.body||"").replace(/\s+/g," ").trim().slice(0,118);
+          const image=(post.image_urls||[])[0];
+          return `<button class="news-dashboard-item" type="button" data-news-dashboard-open="${escapeHTML(post.id)}">
+            ${image?`<img class="news-dashboard-thumb" src="${escapeHTML(image)}" alt="" loading="lazy">`:`<span class="news-dashboard-thumb news-dashboard-thumb-placeholder"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h14a2 2 0 0 1 2 2v13H6a3 3 0 0 1-3-3v-10a2 2 0 0 1 1-2Z"/><path d="M7 8h9M7 12h9M7 16h5"/></svg></span>`}
+            <span class="news-dashboard-item-copy"><span class="news-dashboard-meta"><b class="news-dashboard-category ${escapeHTML(category)}">${escapeHTML(newsCategories[category]||"Geral")}</b><time>${escapeHTML(newsDate(post.created_at))}</time></span><strong>${escapeHTML(post.title||"Publicação")}</strong><small>${escapeHTML(summary)}${String(post.body||"").length>118?"…":""}</small></span>
+          </button>`;
+        }).join("");
+      }
       function renderNews(){
+        renderNewsDashboard();
         const term=$("newsSearch").value.trim().toLocaleLowerCase("pt-BR");
         const posts=newsPosts.filter(p=>(newsFilter==="all"||p.category===newsFilter)&&(!term||[p.title,p.body,p.author_name,newsCategories[p.category]].join(" ").toLocaleLowerCase("pt-BR").includes(term)));
         $("newsTotalCount").textContent=newsPosts.length;
@@ -4427,12 +4497,13 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       }
       function setupNewsRealtime(){
         if(!supabaseClient||newsChannel)return;
-        newsChannel=supabaseClient.channel("arkon-news-live").on("postgres_changes",{event:"*",schema:"public",table:"arkon_news_posts"},()=>{if(activePage==="news")loadNews(true);}).subscribe();
+        newsChannel=supabaseClient.channel("arkon-news-live").on("postgres_changes",{event:"*",schema:"public",table:"arkon_news_posts"},()=>{if(["overview","news"].includes(activePage))loadNews(true);}).subscribe();
       }
       function resetNewsSession(){
         if(newsChannel&&supabaseClient){supabaseClient.removeChannel(newsChannel).catch(()=>{});newsChannel=null;}
         newsPosts=[];newsReady=false;newsLoading=false;newsBusy=false;newsCanPublish=false;newsFilter="all";newsObjectUrls.forEach(url=>URL.revokeObjectURL(url));newsObjectUrls=[];
         if($("newsFeed"))$("newsFeed").innerHTML="";if($("newsNewPostBtn"))$("newsNewPostBtn").disabled=true;if($("newsGoodMorningBtn"))$("newsGoodMorningBtn").disabled=true;
+        if($("newsNavBtn"))$("newsNavBtn").hidden=true;if($("newsDashboardPublish"))$("newsDashboardPublish").hidden=true;renderNewsDashboard();
       }
       $("newsNewPostBtn").addEventListener("click",()=>newsOpenPost());
       $("newsGoodMorningBtn").addEventListener("click",()=>newsOpenPost(null,{title:"Bom dia!",category:"bom-dia",body:"Bom dia, equipe!\n\nDesejamos a todos um excelente dia de trabalho.\n\n"}));
@@ -4444,7 +4515,10 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       $("newsFeed").addEventListener("click",e=>{const edit=e.target.closest("[data-news-edit]"),del=e.target.closest("[data-news-delete]"),img=e.target.closest("[data-news-image]");if(edit){const post=newsPosts.find(p=>p.id===edit.dataset.newsEdit);if(post)newsOpenPost(post);}else if(del)newsDeletePost(del.dataset.newsDelete);else if(img){$("newsLightboxImage").src=img.dataset.newsImage;$("newsLightbox").classList.add("open");}});
       function closeNewsLightbox(){$("newsLightbox").classList.remove("open");$("newsLightboxImage").removeAttribute("src");}
       $("newsLightboxClose").addEventListener("click",closeNewsLightbox);$("newsLightbox").addEventListener("click",e=>{if(e.target===$("newsLightbox"))closeNewsLightbox();});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeNewsLightbox();});
-      $("newsNavBtn").addEventListener("click",()=>{setActivePage("news");if(mobileViewport.matches)closeMobileSidebar();});
+      $("newsNavBtn").addEventListener("click",()=>{if(!newsCanPublish)return;setActivePage("news");if(mobileViewport.matches)closeMobileSidebar();});
+      $("newsDashboardViewAll").addEventListener("click",()=>{setActivePage("news");});
+      $("newsDashboardPublish").addEventListener("click",()=>newsOpenPost());
+      $("newsDashboardList").addEventListener("click",event=>{const item=event.target.closest("[data-news-dashboard-open]");if(!item)return;setActivePage("news");const id=item.dataset.newsDashboardOpen;requestAnimationFrame(()=>{const post=document.querySelector(`[data-news-post="${CSS.escape(id)}"]`);post?.scrollIntoView({behavior:"smooth",block:"start"});});});
 
       // Preferências independentes da lista de tarefas; protegidas por RLS.
       const emailDialog = $("emailAlertsDialog");
@@ -4621,10 +4695,10 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         if (["ld","schedule","vendors"].includes(activePage) && mgCanRefresh()) {
           loadLdData();
         }
-        if(activePage==="news"&&cloudReady&&currentUser&&!newsLoading&&!newsBusy)loadNews(true);
+        if(["overview","news"].includes(activePage)&&cloudReady&&currentUser&&!newsLoading&&!newsBusy)loadNews(true);
       }, 30000);
       window.addEventListener("focus", checkCloudUpdates);
-      window.addEventListener("focus",()=>{if(activePage==="news"&&cloudReady&&!newsLoading)loadNews(true);});
+      window.addEventListener("focus",()=>{if(["overview","news"].includes(activePage)&&cloudReady&&!newsLoading)loadNews(true);});
       window.addEventListener("focus", () => {
         if (["ld","schedule","vendors"].includes(activePage) && mgCanRefresh()) loadLdData();
       });
