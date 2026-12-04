@@ -1952,6 +1952,22 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
 #ldExcelWarnings{white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto;font:12px/1.6 system-ui,sans-serif;padding:12px;background:#fff7e7;color:#80571a;border-radius:9px;margin:10px 0}
 @media(max-width:760px){.ld-excel-upload{align-items:flex-start;padding:13px;gap:10px}.ld-excel-symbol{width:38px;height:38px;flex-basis:38px}.ld-excel-symbol svg{width:22px}.ld-excel-settings .field input,.ld-excel-settings .field select{font-size:16px}.ld-excel-dialog .ld-dialog-actions .btn{min-height:44px;font-size:13px}.ld-heading-actions #ldExcelBtn{grid-column:1/-1;min-height:44px}.ld-excel-dialog .ld-dialog-head h2{font-size:17px}}
 
+
+/* Navegação agrupada e configurações da conta */
+.task-sub-nav[hidden],.account-dialog [hidden]{display:none!important}
+.task-sub-nav{display:grid;gap:4px;margin:2px 0 5px 13px;padding-left:8px;border-left:1px solid #d2dce8;animation:alertIn .18s ease both}
+.task-sub-nav .nav-btn{font-size:12px;min-height:39px;padding:8px 8px;gap:8px}.task-sub-nav .nav-icon{width:16px;flex-basis:16px}.task-sub-nav .nav-icon svg{width:16px;height:16px}
+.task-nav-chevron{margin-left:auto;display:grid;place-items:center;transition:transform .2s;flex-shrink:0}.task-nav-chevron svg{width:16px;height:16px}#tasksNavBtn[aria-expanded="true"] .task-nav-chevron{transform:rotate(180deg)}
+.app.sidebar-collapsed .task-sub-nav,.app.sidebar-collapsed .task-nav-chevron{display:none!important}
+#emailAlertsBtn{margin-top:0;border-top:0}#emailAlertsBtn.active{color:#fff}
+.account-nav{margin-bottom:12px}.account-identity{display:flex;align-items:center;gap:9px;margin:8px 0 15px;min-width:0}.account-avatar{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;background:#dce5fb;color:#35549e;border-radius:12px;font-size:13px;font-weight:800}.account-identity-copy{min-width:0;display:grid;gap:3px}.account-identity-copy strong,.account-identity-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.account-identity-copy strong{color:#263449;font-size:12px}.account-identity-copy small{font-size:10px;color:#64748b}.app.sidebar-collapsed .account-identity-copy{display:none}.app.sidebar-collapsed .account-identity{justify-content:center}
+.overview-cta{display:none;align-items:center;justify-content:space-between;gap:15px;padding:22px;margin-top:16px}.overview-cta h2{font-size:18px;margin:0 0 6px}.overview-cta p{font-size:13px;color:#64748b;margin:0}.app.overview-mode .overview-cta{display:flex}.app.overview-mode .task-page-card{display:none}.app.overview-mode .dashboard-grid{grid-template-columns:minmax(0,1fr)}.app.overview-mode .dashboard-aside{grid-template-columns:repeat(3,minmax(0,1fr))}.app.overview-mode .side-create-card{grid-column:1/-1}.app.overview-mode #exportBtn,.app.overview-mode .import-label{display:none!important}
+.app.tasks-mode .summary-grid,.app.tasks-mode .dashboard-aside{display:none!important}.app.tasks-mode .dashboard-grid{grid-template-columns:minmax(0,1fr)}
+.account-dialog{max-width:520px}.account-profile-head{display:flex;gap:13px;align-items:center;padding:15px;background:#f2f6fb;border-radius:13px;margin-bottom:20px}.account-avatar-large{width:49px;height:49px;flex-basis:49px;font-size:17px}.account-profile-head>div{min-width:0;display:grid;gap:5px;overflow-wrap:anywhere}.account-profile-head strong{font-size:16px}.account-profile-head small{font-size:12px;color:#64748b}.account-form{display:grid;gap:9px;justify-items:start}.account-form .field{width:100%}.account-dialog .field input{width:100%;font-size:14px;min-height:43px}.account-message{font-size:13px;color:#19734c;margin:12px 0;min-height:18px;overflow-wrap:anywhere}.account-message.error{color:#b42331}.account-danger{border:1px solid #f1c9ce;background:#fff7f8;border-radius:13px;padding:16px}.account-danger h3{color:#9e2536;font-size:15px;margin:0 0 8px}.account-danger p{font-size:13px;color:#76545b;line-height:1.5;margin:0 0 13px}.account-danger-btn{background:#b42336;color:#fff;border-color:#b42336;white-space:normal}.account-danger-btn:hover{background:#981a2c;border-color:#981a2c;color:#fff}.account-delete-actions{display:flex;gap:8px;flex-wrap:wrap}.account-danger form{margin-top:14px}.account-dialog .btn:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:1200px){.app.overview-mode .dashboard-aside{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.app.overview-mode .dashboard-aside{grid-template-columns:1fr}.overview-cta{flex-direction:column;align-items:stretch}.app.sidebar-collapsed .task-sub-nav:not([hidden]){display:grid!important}.app.sidebar-collapsed .task-nav-chevron{display:grid!important}.app.sidebar-collapsed .account-identity-copy{display:grid}.app.sidebar-collapsed .account-identity{justify-content:flex-start}.account-dialog .field input{font-size:16px}.account-dialog .btn{min-height:44px;font-size:13px}.task-sub-nav .nav-btn{min-height:44px}.app.sidebar-collapsed .task-sub-nav .nav-btn{padding:8px 8px;gap:8px}.account-delete-actions .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){.task-sub-nav{animation:none}.task-nav-chevron{transition:none}}
+
 </style>
 </head>
 <body>
@@ -1986,7 +2002,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
     </div></div>
   </div>
 
-  <div class="app" inert>
+  <div class="app overview-mode" inert>
     <aside class="sidebar" id="appSidebar">
       <div class="brand">
         <div class="brand-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 19 8-14 8 14M7.5 13h9" stroke-width="2.5"/><path d="m14.5 17 2.5 2.5 5-6" stroke-width="2.2"/></svg></div>
@@ -2005,18 +2021,23 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       </div>
 
       <nav>
-        <div class="nav-label">VISÃO GERAL</div>
+        <div class="nav-label">MENU PRINCIPAL</div>
         <div class="nav">
-          <button class="nav-btn active" data-nav="all"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="nav-text">Visão geral</span></button>
-          <button class="nav-btn" data-nav="todo"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="nav-text">A fazer</span></button>
-          <button class="nav-btn" data-nav="progress"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"/><path d="M12 7v5l4 2"/><path d="M3 8h.01M6 4.5h.01"/></svg></span><span class="nav-text">Em andamento</span></button>
-          <button class="nav-btn" data-nav="done"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><span class="nav-text">Concluídas</span></button>
-          <button class="nav-btn" id="ldNavBtn" type="button" title="Lista de Documentos" aria-label="Lista de Documentos"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5a1.5 1.5 0 0 1 1-1.5Z"/><path d="M14 3.5V8h4M9 12h6M9 15.5h6M9 19h4"/></svg></span><span class="nav-text">Lista de Documentos</span></button>
+          <button class="nav-btn active" id="overviewNavBtn" type="button" title="Visão geral" aria-label="Visão geral"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="nav-text">Visão geral</span></button>
+          <button class="nav-btn" id="tasksNavBtn" type="button" title="Tarefas" aria-label="Tarefas" aria-expanded="false" aria-controls="taskSubNav"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="m8 10 2 2 3-4M8 16h8M15 10h2"/></svg></span><span class="nav-text">Tarefas</span><span class="task-nav-chevron"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
+          <div id="taskSubNav" class="task-sub-nav" hidden><button class="nav-btn task-sub-btn" id="allTasksNav" type="button" title="Todas as tarefas" aria-label="Todas as tarefas" data-nav="all"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span class="nav-text">Todas as tarefas</span></button>
+          <button class="nav-btn task-sub-btn" type="button" data-nav="todo"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="nav-text">A fazer</span></button>
+          <button class="nav-btn task-sub-btn" type="button" data-nav="progress"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"/><path d="M12 7v5l4 2"/><path d="M3 8h.01M6 4.5h.01"/></svg></span><span class="nav-text">Em andamento</span></button>
+          <button class="nav-btn task-sub-btn" type="button" data-nav="done"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><span class="nav-text">Concluídas</span></button>
+          </div>
+          <button class="nav-btn" id="ldNavBtn" type="button" title="Lista de Documentos" aria-label="Lista de Documentos"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5a1.5 1.5 0 0 1 1-1.5Z"/><path d="M14 3.5V8h4M9 12h6M9 15.5h6M9 19h4"/></svg></span><span class="nav-text">LD</span></button>
           <button class="nav-btn" id="emailAlertsBtn" type="button" title="Alertas por e-mail" aria-label="Alertas por e-mail"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg></span><span class="nav-text">Alertas por e-mail</span></button>
         </div>
       </nav>
 
       <div class="side-bottom">
+        <div class="nav account-nav"><button class="nav-btn" id="accountNavBtn" type="button" title="Configurar conta" aria-label="Configurar conta" ><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg></span><span class="nav-text">Configurar conta</span></button></div>
+        <div class="account-identity"><span class="account-avatar" id="accountInitials">A</span><div class="account-identity-copy"><strong id="accountSidebarName">Minha conta</strong><small id="accountSidebarEmail"></small></div></div>
         <div class="local-pill"><span class="local-dot"></span> Sincronização em nuvem</div>
         <div class="side-description">Suas tarefas ficam vinculadas à sua conta e disponíveis nos seus dispositivos.</div>
       </div>
@@ -2031,7 +2052,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
           </button>
           <div class="page-heading">
             <div class="eyebrow">ARKON WORKSPACE</div>
-            <h1 id="pageMainTitle">Painel de tarefas</h1>
+            <h1 id="pageMainTitle">Visão geral</h1>
             <p class="subtitle" id="pageMainSubtitle">Acompanhe atividades, prazos e rotinas em um só lugar.</p>
           </div>
         </div>
@@ -2092,7 +2113,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       </div>
 
       <div class="dashboard-grid">
-        <section class="content-card">
+        <section class="content-card task-page-card">
         <div class="section-head">
           <div>
             <div class="section-title" id="listTitle">Todas as tarefas</div>
@@ -2177,6 +2198,9 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         </aside>
       </div>
 
+      <section class="overview-cta content-card" id="overviewCta">
+        <div><h2>Suas tarefas, em um só lugar</h2><p>Acompanhe as atividades e organize suas próximas entregas.</p></div><button class="btn btn-primary" id="overviewTasksBtn" type="button">Abrir tarefas</button>
+      </section>
       <section class="ld-page" id="ldPage" aria-labelledby="ldPageTitle">
         <div class="ld-heading">
           <div>
@@ -2326,6 +2350,25 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
   </form>
 </dialog>
 
+<dialog id="accountDialog" class="ld-dialog account-dialog" aria-labelledby="accountDialogTitle">
+  <div class="ld-dialog-head"><div><h2 id="accountDialogTitle">Configurar conta</h2><p>Gerencie seu perfil e suas informações pessoais.</p></div><button type="button" class="close-btn" id="accountClose" aria-label="Fechar">×</button></div>
+  <div class="ld-dialog-body account-body">
+    <div class="account-profile-head"><span class="account-avatar account-avatar-large" id="accountDialogInitials">A</span><div><strong id="accountDialogName">Minha conta</strong><small id="accountDialogEmail"></small></div></div>
+    <form id="accountNameForm" class="account-form">
+      <div class="field"><label for="accountNameInput">Nome de exibição</label><input id="accountNameInput" autocomplete="name" maxlength="100" required placeholder="Seu nome"></div>
+      <button class="btn btn-primary" type="submit" id="accountNameSave">Salvar nome</button>
+    </form>
+    <div id="accountMessage" class="account-message" role="status" aria-live="polite"></div>
+    <section class="account-danger"><h3>Excluir minha conta</h3><p>Exclui permanentemente sua conta, suas tarefas e preferências de alertas. As LDs e documentos compartilhados serão preservados.</p><button class="btn account-danger-btn" id="accountDeleteOpen" type="button">Excluir conta</button>
+      <form id="accountDeleteForm" hidden>
+        <div class="field"><label for="accountDeletePassword">Confirme sua senha atual</label><input type="password" id="accountDeletePassword" autocomplete="current-password" required></div>
+        <div class="field"><label for="accountDeleteConfirm">Digite EXCLUIR para confirmar</label><input id="accountDeleteConfirm" autocomplete="off" required pattern="EXCLUIR" placeholder="EXCLUIR"></div>
+        <p>A operação não pode ser desfeita.</p><div class="account-delete-actions"><button class="btn" id="accountDeleteCancel" type="button">Cancelar</button><button class="btn account-danger-btn" id="accountDeleteSubmit" type="submit">Excluir definitivamente</button></div>
+      </form>
+    </section>
+  </div>
+</dialog>
+
 <dialog id="emailAlertsDialog" class="email-alert-dialog" aria-labelledby="emailAlertsTitle">
   <div class="email-alert-head"><h2 id="emailAlertsTitle">Alertas por e-mail</h2><button type="button" class="close-btn" id="emailAlertsClose" aria-label="Fechar">×</button></div>
   <p>Receba um resumo das tarefas do dia, atrasadas e em andamento, inclusive quando o sistema estiver fechado.</p>
@@ -2437,7 +2480,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       let tasks = [];
       let activeFilter = "all";
       let toastTimer;
-      let activePage = "tasks";
+      let activePage = "overview";
       let ldLists = [];
       let ldDocuments = [];
       let activeLdId = null;
@@ -2749,6 +2792,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         const version = taskSessionVersion;
         cloudLoadingUserId = user.id;
         currentUser = user;
+        renderAccountIdentity();
         const stillCurrent = () => version === taskSessionVersion && currentUser?.id === user.id;
         $("authGate").classList.remove("hidden");
         appShell.inert = true;
@@ -2852,11 +2896,18 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
             if (event === "SIGNED_IN" && session?.user) {
               setTimeout(() => handleSignedIn(session.user), 0);
             }
+            if (event === "USER_UPDATED" && session?.user && currentUser?.id === session.user.id) {
+              currentUser = session.user; renderAccountIdentity();
+            }
             if (event === "SIGNED_OUT") {
               if ($("emailAlertsDialog").open) $("emailAlertsDialog").close();
+              if ($("accountDialog").open) $("accountDialog").close();
+              closeMobileSidebar();
+              try {localStorage.removeItem(STORAGE_KEY);localStorage.removeItem(STORAGE_OWNER_KEY);} catch(_) {}
               if ($("ldExcelDialog").open) $("ldExcelDialog").close();
               resetTaskSession();
               currentUser = null;
+              renderAccountIdentity();
               closeModal();
               form.reset();
               $("searchInput").value = "";
@@ -2866,7 +2917,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
               activeLdId = null;
               ldReady = false;
               ldLoadError = "";
-              setActivePage("tasks");
+              setActivePage("overview");
               setCloudState("", "Desconectado");
               $("authGate").classList.remove("hidden");
           document.querySelector(".app").inert = true;
@@ -3030,17 +3081,26 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         DE: "Em desenvolvimento"
       };
 
+      function setTasksMenu(open) {
+        $("taskSubNav").hidden = !open;
+        $("tasksNavBtn").setAttribute("aria-expanded",String(open));
+      }
+      function updateNavigation() {
+        $("overviewNavBtn").classList.toggle("active",activePage === "overview");
+        $("tasksNavBtn").classList.toggle("active",activePage === "tasks");
+        $("ldNavBtn").classList.toggle("active",activePage === "ld");
+        document.querySelectorAll("[data-nav]").forEach(btn => btn.classList.toggle("active",activePage === "tasks" && btn.dataset.nav === activeFilter));
+      }
       function setActivePage(page) {
         activePage = page;
-        appShell.classList.toggle("ld-mode", page === "ld");
-        document.querySelectorAll("[data-nav]").forEach(btn => btn.classList.toggle("active", page === "tasks" && btn.dataset.nav === activeFilter));
-        $("ldNavBtn").classList.toggle("active", page === "ld");
-        $("pageMainTitle").textContent = page === "ld" ? "Lista de Documentos" : "Painel de tarefas";
-        $("pageMainSubtitle").textContent = page === "ld"
-          ? "Controle os dados, revisões, status e avanço dos documentos do projeto."
-          : "Acompanhe atividades, prazos e rotinas em um só lugar.";
+        for (const name of ["ld","overview","tasks"]) appShell.classList.toggle(name+"-mode",page===name);
+        if(page !== "tasks") setTasksMenu(false);
+        updateNavigation();
+        $("pageMainTitle").textContent = page === "ld" ? "Lista de Documentos" : page === "tasks" ? "Tarefas" : "Visão geral";
+        $("pageMainSubtitle").textContent = page === "ld" ? "Controle os dados, revisões, status e avanço dos documentos do projeto." : page === "tasks" ? "Gerencie suas atividades, prazos e rotinas." : "Acompanhe os indicadores e o progresso das suas atividades.";
         if (page === "ld") { renderLd(); if (currentUser && cloudReady && !ldExcelBusy) loadLdData(); }
       }
+      function openTasks(filter="all") { setActivePage("tasks"); setTasksMenu(true); setFilter(filter); }
 
       function showLdMessage(message, error = false) {
         const el = $("ldStatusMessage");
@@ -3670,6 +3730,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       }
 
       function openModal(task = null) {
+        if (activePage === "overview") openTasks();
         form.reset();
         $("taskId").value = task?.id || "";
         $("modalTitle").textContent = task ? "Editar tarefa" : "Nova tarefa";
@@ -3794,7 +3855,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       function setFilter(filter) {
         activeFilter = filter;
         document.querySelectorAll("[data-filter]").forEach(btn => btn.classList.toggle("active", btn.dataset.filter === filter));
-        document.querySelectorAll("[data-nav]").forEach(btn => btn.classList.toggle("active", btn.dataset.nav === filter));
+        updateNavigation();
         render();
       }
 
@@ -3824,8 +3885,16 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       $("exportBtn").addEventListener("click", exportTasks);
 
       document.querySelectorAll("[data-filter]").forEach(btn => btn.addEventListener("click", () => setFilter(btn.dataset.filter)));
+      $("overviewNavBtn").addEventListener("click",()=>{setActivePage("overview"); if(mobileViewport.matches)closeMobileSidebar();});
+      $("overviewTasksBtn").addEventListener("click",()=>openTasks());
+      $("tasksNavBtn").addEventListener("click",()=>{
+        const wasCollapsed=appShell.classList.contains("sidebar-collapsed")&&!mobileViewport.matches;
+        if(wasCollapsed) setDesktopSidebarCollapsed(false);
+        if(activePage!=="tasks") openTasks();
+        else setTasksMenu(wasCollapsed || $("taskSubNav").hidden);
+      });
       document.querySelectorAll("[data-nav]").forEach(btn => btn.addEventListener("click", () => {
-        setFilter(btn.dataset.nav);
+        openTasks(btn.dataset.nav);
         if (mobileViewport.matches) closeMobileSidebar();
       }));
 
@@ -3916,7 +3985,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         setActivePage("ld");
         if (mobileViewport.matches) closeMobileSidebar();
       });
-      document.querySelectorAll("[data-nav]").forEach(btn => btn.addEventListener("click", () => setActivePage("tasks")));
+
       $("ldExcelBtn").addEventListener("click",openLdExcel);
       $("ldExcelFile").addEventListener("change",readLdExcelFile);
       $("ldExcelSheet").addEventListener("change",ldExcelPreview);
@@ -4007,6 +4076,61 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         }
       });
 
+      // Configurações da conta: nome em Auth; exclusão verificada no servidor.
+      const accountDialog=$("accountDialog");
+      let accountBusy=false;
+      function accountName(user=currentUser) {const raw=user?.user_metadata?.full_name || user?.user_metadata?.name;return typeof raw==="string"?raw.trim().slice(0,100):"";}
+      function renderAccountIdentity() {
+        const name=accountName(), email=currentUser?.email||"", label=name||email.split("@")[0]||"Minha conta";
+        const initials=(label.trim().split(/\s+/).slice(0,2).map(v=>v[0]||"").join("")||"A").toLocaleUpperCase("pt-BR");
+        for(const id of ["accountSidebarName","accountDialogName"]) $(id).textContent=label;
+        for(const id of ["accountSidebarEmail","accountDialogEmail"]) $(id).textContent=email;
+        for(const id of ["accountInitials","accountDialogInitials"]) $(id).textContent=initials;
+      }
+      function accountMessage(message,error=false){$("accountMessage").textContent=message;$("accountMessage").classList.toggle("error",error);}
+      function setAccountBusy(busy){accountBusy=busy;for(const id of ["accountClose","accountNameInput","accountNameSave","accountDeleteOpen","accountDeleteCancel","accountDeletePassword","accountDeleteConfirm","accountDeleteSubmit"]) $(id).disabled=busy;}
+      function resetAccountDelete(){$("accountDeleteForm").reset();$("accountDeleteForm").hidden=true;$("accountDeleteOpen").hidden=false;}
+      $("accountNavBtn").addEventListener("click",()=>{
+        if(!currentUser||!cloudReady||accountBusy)return;
+        if(mobileViewport.matches)closeMobileSidebar();
+        renderAccountIdentity();$("accountNameInput").value=accountName();resetAccountDelete();accountMessage("");
+        if(!accountDialog.open)accountDialog.showModal();
+      });
+      $("accountClose").addEventListener("click",()=>{if(!accountBusy)accountDialog.close();});
+      accountDialog.addEventListener("cancel",e=>{if(accountBusy)e.preventDefault();});
+      accountDialog.addEventListener("close",()=>{resetAccountDelete();accountMessage("");});
+      $("accountNameForm").addEventListener("submit",async e=>{
+        e.preventDefault();if(accountBusy||!currentUser||!cloudReady)return;
+        const owner=currentUser.id,name=$("accountNameInput").value.trim();if(!name||name.length>100)return accountMessage("Informe um nome válido.",true);
+        setAccountBusy(true);accountMessage("Salvando nome...");
+        try {const {data,error}=await supabaseClient.auth.updateUser({data:{full_name:name}});if(error)throw error;if(currentUser?.id!==owner)return;currentUser=data.user;renderAccountIdentity();accountMessage("Nome atualizado com sucesso.");}
+        catch(_){if(currentUser?.id===owner)accountMessage("Não foi possível atualizar o nome. Tente novamente.",true);}finally{setAccountBusy(false);}
+      });
+      $("accountDeleteOpen").addEventListener("click",()=>{$("accountDeleteForm").hidden=false;$("accountDeleteOpen").hidden=true;$("accountDeletePassword").focus();accountMessage("");});
+      $("accountDeleteCancel").addEventListener("click",()=>{resetAccountDelete();accountMessage("");});
+      $("accountDeleteForm").addEventListener("submit",async e=>{
+        e.preventDefault();if(accountBusy||!currentUser||!cloudReady)return;
+        if($("accountDeleteConfirm").value!=="EXCLUIR")return accountMessage("Digite EXCLUIR para confirmar.",true);
+        const owner=currentUser.id,password=$("accountDeletePassword").value;
+        if(!password)return;
+        if(cloudSaveBusy||cloudSaveTimer!==null||ldExcelBusy)return accountMessage("Aguarde as gravações em andamento e tente novamente.",true);
+        setAccountBusy(true);accountMessage("Confirmando senha e excluindo conta...");
+        try {
+          const {data,error}=await supabaseClient.auth.getSession();if(error||!data.session?.access_token||currentUser?.id!==owner||data.session.user.id!==owner)throw new Error("Sessão inválida. Entre novamente.");
+          const response=await fetch("/api/delete-account",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+data.session.access_token},body:JSON.stringify({password,confirmation:"EXCLUIR"}),cache:"no-store"});
+          const result=await response.json().catch(()=>({}));if(!response.ok||result.deleted!==true)throw new Error(result.error||"Não foi possível excluir. Confira se a função foi publicada.");
+          if(currentUser?.id!==owner)return;
+          resetTaskSession();currentUser=null;renderAccountIdentity();
+          try{localStorage.removeItem(STORAGE_KEY);localStorage.removeItem(STORAGE_OWNER_KEY);}catch(_){}
+          ldLists=[];ldDocuments=[];activeLdId=null;ldReady=false;ldLoadError="";renderLd();render();
+          accountDialog.close();appShell.inert=true;$("authGate").classList.remove("hidden");$("authPassword").value="";$("authEmail").value="";
+          setActivePage("overview");setAuthMode("login");
+          try{await supabaseClient.auth.signOut({scope:"local"});}catch(_){}
+          setAuthMessage("Sua conta foi excluída.");
+        }catch(err){if(currentUser?.id===owner)accountMessage(err.message||"Não foi possível excluir a conta.",true);}
+        finally{$("accountDeletePassword").value="";setAccountBusy(false);}
+      });
+
       $("logoutBtn").addEventListener("click", async () => {
         if (!supabaseClient) return;
         if (cloudSaveBusy) { showToast("Aguarde a sincronização antes de sair."); return; }
@@ -4053,6 +4177,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       $("todayDate").textContent = now.toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" });
 
       // Não carrega, gera ou grava tarefas antes de autenticar.
+      setActivePage("overview");
       render();
 
       // Verifica a agenda periodicamente para gerar tarefas quando virar o dia.
