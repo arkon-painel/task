@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#151f38">
   <meta name="description" content="Organize tarefas, acompanhe prazos e programe atividades recorrentes com o Arkon Tarefas.">
-  <title>Arkon Tarefas — Gestão de tarefas na nuvem</title>
+  <title>Arkon Tarefas — Gestão de tarefas</title>
   <style>
     :root {
       --bg: #f4f6fa;
@@ -1924,6 +1924,20 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
 }
 @media(max-width:430px){.ld-form-grid,.ld-form-grid.two{grid-template-columns:1fr}.ld-form-grid .field.full{grid-column:auto}.ld-heading-actions{display:grid;grid-template-columns:1fr 1fr}.ld-heading-actions #ldAddDocBtn{grid-column:1/-1}}
 
+
+/* Importador Excel — Arkon LD */
+.ld-excel-dialog{width:min(1050px,calc(100% - 28px))}
+.ld-excel-dialog [hidden]{display:none!important}
+.ld-excel-upload{display:flex;align-items:center;gap:15px;padding:18px;border:1px dashed #b3c5e4;background:#f5f8ff;border-radius:14px;margin-bottom:16px}
+.ld-excel-upload>div{min-width:0;flex:1}.ld-excel-upload strong{font-size:15px;color:#1e3a5f}.ld-excel-upload p{font-size:12px;line-height:1.5;margin:4px 0 10px;color:#51637e}.ld-excel-symbol{display:grid;place-items:center;width:54px;height:54px;flex:0 0 54px;background:#e3f1e9;color:#18764b;border-radius:14px}
+#ldExcelFile{max-width:100%;font-size:13px;color:#42516b}#ldExcelFile::file-selector-button{border:0;border-radius:8px;padding:10px 13px;background:#243b66;color:#fff;cursor:pointer;margin-right:8px;font-weight:700}
+.ld-excel-settings{margin:12px 0}.ld-excel-settings .field label{font-size:13px}.ld-excel-settings .field input,.ld-excel-settings .field select{font-size:14px;min-height:44px}
+.ld-excel-message{padding:11px 13px;background:#edf4ff;color:#314c83;border-radius:9px;font-size:13px;line-height:1.5;margin:13px 0}.ld-excel-message.error{background:#fff0f0;color:#a22d36}
+.ld-excel-preview-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 10px}.ld-excel-preview-head strong{font-size:15px}.ld-excel-preview-head span{font-size:12px;color:#526078}
+.ld-excel-preview-table{overflow:auto;max-height:290px;border:1px solid #e2e8f0;border-radius:10px}.ld-excel-preview-table .ld-table{min-width:1900px;font-size:12px}.ld-excel-preview-table .ld-table td{max-width:300px;overflow-wrap:anywhere}.ld-excel-preview-table+.ld-help{margin:9px 0}
+#ldExcelWarnings{white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto;font:12px/1.6 system-ui,sans-serif;padding:12px;background:#fff7e7;color:#80571a;border-radius:9px;margin:10px 0}
+@media(max-width:760px){.ld-excel-upload{align-items:flex-start;padding:13px;gap:10px}.ld-excel-symbol{width:38px;height:38px;flex-basis:38px}.ld-excel-symbol svg{width:22px}.ld-excel-settings .field input,.ld-excel-settings .field select{font-size:16px}.ld-excel-dialog .ld-dialog-actions .btn{min-height:44px;font-size:13px}.ld-heading-actions #ldExcelBtn{grid-column:1/-1;min-height:44px}.ld-excel-dialog .ld-dialog-head h2{font-size:17px}}
+
 </style>
 </head>
 <body>
@@ -2157,9 +2171,10 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
             <p>Cadastre e acompanhe os dados da LD. Não é necessário anexar ou armazenar os arquivos dos documentos.</p>
           </div>
           <div class="ld-heading-actions">
+            <button class="btn btn-primary" id="ldExcelBtn" type="button" disabled><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h8M12 12v7"/></svg> Importar planilha</button>
             <button class="btn" id="ldPasteBtn" type="button"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8M9 3h6v3H9zM6 5H4v16h16V5h-2M8 10h8M8 14h8M8 18h5"/></svg> Colar dados</button>
             <button class="btn" id="ldNewListBtn" type="button"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Nova LD</button>
-            <button class="btn btn-primary" id="ldAddDocBtn" type="button"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Adicionar documento</button>
+            <button class="btn" id="ldAddDocBtn" type="button"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Adicionar documento</button>
           </div>
         </div>
 
@@ -2190,7 +2205,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
               <tbody id="ldTableBody"></tbody>
             </table>
           </div>
-          <div class="ld-note">O Arkon Tarefas armazenará somente os dados cadastrais da Lista de Documentos. Nenhum PDF, DWG, DOCX ou outro arquivo será enviado ou guardado neste módulo.</div>
+          <div class="ld-note">O Arkon Tarefas armazenará somente os dados cadastrais da Lista de Documentos. Planilhas são lidas localmente; apenas os dados extraídos são gravados. Nenhum PDF, DWG ou arquivo original será armazenado.</div>
         </section>
       </section>
     </main>
@@ -2247,6 +2262,34 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       </div>
     </div>
     <div class="ld-dialog-actions"><button class="btn" id="ldDocCancel" type="button">Cancelar</button><button class="btn btn-primary" type="submit" id="ldDocSave">Salvar informações</button></div>
+  </form>
+</dialog>
+
+<dialog id="ldExcelDialog" class="ld-dialog ld-excel-dialog" aria-labelledby="ldExcelTitle">
+  <div class="ld-dialog-head"><div><h2 id="ldExcelTitle">Importar planilha da LD</h2><p>Leia a planilha e transforme as linhas em registros do sistema.</p></div><button class="close-btn" id="ldExcelClose" type="button" aria-label="Fechar">×</button></div>
+  <form id="ldExcelForm">
+    <div class="ld-dialog-body">
+      <div class="ld-excel-upload"><span class="ld-excel-symbol"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12l4 6m0-6-4 6M15 13h2m-2 4h2"/></svg></span><div><strong>Selecione sua Lista de Documentos</strong><p>Excel (.xlsx, .xls) ou CSV · até 20 MB. O arquivo é lido no navegador e não é armazenado.</p><input id="ldExcelFile" type="file" accept=".xlsx,.xls,.csv" aria-label="Escolher planilha" required></div></div>
+      <div class="ld-form-grid two ld-excel-settings">
+        <div class="field"><label for="ldExcelSheet">Aba da planilha</label><select id="ldExcelSheet" disabled><option value="">Selecione um arquivo</option></select></div>
+        <div class="field"><label for="ldExcelDestination">Destino dos dados</label><select id="ldExcelDestination"><option value="new">Criar nova LD</option></select></div>
+      </div>
+      <div id="ldExcelNewFields" class="ld-form-grid two ld-excel-settings">
+        <div class="field"><label for="ldExcelCode">Código da LD *</label><input id="ldExcelCode" required maxlength="120" placeholder="Código identificado na planilha"></div>
+        <div class="field"><label for="ldExcelRevision">Revisão</label><input id="ldExcelRevision" maxlength="20" value="00"></div>
+        <div class="field"><label for="ldExcelPage">Página</label><input id="ldExcelPage" type="number" min="1" max="2147483647" step="1" value="1" required></div>
+        <div class="field"><label for="ldExcelTotal">Total de páginas</label><input id="ldExcelTotal" type="number" min="1" max="2147483647" step="1" value="1" required></div>
+      </div>
+      <p class="ld-help" id="ldExcelDestinationNote"></p>
+      <div class="ld-excel-message" id="ldExcelMessage" role="status" aria-live="polite">Escolha uma planilha Excel ou CSV.</div>
+      <div id="ldExcelPreview" hidden>
+        <div class="ld-excel-preview-head"><strong>Prévia da importação</strong><span id="ldExcelSummary"></span></div>
+        <div class="ld-excel-preview-table"><table class="ld-table"><thead><tr><th>ITEM</th><th>TIPO</th><th>PROJ.</th><th>TH</th><th>DISCIPLINA</th><th>CLASSIFICAÇÃO</th><th>OBRA</th><th>Nº DOCUMENTO</th><th>TÍTULO</th><th>DATA BASE</th><th>DATA EMISSÃO</th><th>REV. INICIAL</th><th>DATA REV. ATUAL</th><th>VERSÃO</th><th>FORMA</th><th>Nº PÁGINAS</th><th>STATUS</th><th>AVANÇO</th></tr></thead><tbody id="ldExcelPreviewBody"></tbody></table></div>
+        <p class="ld-help">Exibição das primeiras 20 linhas válidas; todos os registros válidos serão importados.</p>
+        <pre id="ldExcelWarnings" hidden></pre>
+      </div>
+    </div>
+    <div class="ld-dialog-actions"><button class="btn" id="ldExcelCancel" type="button">Cancelar</button><button class="btn btn-primary" id="ldExcelSave" type="submit" disabled>Confirmar importação</button></div>
   </form>
 </dialog>
 
@@ -2796,6 +2839,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
             }
             if (event === "SIGNED_OUT") {
               if ($("emailAlertsDialog").open) $("emailAlertsDialog").close();
+              if ($("ldExcelDialog").open) $("ldExcelDialog").close();
               currentUser = null;
               cloudReady = false;
               ldLists = [];
@@ -2976,7 +3020,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         $("pageMainSubtitle").textContent = page === "ld"
           ? "Controle os dados, revisões, status e avanço dos documentos do projeto."
           : "Acompanhe atividades, prazos e rotinas em um só lugar.";
-        if (page === "ld") renderLd();
+        if (page === "ld") { renderLd(); if (currentUser && cloudReady && !ldExcelBusy) loadLdData(); }
       }
 
       function showLdMessage(message, error = false) {
@@ -2988,20 +3032,28 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
 
       async function loadLdData() {
         if (!supabaseClient || !currentUser) return;
+        const owner = currentUser.id;
         ldReady = false;
         ldLoadError = "";
         try {
-          const [listsResult, docsResult] = await Promise.all([
-            supabaseClient.from("arkon_document_lists").select("*").eq("user_id", currentUser.id).order("updated_at", { ascending: false }),
-            supabaseClient.from("arkon_ld_documents").select("*").eq("user_id", currentUser.id).order("item_number", { ascending: true })
-          ]);
-          if (listsResult.error) throw listsResult.error;
-          if (docsResult.error) throw docsResult.error;
-          ldLists = listsResult.data || [];
-          ldDocuments = docsResult.data || [];
+          const fetchAll = async table => {
+            const result = [];
+            for (let offset = 0; ; offset += 500) {
+              if (currentUser?.id !== owner) throw new Error("Sessão encerrada.");
+              const {data,error} = await supabaseClient.from(table).select("*").eq("user_id", owner).order("id").range(offset,offset+499);
+              if (error) throw error;
+              result.push(...(data || []));
+              if ((data || []).length < 500) return result;
+            }
+          };
+          const [listsResult,docsResult] = await Promise.all([fetchAll("arkon_document_lists"),fetchAll("arkon_ld_documents")]);
+          if (currentUser?.id !== owner) return;
+          ldLists = listsResult.sort((a,b)=>String(b.updated_at).localeCompare(String(a.updated_at)));
+          ldDocuments = docsResult.sort((a,b)=>(a.item_number ?? Infinity)-(b.item_number ?? Infinity)||String(a.document_number).localeCompare(String(b.document_number)));
           if (!activeLdId || !ldLists.some(list => list.id === activeLdId)) activeLdId = ldLists[0]?.id || null;
           ldReady = true;
         } catch (error) {
+          if (currentUser?.id !== owner) return;
           console.error("Erro ao carregar Lista de Documentos:", error);
           ldLists = [];
           ldDocuments = [];
@@ -3047,6 +3099,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         $("ldEditListBtn").disabled = !list;
         $("ldAddDocBtn").disabled = !list;
         $("ldPasteBtn").disabled = !list;
+        $("ldExcelBtn").disabled = !ldReady;
         $("ldCurrentLabel").innerHTML = list
           ? `<span>${iconSvg("check",15)}</span>${escapeHTML(list.code)} <small>Rev. ${escapeHTML(list.revision || "—")} · Página ${Number(list.page_number || 1)}/${Number(list.total_pages || 1)}</small>`
           : "Nenhuma LD selecionada";
@@ -3060,7 +3113,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         if (ldLoadError) {
           showLdMessage(ldLoadError, true);
         } else if (!list) {
-          showLdMessage("Crie uma Lista de Documentos para começar. Você pode cadastrar os dados manualmente ou colar linhas copiadas diretamente do Excel.");
+          showLdMessage("Crie uma Lista de Documentos ou importe uma planilha Excel para começar.");
         } else {
           showLdMessage("");
         }
@@ -3228,6 +3281,229 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         if (/^CA\b/.test(v) || v.includes("CANCELADO")) return "CA";
         if (/^DE\b/.test(v) || v.includes("DESENVOLVIMENTO")) return "DE";
         return "DE";
+      }
+
+      // Importação de planilhas: leitura local, somente metadados enviados ao Supabase.
+      let ldExcelBook = null, ldExcelRows = [], ldExcelOwner = null, ldExcelBusy = false, ldExcelToken = 0;
+      let ldExcelLibrary = null;
+      function loadLdExcelLibrary() {
+        if (window.XLSX) return Promise.resolve(window.XLSX);
+        if (!ldExcelLibrary) ldExcelLibrary = new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
+          script.onload = () => window.XLSX ? resolve(window.XLSX) : reject(new Error('Biblioteca de Excel indisponível.'));
+          script.onerror = () => { script.remove(); reject(new Error('Não foi possível carregar o leitor de Excel. Confira a conexão ou use Colar dados.')); };
+          document.head.appendChild(script);
+        }).catch(error => { ldExcelLibrary = null; throw error; });
+        return ldExcelLibrary;
+      }
+      const ldExcelNorm = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim();
+      const ldExcelKey = value => String(value ?? '').trim().toUpperCase();
+      const ldExcelCellText = cell => String(cell?.w ?? cell?.v ?? '').trim();
+      const ldExcelBlank = value => /^(?:\s*|[-–—]+|N\/A)$/i.test(String(value ?? '').trim());
+      function ldExcelHeader(cells) {
+        const labels = cells.map(c => ldExcelNorm(ldExcelCellText(c)));
+        const pick = (re, start=0) => labels.findIndex((s,i) => i >= start && re.test(s));
+        const number = pick(/^(?:N|NO|NUM|NUMERO|COD|CODIGO)\s+(?:DO\s+)?DOC(?:UMENTO)?S?\b/);
+        const title = pick(/^(?:TITULO|DESCRICAO)\s*(?:DO\s+)?(?:DOC(?:UMENTO)?S?)?$/);
+        if (number < 0 || title < 0 || number === title) return null;
+        const map = {item_number:pick(/^ITEM$/), doc_type:pick(/^TIP(?:O)?$/), project_code:pick(/^PROJ(?:ETO)?(?: CODIGO)?$/), th:pick(/^TH$/), discipline:pick(/^DISCIPLINA$/), classification:pick(/^CLASSIFICACAO$/), work:pick(/^OBRA$/), document_number:number, document_title:title,
+          base_date:pick(/^DATA\s+BA(?:SE)?$/, title+1), initial_issue_date:pick(/^(?:DATA\s+)?(?:EMISSAO(?: INICIAL)?|DATA INICIAL)$/,title+1), initial_revision:pick(/^REV(?:ISAO)? INICIAL$/,title+1), current_revision_date:pick(/^DATA\s+(?:REV(?:ISAO)?(?: ATUAL)?|ATUAL)$/,title+1), current_version:pick(/^(?:VER|VERSAO|REV(?:ISAO)? ATUAL)$/,title+1), forma:pick(/^FORM(?:A|ATO)?$/,title+1), page_count:pick(/^(?:(?:N|NO|NUM|NUMERO)\s+(?:DE\s+)?)?PAG(?:I|IN|INA|INAS|S)?$/,title+1), status:pick(/^STAT(?:U|US)?$/,title+1), progress:pick(/^(?:AVANCO(?: FINANCEIRO)?|AF|PERCENTUAL(?: DE AVANCO)?)$/,title+1)};
+        const dates = labels.map((s,i)=>i).filter(i=>i>title && /^DATA$/.test(labels[i]));
+        for (const field of ['base_date','initial_issue_date','current_revision_date']) {
+          if (map[field] < 0 && dates.length) map[field] = dates.shift();
+        }
+        if (map.initial_revision < 0) map.initial_revision = pick(/^REV(?:ISAO)?$/,title+1);
+        if (map.current_version < 0) { const i = pick(/^REV(?:ISAO)?$/, Math.max(title+1,map.initial_revision+1)); if(i>=0) map.current_version=i; }
+        return map;
+      }
+      function ldExcelDate(cell, date1904) {
+        if (!cell || ldExcelBlank(cell.v)) return null;
+        let value;
+        if (typeof cell.v === 'number') {
+          const d = window.XLSX.SSF.parse_date_code(cell.v, {date1904});
+          if (d) value = `${String(d.y).padStart(4,'0')}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`;
+        } else {
+          const s = String(cell.v).trim();
+          value = parseLdDate(s);
+          if (!value && /^\d{4}-\d{2}-\d{2}T/.test(s)) value = s.slice(0,10);
+        }
+        if (value && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+          const d = new Date(value+'T00:00:00Z');
+          if (Number.isFinite(d.getTime()) && d.toISOString().slice(0,10) === value && value >= '1900-01-01') return value;
+        }
+        throw new Error('data inválida');
+      }
+      function ldExcelInteger(cell) {
+        if (!cell || ldExcelBlank(cell.v)) return null;
+        const v = typeof cell.v === 'number' ? cell.v : Number(String(cell.v).trim());
+        if (!Number.isInteger(v) || v<0 || v>2147483647) throw new Error('número inteiro inválido');
+        return v;
+      }
+      function ldExcelProgress(cell) {
+        if (!cell || ldExcelBlank(cell.v)) return 0;
+        const text = ldExcelCellText(cell);
+        let v;
+        if (typeof cell.v === 'number') v = (text.includes('%') || String(cell.z||'').includes('%')) ? cell.v*100 : cell.v;
+        else v = Number(String(cell.v).trim().replace(/\s/g,'').replace('%','').replace(',','.'));
+        if (!Number.isFinite(v) || v<0 || v>100) throw new Error('avanço fora de 0 a 100%');
+        return Math.round(v*100)/100;
+      }
+      function ldExcelStatus(cell) {
+        const s = ldExcelNorm(ldExcelCellText(cell));
+        if (!s || ldExcelBlank(ldExcelCellText(cell))) return 'DE';
+        for (const [key,re] of Object.entries({AN:/^(AN\b|EM ANALISE$|ANALISE$)/,AP:/^(AP\b|APROVADO$)/,CA:/^(CA\b|CANCELADO$)/,DE:/^(DE\b|EM DESENVOLVIMENTO$|DESENVOLVIMENTO$)/})) if (re.test(s)) return key;
+        throw new Error('status desconhecido: '+ldExcelCellText(cell));
+      }
+      function ldExcelExtract(book, sheetName) {
+        const sheet = book.Sheets[sheetName];
+        if (!sheet?.['!ref']) throw new Error('A aba selecionada está vazia.');
+        const range = window.XLSX.utils.decode_range(sheet['!ref']);
+        if (range.e.r-range.s.r+1 > 30000 || range.e.c-range.s.c+1 > 120) throw new Error('Aba muito grande (limite: 30 mil linhas e 120 colunas). Divida a planilha ou ajuste a área utilizada.');
+        const readRow = r => Array.from({length:range.e.c-range.s.c+1},(_,i)=>sheet[window.XLSX.utils.encode_cell({r,c:i+range.s.c})]);
+        let header = null, headerRow = -1;
+        for (let r=range.s.r;r<=Math.min(range.e.r,range.s.r+199);r++) {
+          const map = ldExcelHeader(readRow(r));
+          if (map && Object.values(map).filter(i=>i>=0).length>=5) {header=map;headerRow=r;break;}
+        }
+        if (!header) throw new Error('Cabeçalho da LD não localizado nas primeiras 200 linhas. Confira as colunas Nº DOCUMENTO, TÍTULO DOCUMENTO e demais campos.');
+        const date1904 = !!book.Workbook?.WBProps?.date1904;
+        const rows=[], issues=[], seen=new Set(); let duplicates=0, skipped=0;
+        for (let r=headerRow+1;r<=range.e.r;r++) {
+          const cells=readRow(r);
+          if (ldExcelHeader(cells)) continue;
+          const get=key=>header[key]>=0?cells[header[key]]:undefined;
+          const txt=key=>ldExcelBlank(ldExcelCellText(get(key)))?'':ldExcelCellText(get(key));
+          const number=txt('document_number'), title=txt('document_title');
+          if (!number&&!title) continue; // separadores e linhas vazias
+          if (!number||!title) { skipped++; issues.push(`Linha ${r+1}: número ou título ausente.`); continue; }
+          if (seen.has(ldExcelKey(number))) { duplicates++; continue; }
+          try {
+            const row={document_number:number,document_title:title};
+            for (const k of ['doc_type','project_code','th','discipline','classification','work','initial_revision','current_version','forma']) row[k]=txt(k);
+            for (const k of ['base_date','initial_issue_date','current_revision_date']) {try{row[k]=ldExcelDate(get(k),date1904);}catch(e){throw new Error(k+': '+e.message);}}
+            row.item_number=ldExcelInteger(get('item_number'));
+            row.page_count=ldExcelInteger(get('page_count'));
+            row.status=ldExcelStatus(get('status'));
+            row.progress=ldExcelProgress(get('progress'));
+            rows.push(row);seen.add(ldExcelKey(number));
+          } catch(e) {skipped++;issues.push(`Linha ${r+1}: ${e.message}.`);}
+        }
+        const metadata={code:'',revision:'',page:1,total:1};
+        for(let r=range.s.r;r<headerRow;r++) {
+          const cells=readRow(r);
+          for(let c=0;c<cells.length;c++) {
+            const value=ldExcelCellText(cells[c]);
+            if(!metadata.code && /^[A-Z0-9]+(?:[_-][A-Z0-9]+){2,}$/i.test(value) && value.length>=10) metadata.code=value;
+            const label=ldExcelNorm(value);
+            if (/^REV(?:ISAO)?$/.test(label) || /^(?:N |NO |NUMERO )?PAG(?:INA)?$/.test(label)) {
+              for(let rr=r+1;rr<Math.min(headerRow,r+4);rr++) {
+                const next=ldExcelCellText(readRow(rr)[c]);
+                if(!next) continue;
+                if(/^REV/.test(label) && /^[A-Z0-9.-]{1,20}$/i.test(next) && !metadata.revision) metadata.revision=next;
+                if(/PAG/.test(label)) {const m=next.match(/^(\d+)\s*\/\s*(\d+)$/);if(m&&+m[1]>0&&+m[2]>=+m[1]){metadata.page=+m[1];metadata.total=+m[2];}}
+                break;
+              }
+            }
+          }
+        }
+        return {rows,issues,skipped,duplicates,metadata,headerRow,missing:Object.keys(header).filter(k=>header[k]<0)};
+      }
+      function ldExcelMessage(message,error=false) { const el=$('ldExcelMessage');el.textContent=message;el.classList.toggle('error',error); }
+      function ldExcelDestination() {
+        const create=$('ldExcelDestination').value==='new';
+        $('ldExcelNewFields').hidden=!create;
+        for(const id of ['ldExcelCode','ldExcelRevision','ldExcelPage','ldExcelTotal']) $(id).disabled=!create||ldExcelBusy;
+        const destination=ldLists.find(l=>l.id===$('ldExcelDestination').value);
+        const existing=new Set(ldDocuments.filter(d=>d.list_id===destination?.id).map(d=>ldExcelKey(d.document_number)));
+        const dups=ldExcelRows.filter(d=>existing.has(ldExcelKey(d.document_number))).length;
+        $('ldExcelDestinationNote').textContent=destination?`${dups} documento(s) já cadastrado(s) nesta LD serão ignorados (sem sobrescrever).`:'Será criada uma LD com a identificação informada.';
+      }
+      function ldExcelPreview() {
+        ldExcelRows=[];$('ldExcelSave').disabled=true;$('ldExcelPreview').hidden=true;
+        if(!ldExcelBook) return;
+        try {
+          const result=ldExcelExtract(ldExcelBook,$('ldExcelSheet').value);
+          ldExcelRows=result.rows;
+          const m=result.metadata;
+          $('ldExcelCode').value=m.code||$('ldExcelFile').files[0]?.name.replace(/\.[^.]+$/,'')||'';
+          $('ldExcelRevision').value=m.revision||'00';$('ldExcelPage').value=m.page;$('ldExcelTotal').value=m.total;
+          const match=m.code && ldLists.find(l=>ldExcelKey(l.code)===ldExcelKey(m.code)&&ldExcelKey(l.revision)===ldExcelKey(m.revision||'00'));
+          $('ldExcelDestination').value=match?match.id:'new';ldExcelDestination();
+          $('ldExcelSummary').textContent=`${result.rows.length} válidos · ${result.duplicates} repetidos na aba · ${result.skipped} inválidos · cabeçalho na linha ${result.headerRow+1}`;
+          const warnings=[...result.issues];
+          if(result.missing.length) warnings.unshift('Colunas não reconhecidas (valores vazios ou padrão): '+result.missing.map(k=>ldExcelFieldNames[k]||k).join(', ')+'.');
+          if(!m.code) warnings.unshift('Código da LD não identificado no cabeçalho; confira o nome sugerido.');
+          if(!m.revision) warnings.unshift('Revisão não identificada; confira a revisão informada.');
+          warnings.push('Status em branco: DE. Avanço em branco: 0%. Registros repetidos por nº de documento são ignorados; os existentes não são alterados.');
+          $('ldExcelWarnings').textContent=warnings.slice(0,30).join('\n')+(warnings.length>30?`\n... e mais ${warnings.length-30} avisos.`:'');
+          $('ldExcelWarnings').hidden=!warnings.length;
+          const cols=Object.keys(ldExcelFieldNames);
+          $('ldExcelPreviewBody').innerHTML=result.rows.slice(0,20).map(row=>'<tr>'+cols.map(k=>`<td>${escapeHTML(k==='progress'?row[k]+'%':k.endsWith('_date')?ldDate(row[k]):(row[k]??'—'))}</td>`).join('')+'</tr>').join('');
+          $('ldExcelPreview').hidden=false;$('ldExcelSave').disabled=!ldExcelRows.length;
+          ldExcelMessage(ldExcelRows.length?'Confira os dados e o destino antes de confirmar.':'Nenhum documento válido nesta aba.',!ldExcelRows.length);
+        } catch(e){ldExcelMessage(e.message,true);}
+      }
+      const ldExcelFieldNames={item_number:'ITEM',doc_type:'TIPO',project_code:'PROJ.',th:'TH',discipline:'DISCIPLINA',classification:'CLASSIFICAÇÃO',work:'OBRA',document_number:'Nº DOCUMENTO',document_title:'TÍTULO',base_date:'DATA BASE',initial_issue_date:'DATA EMISSÃO',initial_revision:'REV. INICIAL',current_revision_date:'DATA REV. ATUAL',current_version:'VERSÃO',forma:'FORMA',page_count:'Nº PÁGINAS',status:'STATUS',progress:'AVANÇO'};
+      function resetLdExcel() {ldExcelToken++;ldExcelBook=null;ldExcelRows=[];ldExcelOwner=null;$('ldExcelForm').reset();$('ldExcelSheet').innerHTML='<option value="">Selecione um arquivo</option>';$('ldExcelSheet').disabled=true;$('ldExcelPreview').hidden=true;$('ldExcelSave').disabled=true;ldExcelMessage('Escolha uma planilha Excel ou CSV.');}
+      function openLdExcel() {
+        if(!currentUser||!cloudReady||!ldReady||ldExcelBusy) return showToast('Aguarde o carregamento da LD ou confira a configuração do Supabase.');
+        resetLdExcel();ldExcelOwner=currentUser.id;
+        $('ldExcelDestination').innerHTML='<option value="new">Criar nova LD</option>'+ldLists.map(l=>`<option value="${escapeHTML(l.id)}">${escapeHTML(l.code)} · Rev. ${escapeHTML(l.revision)}</option>`).join('');
+        ldExcelDestination();$('ldExcelDialog').showModal();
+      }
+      async function readLdExcelFile() {
+        const token=++ldExcelToken;
+        const file=$('ldExcelFile').files[0];ldExcelBook=null;ldExcelRows=[];$('ldExcelSave').disabled=true;$('ldExcelPreview').hidden=true;$('ldExcelSheet').disabled=true;$('ldExcelSheet').innerHTML='<option value="">Selecione um arquivo</option>';
+        if(!file)return;
+        if(!/\.(xlsx|xls|csv)$/i.test(file.name)||file.size>20*1024*1024) return ldExcelMessage('Selecione um arquivo .xlsx, .xls ou .csv de até 20 MB.',true);
+        ldExcelMessage('Lendo planilha no navegador…');
+        try {
+          const xlsx=await loadLdExcelLibrary();const buffer=await file.arrayBuffer();
+          if(token!==ldExcelToken||!$('ldExcelDialog').open||currentUser?.id!==ldExcelOwner)return;
+          ldExcelBook=xlsx.read(buffer,{type:'array',cellNF:true,cellText:true,cellDates:false,raw:true,bookVBA:false,cellHTML:false});
+          if(!ldExcelBook.SheetNames.length)throw new Error('Nenhuma aba encontrada.');
+          $('ldExcelSheet').innerHTML=ldExcelBook.SheetNames.map(s=>`<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`).join('');
+          $('ldExcelSheet').disabled=false;
+          // Escolhe a primeira aba que contém o cabeçalho da LD; outras abas continuam disponíveis.
+          for(const name of ldExcelBook.SheetNames){try{if(ldExcelExtract(ldExcelBook,name).rows.length){$('ldExcelSheet').value=name;break;}}catch(_){}}
+          ldExcelPreview();
+        }catch(e){if(token===ldExcelToken)ldExcelMessage(e.message||'Falha ao abrir a planilha.',true);}
+      }
+      async function saveLdExcel(event) {
+        event.preventDefault();if(ldExcelBusy||!ldExcelRows.length||!currentUser||!cloudReady||currentUser.id!==ldExcelOwner)return;
+        const owner=currentUser.id;const source=ldExcelRows.slice();let listId=$('ldExcelDestination').value;let inserted=0, skipped=0;
+        const button=$('ldExcelSave');ldExcelBusy=true;button.disabled=true;button.textContent='Importando…';
+        for(const id of ['ldExcelFile','ldExcelSheet','ldExcelDestination','ldExcelClose','ldExcelCancel','ldExcelCode','ldExcelRevision','ldExcelPage','ldExcelTotal']) $(id).disabled=true;
+        const checkOwner=()=>{if(currentUser?.id!==owner||!cloudReady)throw new Error('Sessão encerrada. Entre novamente.');};
+        try {
+          if(listId==='new') {
+            const code=$('ldExcelCode').value.trim(),revision=$('ldExcelRevision').value.trim()||'00',page=Number($('ldExcelPage').value),total=Number($('ldExcelTotal').value);
+            if(!code||!Number.isInteger(page)||!Number.isInteger(total)||page<1||total<page)throw new Error('Confira o código, revisão e paginação da LD.');
+            checkOwner();
+            const {data,error}=await supabaseClient.from('arkon_document_lists').insert({user_id:owner,code,revision,page_number:page,total_pages:total}).select('*').single();
+            if(error)throw new Error(error.code==='23505'?'Já existe uma LD com esse código e revisão. Selecione a LD existente.':error.message);
+            checkOwner();listId=data.id;ldLists.unshift(data);activeLdId=listId;
+            const opt=document.createElement('option');opt.value=listId;opt.textContent=code+' · Rev. '+revision;$('ldExcelDestination').appendChild(opt);$('ldExcelDestination').value=listId;
+          }
+          if(!ldLists.some(l=>l.id===listId))throw new Error('Selecione uma LD válida.');
+          const known=new Set();
+          for(let offset=0;;offset+=500){checkOwner();const {data,error}=await supabaseClient.from('arkon_ld_documents').select('document_number').eq('user_id',owner).eq('list_id',listId).order('id').range(offset,offset+499);if(error)throw error;(data||[]).forEach(d=>known.add(ldExcelKey(d.document_number)));if((data||[]).length<500)break;}
+          const pending=source.filter(row=>!known.has(ldExcelKey(row.document_number)));skipped=source.length-pending.length;
+          for(let i=0;i<pending.length;i+=200){
+            checkOwner();const batch=pending.slice(i,i+200).map(row=>({...row,user_id:owner,list_id:listId}));
+            const {error}=await supabaseClient.from('arkon_ld_documents').insert(batch);if(error)throw error;inserted+=batch.length;
+            ldExcelMessage(`Gravando ${inserted} de ${pending.length} documentos…`);
+          }
+          checkOwner();activeLdId=listId;await loadLdData();checkOwner();
+          $('ldExcelDialog').close();showToast(`${inserted} documento(s) importado(s). ${skipped} já existente(s) ignorado(s).`);
+        } catch(e){
+          if(currentUser?.id===owner){await loadLdData();ldExcelMessage(`Importação interrompida. ${inserted} gravado(s); ${skipped} já existente(s). ${e.message||'Verifique a conexão.'} Se necessário, selecione a mesma LD e tente novamente.`,true);}
+        } finally {
+          ldExcelBusy=false;button.textContent='Confirmar importação';button.disabled=!ldExcelRows.length;
+          for(const id of ['ldExcelFile','ldExcelDestination','ldExcelClose','ldExcelCancel']) $(id).disabled=false;
+          $('ldExcelSheet').disabled=!ldExcelBook;ldExcelDestination();
+        }
       }
 
       async function importPastedLd(event) {
@@ -3572,6 +3848,15 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         if (mobileViewport.matches) closeMobileSidebar();
       });
       document.querySelectorAll("[data-nav]").forEach(btn => btn.addEventListener("click", () => setActivePage("tasks")));
+      $("ldExcelBtn").addEventListener("click",openLdExcel);
+      $("ldExcelFile").addEventListener("change",readLdExcelFile);
+      $("ldExcelSheet").addEventListener("change",ldExcelPreview);
+      $("ldExcelDestination").addEventListener("change",ldExcelDestination);
+      $("ldExcelForm").addEventListener("submit",saveLdExcel);
+      $("ldExcelClose").addEventListener("click",()=>{if(!ldExcelBusy)$("ldExcelDialog").close();});
+      $("ldExcelCancel").addEventListener("click",()=>{if(!ldExcelBusy)$("ldExcelDialog").close();});
+      $("ldExcelDialog").addEventListener("cancel",event=>{if(ldExcelBusy)event.preventDefault();});
+      $("ldExcelDialog").addEventListener("close",resetLdExcel);
       $("ldNewListBtn").addEventListener("click", () => openLdListDialog());
       $("ldEditListBtn").addEventListener("click", () => { const list = activeLd(); if (list) openLdListDialog(list); });
       $("ldAddDocBtn").addEventListener("click", () => openLdDocDialog());
