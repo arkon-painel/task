@@ -1855,6 +1855,11 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
 .ld-heading p { margin:7px 0 0;color:#6b7890;font-size:13px;line-height:1.55; }
 .ld-heading-actions { display:flex;gap:9px;flex-wrap:wrap; }
 .ld-heading-actions .btn { white-space:nowrap; }
+.ld-shared-banner { display:flex;align-items:center;gap:12px;padding:12px 15px;margin:0 0 16px;border:1px solid #dce7fb;border-radius:13px;background:linear-gradient(110deg,#f3f7ff,#f8fbff);color:#29416e; }
+.ld-shared-icon { width:36px;height:36px;display:grid;place-items:center;flex:none;border-radius:11px;background:#e3edff;color:#4268c9; }
+.ld-shared-banner strong { display:block;font-size:12px;font-weight:850; }
+.ld-shared-banner small { display:block;margin-top:3px;color:#657795;font-size:11px;line-height:1.45; }
+.ld-shared-live { margin-left:auto;padding:6px 9px;border-radius:999px;background:#e8f7ef;color:#18734e;font-size:10px;font-weight:800;white-space:nowrap; }
 .ld-stats { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px; }
 .ld-stat { background:#fff;border:1px solid #e7ecf3;border-radius:15px;padding:16px 17px;box-shadow:0 5px 18px #26365308; }
 .ld-stat small { display:block;color:#738097;font-size:11px;font-weight:750;letter-spacing:.45px;text-transform:uppercase; }
@@ -1916,7 +1921,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
 .ld-mobile-cards { display:none; }
 @media(max-width:1100px){.ld-stats{grid-template-columns:repeat(2,minmax(0,1fr));}.ld-heading h2{font-size:22px;}}
 @media(max-width:760px){
-  .ld-heading{display:block;margin:5px 0 17px}.ld-heading-actions{margin-top:14px}.ld-heading-actions .btn{flex:1;justify-content:center}
+  .ld-heading{display:block;margin:5px 0 17px}.ld-heading-actions{margin-top:14px}.ld-heading-actions .btn{flex:1;justify-content:center}.ld-shared-banner{align-items:flex-start}.ld-shared-live{margin-left:0;align-self:center}
   .ld-stats{gap:8px}.ld-stat{padding:13px}.ld-stat strong{font-size:23px}.ld-stat small{font-size:9px}
   .ld-toolbar{padding:13px;gap:8px}.ld-toolbar .field-inline{width:100%;min-width:0}.ld-toolbar .field-inline select{flex:1;width:100%}.ld-toolbar .ld-search{width:100%;min-width:0;flex:auto}.ld-toolbar .ld-search input{width:100%}
   .ld-list-meta{padding:13px 14px 0}.ld-table-wrap{padding:12px 12px 16px}.ld-table{min-width:1600px}
@@ -2168,7 +2173,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
           <div>
             <div class="eyebrow">ARKON WORKSPACE / CONTROLE DOCUMENTAL</div>
             <h2 id="ldPageTitle">Lista de Documentos</h2>
-            <p>Cadastre e acompanhe os dados da LD. Não é necessário anexar ou armazenar os arquivos dos documentos.</p>
+            <p>Base única compartilhada entre todos os usuários autenticados. Cadastre e acompanhe os metadados sem anexar arquivos.</p>
           </div>
           <div class="ld-heading-actions">
             <button class="btn btn-primary" id="ldExcelBtn" type="button" disabled><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h8M12 12v7"/></svg> Importar planilha</button>
@@ -2177,6 +2182,8 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
             <button class="btn" id="ldAddDocBtn" type="button"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Adicionar documento</button>
           </div>
         </div>
+
+        <div class="ld-shared-banner"><span class="ld-shared-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span><strong>LD compartilhada</strong><small>Todos os usuários autenticados podem visualizar, incluir, editar e excluir registros. As alterações ficam disponíveis para todos.</small></span><span class="ld-shared-live">Nuvem compartilhada</span></div>
 
         <div class="ld-stats" aria-label="Indicadores da Lista de Documentos">
           <div class="ld-stat"><small>Documentos cadastrados</small><strong id="ldCountTotal">0</strong><span>Registros nesta LD</span></div>
@@ -3040,7 +3047,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
             const result = [];
             for (let offset = 0; ; offset += 500) {
               if (currentUser?.id !== owner) throw new Error("Sessão encerrada.");
-              const {data,error} = await supabaseClient.from(table).select("*").eq("user_id", owner).order("id").range(offset,offset+499);
+              const {data,error} = await supabaseClient.from(table).select("*").order("id").range(offset,offset+499);
               if (error) throw error;
               result.push(...(data || []));
               if ((data || []).length < 500) return result;
@@ -3184,7 +3191,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         const button = $("ldListSave"); button.disabled = true; button.textContent = "Salvando...";
         try {
           const query = id
-            ? supabaseClient.from("arkon_document_lists").update(payload).eq("id", id).eq("user_id", currentUser.id)
+            ? supabaseClient.from("arkon_document_lists").update(payload).eq("id", id)
             : supabaseClient.from("arkon_document_lists").insert(payload);
           const { data, error } = await query.select("*").single();
           if (error) throw error;
@@ -3242,7 +3249,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         const button = $("ldDocSave"); button.disabled = true; button.textContent = "Salvando...";
         try {
           const query = id
-            ? supabaseClient.from("arkon_ld_documents").update(payload).eq("id", id).eq("user_id", currentUser.id)
+            ? supabaseClient.from("arkon_ld_documents").update(payload).eq("id", id)
             : supabaseClient.from("arkon_ld_documents").insert(payload);
           const { data, error } = await query.select("*").single();
           if (error) throw error;
@@ -3259,7 +3266,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         const doc = ldDocuments.find(item => item.id === id);
         if (!doc || !currentUser) return;
         if (!confirm(`Excluir o registro ${doc.document_number}? Nenhum arquivo será afetado.`)) return;
-        const { error } = await supabaseClient.from("arkon_ld_documents").delete().eq("id", id).eq("user_id", currentUser.id);
+        const { error } = await supabaseClient.from("arkon_ld_documents").delete().eq("id", id);
         if (error) { showToast("Não foi possível excluir o registro."); return; }
         ldDocuments = ldDocuments.filter(item => item.id !== id);
         renderLd(); showToast("Registro excluído.");
@@ -3488,7 +3495,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
           }
           if(!ldLists.some(l=>l.id===listId))throw new Error('Selecione uma LD válida.');
           const known=new Set();
-          for(let offset=0;;offset+=500){checkOwner();const {data,error}=await supabaseClient.from('arkon_ld_documents').select('document_number').eq('user_id',owner).eq('list_id',listId).order('id').range(offset,offset+499);if(error)throw error;(data||[]).forEach(d=>known.add(ldExcelKey(d.document_number)));if((data||[]).length<500)break;}
+          for(let offset=0;;offset+=500){checkOwner();const {data,error}=await supabaseClient.from('arkon_ld_documents').select('document_number').eq('list_id',listId).order('id').range(offset,offset+499);if(error)throw error;(data||[]).forEach(d=>known.add(ldExcelKey(d.document_number)));if((data||[]).length<500)break;}
           const pending=source.filter(row=>!known.has(ldExcelKey(row.document_number)));skipped=source.length-pending.length;
           for(let i=0;i<pending.length;i+=200){
             checkOwner();const batch=pending.slice(i,i+200).map(row=>({...row,user_id:owner,list_id:listId}));
@@ -3989,7 +3996,16 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
 
       initializeCloud();
       setInterval(checkCloudUpdates, 20000);
+      // Mantém a LD compartilhada atualizada entre diferentes contas/dispositivos.
+      setInterval(() => {
+        if (activePage === "ld" && currentUser && cloudReady && !ldExcelBusy && !document.hidden) {
+          loadLdData();
+        }
+      }, 30000);
       window.addEventListener("focus", checkCloudUpdates);
+      window.addEventListener("focus", () => {
+        if (activePage === "ld" && currentUser && cloudReady && !ldExcelBusy) loadLdData();
+      });
     })();
   </script>
 </body>
