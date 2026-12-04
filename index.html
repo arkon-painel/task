@@ -2110,6 +2110,114 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
 @media(max-width:1200px){.app.overview-mode .dashboard-aside{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:760px){.app.overview-mode .dashboard-aside{grid-template-columns:1fr;}.news-dashboard-card{min-height:0}.news-dashboard-item{padding:9px}.news-dashboard-thumb{width:64px;height:64px;flex-basis:64px}.news-dashboard-item-copy>strong{font-size:12px}.news-dashboard-item-copy>small{font-size:10px}.news-dashboard-meta time{font-size:9px}.news-dashboard-actions .btn{min-height:40px;font-size:11px}}
 
+
+
+/* =========================================================
+   ARKON — mural em destaque, administração e controle de acesso
+   ========================================================= */
+
+.app.tasks-mode #newsDashboardCard,.app.ld-mode #newsDashboardCard,.app.schedule-mode #newsDashboardCard,.app.vendors-mode #newsDashboardCard,.app.news-mode #newsDashboardCard{display:none!important}
+.app.limited-overview .overview-cta{display:none!important}
+.app.limited-overview #newsDashboardCard[hidden]{display:none!important}
+.app.limited-overview #newsDashboardCard:not([hidden]){display:flex!important}
+
+.auth-field[hidden],.admin-users-page[hidden],.pending-access-page[hidden]{display:none!important}
+#authNameField[hidden]{display:none!important}
+
+.admin-sectors-card{margin-top:18px;background:#fff;border:1px solid #e5eaf2;border-radius:16px;overflow:hidden}
+.admin-sectors-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 20px;border-bottom:1px solid #edf0f5}
+.admin-sectors-head>div:first-child{display:grid;gap:4px}.admin-sectors-head strong{font-size:14px;color:#26344b}.admin-sectors-head span{font-size:11px;color:#8290a3;line-height:1.4}
+.admin-sectors-actions{display:flex;gap:8px;align-items:center}.admin-sectors-actions .btn{min-height:36px;font-size:11px}
+.admin-sectors-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px}
+.admin-sector-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #e8edf4;border-radius:12px;background:#fcfdff;min-width:0}
+.admin-sector-copy{display:grid;gap:5px;min-width:0}.admin-sector-copy strong{font-size:12px;color:#2b3950}.admin-sector-copy small{font-size:10px;color:#8491a4}
+.admin-sector-actions{display:flex;gap:6px;flex-shrink:0}.admin-sector-actions .btn{min-height:32px;padding:6px 9px;font-size:10px}
+@media(max-width:760px){.admin-sectors-head{align-items:stretch;flex-direction:column;padding:14px}.admin-sectors-actions{width:100%}.admin-sectors-actions .btn{flex:1}.admin-sectors-list{grid-template-columns:1fr;padding:10px}.admin-sector-row{align-items:flex-start;flex-direction:column}.admin-sector-actions{width:100%}.admin-sector-actions .btn{flex:1}}
+.task-readonly-mark{width:19px;height:19px;display:grid;place-items:center;color:#9aa6b8;font-size:18px}
+.admin-users-page,.pending-access-page{display:none;min-width:0;animation:fadeIn .24s ease}
+.app.users-mode #usersPage,.app.pending-mode #pendingAccessPage{display:block}
+.app.users-mode .summary-grid,.app.users-mode .dashboard-grid,.app.users-mode #newsDashboardCard,.app.users-mode #addBtn,.app.users-mode #exportBtn,.app.users-mode .import-label,
+.app.pending-mode .summary-grid,.app.pending-mode .dashboard-grid,.app.pending-mode #newsDashboardCard,.app.pending-mode #addBtn,.app.pending-mode #exportBtn,.app.pending-mode .import-label{display:none!important}
+.app.users-mode #usersPage{display:block}
+.app.pending-mode #pendingAccessPage{display:grid}
+.app.users-mode .top-actions #addBtn,.app.users-mode .top-actions #exportBtn,.app.users-mode .top-actions .import-label,.app.pending-mode .top-actions #addBtn,.app.pending-mode .top-actions #exportBtn,.app.pending-mode .top-actions .import-label{display:none!important}
+.app.limited-overview .summary-grid,.app.limited-overview .task-page-card,.app.limited-overview .status-insight,.app.limited-overview .recurring-insight,.app.limited-overview .priority-insight,.app.limited-overview .side-create-card{display:none!important}
+.app.limited-overview .dashboard-grid{display:block!important}
+.app.limited-overview .dashboard-aside{display:none!important}
+.app.limited-overview #newsDashboardCard{display:flex!important}
+.news-dashboard-card{width:100%;margin:0 0 18px;padding:22px 24px;border:1px solid #e0e6f2;border-radius:20px;background:linear-gradient(135deg,#fff 0%,#fbfcff 70%,#f4f6ff 100%);box-shadow:0 12px 30px rgba(30,48,87,.055);gap:16px;min-height:0}
+.news-dashboard-head{align-items:center}
+.news-dashboard-heading{gap:13px}
+.news-dashboard-icon{width:44px;height:44px;flex-basis:44px;border-radius:13px}
+.news-dashboard-heading h2{font-size:19px;letter-spacing:-.45px}
+.news-dashboard-heading p{font-size:12px;color:#75839a}
+.news-dashboard-live{font-size:10px;padding:7px 11px}
+.news-dashboard-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.news-dashboard-item{align-items:flex-start;gap:13px;padding:12px;border-radius:13px;min-height:118px;background:#fff;box-shadow:0 3px 10px rgba(30,48,87,.025)}
+.news-dashboard-thumb{width:88px;height:88px;flex-basis:88px;border-radius:10px}
+.news-dashboard-item-copy{gap:7px;padding:2px 0}
+.news-dashboard-category{font-size:9px;padding:4px 7px}
+.news-dashboard-meta time{font-size:9px}
+.news-dashboard-item-copy>strong{font-size:13px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.news-dashboard-item-copy>small{font-size:11px;line-height:1.5;-webkit-line-clamp:3}
+.news-dashboard-empty{min-height:150px;font-size:12px}
+.news-dashboard-empty strong{font-size:14px}
+.news-dashboard-empty small{font-size:11px;max-width:360px}
+.news-dashboard-actions{justify-content:flex-start;gap:9px;padding-top:2px}
+.news-dashboard-actions .btn{min-height:38px;padding:9px 13px;font-size:11px}
+.admin-hero{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 0 20px;padding:25px 27px;border:1px solid #e0e7f3;border-radius:19px;background:linear-gradient(115deg,#eff3ff,#fff 72%);}
+.admin-hero h2{font-size:26px;margin:4px 0 7px;color:#1d2940;letter-spacing:-.7px}
+.admin-hero p{font-size:13px;line-height:1.55;color:#64738a;margin:0;max-width:680px}
+.admin-hero-count{min-width:120px;padding:13px 17px;border-radius:14px;background:#fff;border:1px solid #e6eaf3;text-align:center}
+.admin-hero-count strong{display:block;font-size:28px;color:#4e59d2}
+.admin-hero-count span{font-size:10px;color:#718096}
+.admin-users-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;background:#fff;border:1px solid #e5eaf2;border-radius:16px 16px 0 0}
+.admin-users-toolbar>div:first-child{display:grid;gap:4px}
+.admin-users-toolbar strong{font-size:15px;color:#26344b}
+.admin-users-toolbar span{font-size:11px;color:#8290a3}
+.admin-users-search{display:flex;gap:8px;align-items:center;min-width:min(430px,50%)}
+.admin-users-search input{height:39px;flex:1;min-width:0;border:1px solid #dfe5ee;border-radius:9px;padding:0 12px;font-size:12px;outline:none}
+.admin-users-list{display:grid;gap:0;background:#fff;border:1px solid #e5eaf2;border-top:0;border-radius:0 0 16px 16px;overflow:hidden}
+.admin-user-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 20px;border-top:1px solid #edf0f5}
+.admin-user-row:first-child{border-top:0}
+.admin-user-main{display:flex;align-items:center;gap:12px;min-width:0}
+.admin-user-avatar{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:12px;background:#eef1ff;color:#4e5bd0;font-size:13px;font-weight:850}
+.admin-user-copy{display:grid;gap:4px;min-width:0}
+.admin-user-copy strong{font-size:13px;color:#25334a;overflow-wrap:anywhere}
+.admin-user-copy small{font-size:11px;color:#8491a4;overflow-wrap:anywhere}
+.admin-user-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:2px}
+.admin-sector-pill,.admin-status-pill{display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;font-size:9px;font-weight:800;background:#eef1ff;color:#4e5bd0}
+.admin-sector-pill.qualidade{background:#e8f7f0;color:#187a57}.admin-sector-pill.planejamento{background:#edf2ff;color:#3659a8}.admin-sector-pill.contratos{background:#fff4e3;color:#98651b}.admin-sector-pill.pending{background:#f2f4f7;color:#66758a}.admin-sector-pill.administrador{background:#f1edff;color:#6546b4}
+.admin-status-pill.inactive{background:#fff0f1;color:#b23847}.admin-status-pill.active{background:#e8f7f0;color:#187a57}
+.admin-user-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.admin-user-actions .btn{min-height:35px;font-size:11px}
+.admin-users-message{padding:12px 14px;margin:0 0 12px;border-radius:10px;background:#edf4ff;border:1px solid #dce6f8;color:#3554a0;font-size:12px}
+.admin-users-message.error{background:#fff1f1;border-color:#f4d0d3;color:#a52e3a}
+.admin-users-empty{padding:35px 20px;text-align:center;color:#7c899d;font-size:12px}
+.admin-users-note{margin:12px 2px 0;color:#8a96a8;font-size:10px;line-height:1.55}
+.admin-user-dialog{width:min(700px,calc(100% - 24px));max-width:700px;max-height:min(92dvh,850px);padding:0;border:0;border-radius:18px;box-shadow:0 28px 90px #11182735;overflow:auto}
+.admin-user-dialog::backdrop{background:#101a2d88;backdrop-filter:blur(4px)}
+.admin-user-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;padding:21px 23px 15px;border-bottom:1px solid #edf0f5}
+.admin-user-dialog-head h2{font-size:19px;margin:0 0 5px;color:#1b2940}.admin-user-dialog-head p{font-size:11px;color:#7a879a;margin:0;overflow-wrap:anywhere}
+.admin-user-form-body{padding:18px 23px 8px;display:grid;gap:15px}
+.admin-user-form-body .field{display:grid;gap:6px;margin:0}.admin-user-form-body .field label{font-size:11px;font-weight:750;color:#46556b}.admin-user-form-body .field select{height:42px;border:1px solid #dfe6ef;border-radius:9px;padding:0 11px;background:#fff;color:#26364c;font-size:13px}
+.admin-user-active{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #e7ebf2;border-radius:11px;background:#fafbfe;cursor:pointer}.admin-user-active input{width:17px;height:17px;accent-color:#5355dc}.admin-user-active span{display:grid;gap:3px}.admin-user-active strong{font-size:12px;color:#304058}.admin-user-active small{font-size:10px;color:#8390a3}
+.admin-permissions-head{display:grid;gap:4px}.admin-permissions-head strong{font-size:13px;color:#29374e}.admin-permissions-head span{font-size:10px;color:#8793a5;line-height:1.4}
+.admin-permission-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.admin-permission-grid label{display:flex;align-items:center;gap:9px;min-width:0;padding:10px;border:1px solid #e8edf4;border-radius:9px;background:#fff;font-size:11px;color:#526178;cursor:pointer}
+.admin-permission-grid input{width:15px;height:15px;flex:0 0 15px;accent-color:#5355dc}
+.admin-user-form-error{min-height:15px;margin:0;color:#b42331;font-size:11px}
+.admin-user-form-actions{display:flex;justify-content:flex-end;gap:8px;padding:13px 23px 20px;border-top:1px solid #edf0f5}
+.pending-access-page{min-height:55vh;place-items:center;padding:25px}
+.pending-access-card{width:min(100%,520px);padding:38px 35px;text-align:center;background:#fff;border:1px solid #e4eaf2;border-radius:20px;box-shadow:0 15px 40px rgba(27,45,73,.07)}
+.pending-access-icon{width:58px;height:58px;margin:0 auto 16px;display:grid;place-items:center;border-radius:18px;background:#fff4df;color:#a56b13;font-size:26px}
+.pending-access-card h2{font-size:24px;letter-spacing:-.6px;color:#1e2b42;margin:7px 0 10px}
+.pending-access-card p{font-size:13px;line-height:1.6;color:#68778d;margin:0 auto 14px;max-width:420px}
+.pending-access-email{font-size:11px;color:#56647b;padding:9px 12px;background:#f5f7fb;border-radius:9px;margin:0 auto 16px;overflow-wrap:anywhere}
+.pending-access-card .btn{min-height:40px}
+@media(max-width:900px){.news-dashboard-list{grid-template-columns:1fr}.news-dashboard-item{min-height:0}.news-dashboard-thumb{width:76px;height:76px;flex-basis:76px}}
+@media(max-width:760px){.news-dashboard-card{padding:16px;margin-bottom:14px;border-radius:15px}.news-dashboard-head{align-items:flex-start}.news-dashboard-heading h2{font-size:16px}.news-dashboard-heading p{font-size:10px}.news-dashboard-list{grid-template-columns:1fr}.news-dashboard-item{padding:10px}.news-dashboard-thumb{width:68px;height:68px;flex-basis:68px}.news-dashboard-item-copy>strong{font-size:12px}.news-dashboard-item-copy>small{font-size:10px}.admin-hero{align-items:stretch;flex-direction:column;padding:18px}.admin-hero-count{width:100%;text-align:left}.admin-users-toolbar{align-items:stretch;flex-direction:column;padding:15px}.admin-users-search{min-width:0;width:100%}.admin-user-row{align-items:flex-start;flex-direction:column;padding:13px}.admin-user-actions{width:100%}.admin-user-actions .btn{flex:1}.admin-permission-grid{grid-template-columns:1fr}.admin-user-form-body{padding:15px 16px 7px}.admin-user-dialog-head{padding:17px 16px 12px}.admin-user-form-actions{padding:12px 16px 16px}.admin-user-form-actions .btn{flex:1}.pending-access-card{padding:28px 20px}}
+
 </style>
 </head>
 <body>
@@ -2128,6 +2236,10 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       <h1 id="authTitle">Acesse sua conta</h1>
       <p class="auth-description" id="authDescription">Acesse seu espaço de trabalho e continue de onde parou.</p>
       <form id="authForm">
+        <div class="auth-field" id="authNameField" hidden>
+          <label for="authName">Nome completo</label>
+          <input id="authName" type="text" autocomplete="name" maxlength="100" placeholder="Seu nome completo">
+        </div>
         <div class="auth-field">
           <label for="authEmail">E-mail</label>
           <input id="authEmail" type="email" autocomplete="email" placeholder="voce@empresa.com" required>
@@ -2174,8 +2286,9 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
           </div>
           <button class="nav-btn" id="ldNavBtn" type="button" title="Lista de Documentos" aria-label="Lista de Documentos"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5a1.5 1.5 0 0 1 1-1.5Z"/><path d="M14 3.5V8h4M9 12h6M9 15.5h6M9 19h4"/></svg></span><span class="nav-text">LD</span></button>
           <button class="nav-btn" id="scheduleNavBtn" type="button" title="Cronogramas" aria-label="Cronogramas"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M7 14h5m-2 3h7"/></svg></span><span class="nav-text">Cronogramas</span></button>
-          <button class="nav-btn" id="vendorsNavBtn" type="button" title="Subcontratadas" aria-label="Subcontratadas"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="13" height="18" rx="2"/><path d="M16 10h5v11H3M7 7h1m3 0h1M7 11h1m3 0h1M7 15h1m3 0h1M9 21v-3"/></svg></span><span class="nav-text">Subcontratadas</span></button>
-          <button class="nav-btn" id="newsNavBtn" type="button" title="Gerenciar notícias" aria-label="Gerenciar notícias" hidden><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h14a2 2 0 0 1 2 2v13H6a3 3 0 0 1-3-3v-10a2 2 0 0 1 1-2Z"/><path d="M7 8h9M7 12h9M7 16h5M3 7v10"/></svg></span><span class="nav-text">Gerenciar notícias</span><span class="news-nav-dot" id="newsNavDot" hidden></span></button>
+          <button class="nav-btn" id="vendorsNavBtn" type="button" title="Contratos" aria-label="Contratos"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="13" height="18" rx="2"/><path d="M16 10h5v11H3M7 7h1m3 0h1M7 11h1m3 0h1M7 15h1m3 0h1M9 21v-3"/></svg></span><span class="nav-text">Contratos</span></button>
+          <button class="nav-btn" id="newsNavBtn" type="button" title="Notícias e avisos" aria-label="Notícias e avisos" hidden><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h14a2 2 0 0 1 2 2v13H6a3 3 0 0 1-3-3v-10a2 2 0 0 1 1-2Z"/><path d="M7 8h9M7 12h9M7 16h5M3 7v10"/></svg></span><span class="nav-text">Notícias e avisos</span><span class="news-nav-dot" id="newsNavDot" hidden></span></button>
+          <button class="nav-btn" id="adminUsersNavBtn" type="button" title="Usuários e permissões" aria-label="Usuários e permissões" hidden><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 8v6m-3-3h6"/></svg></span><span class="nav-text">Usuários e permissões</span></button>
           <button class="nav-btn" id="emailAlertsBtn" type="button" title="Alertas por e-mail" aria-label="Alertas por e-mail"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg></span><span class="nav-text">Alertas por e-mail</span></button>
         </div>
       </nav>
@@ -2210,6 +2323,18 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
           <button class="btn logout-btn" id="logoutBtn" title="Sair da conta"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg><span>Sair</span></button>
         </div>
       </header>
+
+          <section class="insight-card news-dashboard-card" id="newsDashboardCard" aria-labelledby="newsDashboardTitle">
+            <div class="news-dashboard-head">
+              <div class="news-dashboard-heading"><span class="news-dashboard-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h14a2 2 0 0 1 2 2v13H6a3 3 0 0 1-3-3v-10a2 2 0 0 1 1-2Z"/><path d="M7 8h9M7 12h9M7 16h5M3 7v10"/></svg></span><div><h2 id="newsDashboardTitle">Mural de notícias e avisos</h2><p>Comunicados, orientações, registros fotográficos e novidades da equipe</p></div></div>
+              <span class="news-dashboard-live"><i></i> Mural</span>
+            </div>
+            <div class="news-dashboard-list" id="newsDashboardList" aria-live="polite"><div class="news-dashboard-empty">Carregando notícias...</div></div>
+            <div class="news-dashboard-actions">
+              <button class="btn btn-small" id="newsDashboardViewAll" type="button">Ver mural completo <span aria-hidden="true">→</span></button>
+              <button class="btn btn-small btn-primary" id="newsDashboardPublish" type="button" hidden>＋ Publicar</button>
+            </div>
+          </section>
 
       <div class="summary-grid">
         <section class="welcome">
@@ -2256,6 +2381,8 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
           </div>
         </section>
       </div>
+
+
 
       <div class="dashboard-grid">
         <section class="content-card task-page-card">
@@ -2335,17 +2462,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
             </div>
           </section>
 
-          <section class="insight-card news-dashboard-card" id="newsDashboardCard" aria-labelledby="newsDashboardTitle">
-            <div class="news-dashboard-head">
-              <div class="news-dashboard-heading"><span class="news-dashboard-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h14a2 2 0 0 1 2 2v13H6a3 3 0 0 1-3-3v-10a2 2 0 0 1 1-2Z"/><path d="M7 8h9M7 12h9M7 16h5M3 7v10"/></svg></span><div><h2 id="newsDashboardTitle">Notícias da equipe</h2><p>Comunicados e registros da Qualidade</p></div></div>
-              <span class="news-dashboard-live"><i></i> Mural</span>
-            </div>
-            <div class="news-dashboard-list" id="newsDashboardList" aria-live="polite"><div class="news-dashboard-empty">Carregando notícias...</div></div>
-            <div class="news-dashboard-actions">
-              <button class="btn btn-small" id="newsDashboardViewAll" type="button">Ver mural completo <span aria-hidden="true">→</span></button>
-              <button class="btn btn-small btn-primary" id="newsDashboardPublish" type="button" hidden>＋ Publicar</button>
-            </div>
-          </section>
+
 
           <section class="side-create-card">
             <div class="side-create-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div>
@@ -2421,9 +2538,9 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
   <div class="mg-scroll" id="mgGantt" tabindex="0" aria-label="Cronograma gráfico com rolagem horizontal"></div><div class="mg-footer" id="mgScheduleFooter"></div></section>
 </section>
 <section class="mg-page" id="vendorsPage" aria-labelledby="vendorsTitle">
-  <div class="mg-hero"><div><span class="eyebrow">GESTÃO DE TERCEIROS</span><h2 id="vendorsTitle">Subcontratadas</h2><p>Contratos, responsáveis, entregas vinculadas e indicadores de desempenho calculados a partir da LD e do cronograma.</p></div><div class="mg-actions"><button class="btn" id="mgVendorRefresh" type="button">Atualizar</button><button class="btn btn-primary" id="mgNewVendor" type="button">+ Nova subcontratada</button></div></div>
+  <div class="mg-hero"><div><span class="eyebrow">GESTÃO CONTRATUAL</span><h2 id="vendorsTitle">Contratos</h2><p>Cadastro e acompanhamento de empresas, contratos, responsáveis, escopos e vigências.</p></div><div class="mg-actions"><button class="btn" id="mgVendorRefresh" type="button">Atualizar</button><button class="btn btn-primary" id="mgNewVendor" type="button">+ Novo contrato</button></div></div>
   <div class="mg-notice" id="mgVendorMessage" role="status" hidden></div><div class="mg-stats" id="mgVendorStats"></div>
-  <section class="content-card mg-card"><div class="mg-card-head"><div><h3>Empresas cadastradas</h3><p>Selecione uma empresa para visualizar suas entregas no cronograma.</p></div></div><div class="mg-filters"><label>Pesquisar<input type="search" id="mgVendorSearch" placeholder="Empresa, contrato ou escopo"></label><label>Situação<select id="mgVendorStatus"><option value="all">Todas</option><option value="active">Ativa</option><option value="paused">Suspensa</option><option value="closed">Encerrada</option></select></label></div><div class="mg-vendor-grid" id="mgVendorCards"></div></section>
+  <section class="content-card mg-card"><div class="mg-card-head"><div><h3>Contratos cadastrados</h3><p>Consulte as empresas, os números de contrato, os responsáveis e os períodos de vigência.</p></div></div><div class="mg-filters"><label>Pesquisar<input type="search" id="mgVendorSearch" placeholder="Empresa, contrato ou escopo"></label><label>Situação<select id="mgVendorStatus"><option value="all">Todas</option><option value="active">Ativa</option><option value="paused">Suspensa</option><option value="closed">Encerrada</option></select></label></div><div class="mg-vendor-grid" id="mgVendorCards"></div></section>
 </section>
 <section class="news-page" id="newsPage" aria-labelledby="newsPageTitle">
   <div class="news-hero">
@@ -2443,9 +2560,83 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
     </aside>
   </div>
 </section>
+<section class="admin-users-page" id="usersPage" aria-labelledby="usersPageTitle">
+  <div class="admin-hero">
+    <div><span class="eyebrow">ADMINISTRAÇÃO CENTRAL</span><h2 id="usersPageTitle">Usuários e permissões</h2><p>Gerencie os cadastros, atribua setores e controle os acessos aos módulos do Arkon Tarefas.</p></div>
+    <div class="admin-hero-count"><strong id="adminUsersCount">0</strong><span>contas cadastradas</span></div>
+  </div>
+  <div class="admin-users-toolbar"><div><strong>Contas do sistema</strong><span>Novos cadastros aguardam a atribuição de um setor.</span></div><div class="admin-users-search"><input id="adminUsersSearch" type="search" placeholder="Buscar por nome ou e-mail..."><button class="btn" id="adminUsersRefresh" type="button">Atualizar</button></div></div>
+  <div class="admin-users-message" id="adminUsersMessage" role="status" hidden></div>
+  <div class="admin-users-list" id="adminUsersList"><div class="admin-users-empty">Carregando contas...</div></div>
+  <section class="admin-sectors-card">
+    <div class="admin-sectors-head"><div><strong>Setores cadastrados</strong><span>Crie novos setores e defina o modelo inicial de permissões de cada um.</span></div><div class="admin-sectors-actions"><button class="btn" id="adminSectorsRefresh" type="button">Atualizar</button><button class="btn btn-primary" id="adminSectorNew" type="button">＋ Novo setor</button></div></div>
+    <div class="admin-sectors-list" id="adminSectorsList"><div class="admin-users-empty">Carregando setores...</div></div>
+  </section>
+  <p class="admin-users-note">A conta administradora principal é protegida e não pode ser rebaixada. As permissões também são verificadas no banco de dados. Alterar o modelo de um setor não substitui as permissões individuais já atribuídas aos usuários.</p>
+</section>
+<section class="pending-access-page" id="pendingAccessPage" aria-labelledby="pendingAccessTitle">
+  <div class="pending-access-card"><div class="pending-access-icon">⌛</div><span class="eyebrow">ARKON WORKSPACE</span><h2 id="pendingAccessTitle">Aguardando liberação de acesso</h2><p id="pendingAccessText">Seu cadastro foi realizado. O administrador principal precisa atribuir um setor e liberar os módulos da sua conta.</p><div class="pending-access-email" id="pendingAccessEmail"></div><button class="btn" id="pendingAccessRefresh" type="button">Verificar novamente</button></div>
+</section>
 
     </main>
   </div>
+
+<dialog id="adminUserDialog" class="admin-user-dialog" aria-labelledby="adminUserDialogTitle">
+  <div class="admin-user-dialog-head"><div><h2 id="adminUserDialogTitle">Configurar acesso</h2><p id="adminUserDialogEmail"></p></div><button class="close-btn" id="adminUserClose" type="button" aria-label="Fechar">×</button></div>
+  <form id="adminUserForm">
+    <input type="hidden" id="adminUserId">
+    <div class="admin-user-form-body">
+      <div class="field"><label for="adminUserSector">Setor do usuário</label><select id="adminUserSector"><option value="pending">Pendente / sem setor</option></select></div>
+      <label class="admin-user-active"><input type="checkbox" id="adminUserActive" checked><span><strong>Conta ativa</strong><small>Desative para bloquear o acesso sem excluir o cadastro.</small></span></label>
+      <div class="admin-permissions-head"><strong>Permissões individuais</strong><span>As opções são preenchidas conforme o setor e podem ser personalizadas.</span></div>
+      <div class="admin-permission-grid" id="adminPermissionGrid">
+        <label><input type="checkbox" data-permission="view_overview"><span>Visão geral</span></label>
+        <label><input type="checkbox" data-permission="tasks_view"><span>Visualizar tarefas</span></label>
+        <label><input type="checkbox" data-permission="tasks_manage"><span>Gerenciar tarefas</span></label>
+        <label><input type="checkbox" data-permission="ld_view"><span>Visualizar LD</span></label>
+        <label><input type="checkbox" data-permission="ld_manage"><span>Gerenciar LD</span></label>
+        <label><input type="checkbox" data-permission="schedule_view"><span>Visualizar cronogramas</span></label>
+        <label><input type="checkbox" data-permission="schedule_manage"><span>Gerenciar cronogramas</span></label>
+        <label><input type="checkbox" data-permission="contracts_view"><span>Visualizar contratos</span></label>
+        <label><input type="checkbox" data-permission="contracts_create"><span>Incluir contratos</span></label>
+        <label><input type="checkbox" data-permission="contracts_edit"><span>Editar contratos</span></label>
+        <label><input type="checkbox" data-permission="contracts_delete"><span>Excluir contratos</span></label>
+        <label><input type="checkbox" data-permission="news_view"><span>Visualizar notícias e avisos</span></label>
+        <label><input type="checkbox" data-permission="news_publish"><span>Publicar notícias e avisos</span></label>
+      </div>
+      <p class="admin-user-form-error" id="adminUserFormError" role="alert"></p>
+    </div>
+    <div class="admin-user-form-actions"><button class="btn" id="adminUserCancel" type="button">Cancelar</button><button class="btn btn-primary" id="adminUserSave" type="submit">Salvar permissões</button></div>
+  </form>
+</dialog>
+<dialog id="adminSectorDialog" class="admin-user-dialog" aria-labelledby="adminSectorDialogTitle">
+  <div class="admin-user-dialog-head"><div><h2 id="adminSectorDialogTitle">Novo setor</h2><p>Defina o nome e as permissões padrão para novos usuários deste setor.</p></div><button class="close-btn" id="adminSectorClose" type="button" aria-label="Fechar">×</button></div>
+  <form id="adminSectorForm">
+    <input type="hidden" id="adminSectorId">
+    <div class="admin-user-form-body">
+      <div class="field"><label for="adminSectorName">Nome do setor</label><input id="adminSectorName" maxlength="80" required placeholder="Ex.: Engenharia, Suprimentos, Fiscalização"></div>
+      <label class="admin-user-active"><input type="checkbox" id="adminSectorActive" checked><span><strong>Setor ativo</strong><small>Setores inativos não podem ser atribuídos a novas contas.</small></span></label>
+      <div class="admin-permissions-head"><strong>Permissões padrão do setor</strong><span>Essas permissões serão sugeridas ao atribuir o setor. Você poderá personalizar cada conta individualmente.</span></div>
+      <div class="admin-permission-grid" id="adminSectorPermissionGrid">
+        <label><input type="checkbox" data-sector-permission="view_overview"><span>Visão geral</span></label>
+        <label><input type="checkbox" data-sector-permission="tasks_view"><span>Visualizar tarefas</span></label>
+        <label><input type="checkbox" data-sector-permission="tasks_manage"><span>Gerenciar tarefas</span></label>
+        <label><input type="checkbox" data-sector-permission="ld_view"><span>Visualizar LD</span></label>
+        <label><input type="checkbox" data-sector-permission="ld_manage"><span>Gerenciar LD</span></label>
+        <label><input type="checkbox" data-sector-permission="schedule_view"><span>Visualizar cronogramas</span></label>
+        <label><input type="checkbox" data-sector-permission="schedule_manage"><span>Gerenciar cronogramas</span></label>
+        <label><input type="checkbox" data-sector-permission="contracts_view"><span>Visualizar contratos</span></label>
+        <label><input type="checkbox" data-sector-permission="contracts_create"><span>Incluir contratos</span></label>
+        <label><input type="checkbox" data-sector-permission="contracts_edit"><span>Editar contratos</span></label>
+        <label><input type="checkbox" data-sector-permission="contracts_delete"><span>Excluir contratos</span></label>
+        <label><input type="checkbox" data-sector-permission="news_view"><span>Visualizar notícias e avisos</span></label>
+        <label><input type="checkbox" data-sector-permission="news_publish"><span>Publicar notícias e avisos</span></label>
+      </div>
+      <p class="admin-user-form-error" id="adminSectorFormError" role="alert"></p>
+    </div>
+    <div class="admin-user-form-actions"><button class="btn" id="adminSectorCancel" type="button">Cancelar</button><button class="btn btn-primary" id="adminSectorSave" type="submit">Salvar setor</button></div>
+  </form>
+</dialog>
 
 <dialog id="newsPostDialog" class="news-dialog" aria-labelledby="newsPostDialogTitle">
   <div class="news-dialog-head"><div><h2 id="newsPostDialogTitle">Nova publicação</h2><p>Compartilhe uma informação com as pessoas do Arkon Tarefas.</p></div><button class="close-btn" id="newsPostClose" type="button" aria-label="Fechar">×</button></div>
@@ -2462,8 +2653,8 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
 </dialog>
 <div class="news-lightbox" id="newsLightbox" role="dialog" aria-modal="true" aria-label="Visualizar imagem"><button type="button" id="newsLightboxClose" aria-label="Fechar imagem">×</button><img id="newsLightboxImage" alt="Imagem da publicação"></div>
 
-<dialog id="mgVendorDialog" class="ld-dialog" aria-labelledby="mgVendorDialogTitle"><div class="ld-dialog-head"><div><h2 id="mgVendorDialogTitle">Nova subcontratada</h2><p>Cadastro compartilhado entre as contas autenticadas.</p></div><button class="close-btn" type="button" data-mg-close="mgVendorDialog" aria-label="Fechar">×</button></div><form id="mgVendorForm"><div class="ld-dialog-body"><input type="hidden" id="mgVendorId"><div class="ld-form-grid two">
-<div class="field full"><label for="mgVendorName">Empresa *</label><input id="mgVendorName" required maxlength="180"></div><div class="field"><label for="mgVendorContract">Contrato / pedido</label><input id="mgVendorContract" maxlength="100"></div><div class="field"><label for="mgVendorContact">Responsável</label><input id="mgVendorContact" maxlength="150"></div><div class="field"><label for="mgVendorEmail">E-mail de contato</label><input id="mgVendorEmail" type="email" maxlength="200"></div><div class="field"><label for="mgVendorPhone">Telefone</label><input id="mgVendorPhone" type="tel" maxlength="50"></div><div class="field"><label for="mgVendorStart">Início contratual</label><input id="mgVendorStart" type="date"></div><div class="field"><label for="mgVendorEnd">Término contratual</label><input id="mgVendorEnd" type="date"></div><div class="field"><label for="mgVendorState">Situação</label><select id="mgVendorState"><option value="active">Ativa</option><option value="paused">Suspensa</option><option value="closed">Encerrada</option></select></div><div class="field full"><label for="mgVendorScope">Escopo contratado</label><textarea id="mgVendorScope" maxlength="2000" rows="3"></textarea></div><div class="field full"><label for="mgVendorNotes">Observações</label><textarea id="mgVendorNotes" maxlength="2000" rows="3"></textarea></div></div><p class="mg-form-error" id="mgVendorFormError" role="alert"></p></div><div class="ld-dialog-actions"><button class="btn" type="button" data-mg-close="mgVendorDialog">Cancelar</button><button class="btn btn-primary" id="mgVendorSave" type="submit">Salvar empresa</button></div></form></dialog>
+<dialog id="mgVendorDialog" class="ld-dialog" aria-labelledby="mgVendorDialogTitle"><div class="ld-dialog-head"><div><h2 id="mgVendorDialogTitle">Novo contrato</h2><p>Cadastro compartilhado conforme as permissões do seu setor.</p></div><button class="close-btn" type="button" data-mg-close="mgVendorDialog" aria-label="Fechar">×</button></div><form id="mgVendorForm"><div class="ld-dialog-body"><input type="hidden" id="mgVendorId"><div class="ld-form-grid two">
+<div class="field full"><label for="mgVendorName">Empresa *</label><input id="mgVendorName" required maxlength="180"></div><div class="field"><label for="mgVendorContract">Contrato / pedido</label><input id="mgVendorContract" maxlength="100"></div><div class="field"><label for="mgVendorContact">Responsável</label><input id="mgVendorContact" maxlength="150"></div><div class="field"><label for="mgVendorEmail">E-mail de contato</label><input id="mgVendorEmail" type="email" maxlength="200"></div><div class="field"><label for="mgVendorPhone">Telefone</label><input id="mgVendorPhone" type="tel" maxlength="50"></div><div class="field"><label for="mgVendorStart">Início contratual</label><input id="mgVendorStart" type="date"></div><div class="field"><label for="mgVendorEnd">Término contratual</label><input id="mgVendorEnd" type="date"></div><div class="field"><label for="mgVendorState">Situação</label><select id="mgVendorState"><option value="active">Ativa</option><option value="paused">Suspensa</option><option value="closed">Encerrada</option></select></div><div class="field full"><label for="mgVendorScope">Escopo contratado</label><textarea id="mgVendorScope" maxlength="2000" rows="3"></textarea></div><div class="field full"><label for="mgVendorNotes">Observações</label><textarea id="mgVendorNotes" maxlength="2000" rows="3"></textarea></div></div><p class="mg-form-error" id="mgVendorFormError" role="alert"></p></div><div class="ld-dialog-actions"><button class="btn" type="button" data-mg-close="mgVendorDialog">Cancelar</button><button class="btn btn-primary" id="mgVendorSave" type="submit">Salvar contrato</button></div></form></dialog>
 <dialog id="mgActivityDialog" class="ld-dialog" aria-labelledby="mgActivityTitle"><div class="ld-dialog-head"><div><h2 id="mgActivityTitle">Nova atividade</h2><p>Use para marcos e atividades adicionais. Documentos são editados diretamente na LD.</p></div><button class="close-btn" type="button" data-mg-close="mgActivityDialog" aria-label="Fechar">×</button></div><form id="mgActivityForm"><div class="ld-dialog-body"><input type="hidden" id="mgActivityId"><div class="ld-form-grid two"><div class="field full"><label for="mgActivityName">Título *</label><input id="mgActivityName" required maxlength="240"></div><div class="field"><label for="mgActivityList">LD vinculada (opcional)</label><select id="mgActivityList"></select></div><div class="field"><label for="mgActivityVendor">Subcontratada</label><select id="mgActivityVendor"></select></div><div class="field"><label for="mgActivityStart">Início previsto</label><input type="date" id="mgActivityStart"></div><div class="field"><label for="mgActivityDue">Entrega prevista</label><input type="date" id="mgActivityDue"></div><div class="field"><label for="mgActivityActual">Entrega realizada</label><input type="date" id="mgActivityActual"></div><div class="field"><label for="mgActivityState">Status</label><select id="mgActivityState"><option value="DE">Em desenvolvimento</option><option value="AN">Em análise</option><option value="AP">Concluída</option><option value="CA">Cancelada</option></select></div><div class="field"><label for="mgActivityProgress">Avanço (%)</label><input type="number" min="0" max="100" step="0.01" id="mgActivityProgress" value="0"></div><div class="field full"><label for="mgActivityNotes">Observações</label><textarea id="mgActivityNotes" maxlength="2000" rows="3"></textarea></div></div><p class="mg-form-error" id="mgActivityFormError" role="alert"></p></div><div class="ld-dialog-actions"><button class="btn" id="mgActivityDelete" type="button">Excluir atividade</button><button class="btn" type="button" data-mg-close="mgActivityDialog">Cancelar</button><button class="btn btn-primary" id="mgActivitySave" type="submit">Salvar atividade</button></div></form></dialog>
 
 <dialog id="ldListDialog" class="ld-dialog" aria-labelledby="ldListDialogTitle">
@@ -2570,7 +2761,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       <button class="btn btn-primary" type="submit" id="accountNameSave">Salvar nome</button>
     </form>
     <div id="accountMessage" class="account-message" role="status" aria-live="polite"></div>
-    <section class="account-danger"><h3>Excluir minha conta</h3><p>Exclui permanentemente sua conta, suas tarefas e preferências de alertas. As LDs e documentos compartilhados serão preservados.</p><button class="btn account-danger-btn" id="accountDeleteOpen" type="button">Excluir conta</button>
+    <section class="account-danger" id="accountDangerSection"><h3>Excluir minha conta</h3><p>Exclui permanentemente sua conta, suas tarefas e preferências de alertas. As LDs e documentos compartilhados serão preservados.</p><button class="btn account-danger-btn" id="accountDeleteOpen" type="button">Excluir conta</button>
       <form id="accountDeleteForm" hidden>
         <div class="field"><label for="accountDeletePassword">Confirme sua senha atual</label><input type="password" id="accountDeletePassword" autocomplete="current-password" required></div>
         <div class="field"><label for="accountDeleteConfirm">Digite EXCLUIR para confirmar</label><input id="accountDeleteConfirm" autocomplete="off" required pattern="EXCLUIR" placeholder="EXCLUIR"></div>
@@ -2700,6 +2891,23 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       let mgVendors=[],mgActivities=[],mgReady=false,mgLoadError="",ldLoading=false;
       let ldLoadVersion=0;
       let newsPosts=[],newsReady=false,newsLoading=false,newsBusy=false,newsCanPublish=false,newsFilter="all",newsChannel=null,newsObjectUrls=[];
+      let userAccess=null,isSuperAdmin=false,adminUsers=[],adminUsersLoading=false,adminUserBusy=false,adminSectors=[],adminSectorsLoading=false,adminSectorBusy=false;
+      const MAIN_ADMIN_EMAIL="vitor.mendes@sanehatem.com.br";
+      const PERMISSION_KEYS=["view_overview","tasks_view","tasks_manage","ld_view","ld_manage","schedule_view","schedule_manage","contracts_view","contracts_create","contracts_edit","contracts_delete","news_view","news_publish"];
+      const PERMISSION_LABELS={
+        view_overview:"Visão geral",tasks_view:"Visualizar tarefas",tasks_manage:"Gerenciar tarefas",
+        ld_view:"Visualizar LD",ld_manage:"Gerenciar LD",schedule_view:"Visualizar cronogramas",
+        schedule_manage:"Gerenciar cronogramas",contracts_view:"Visualizar contratos",
+        contracts_create:"Incluir contratos",contracts_edit:"Editar contratos",contracts_delete:"Excluir contratos",
+        news_view:"Visualizar notícias e avisos",news_publish:"Publicar notícias e avisos"
+      };
+      const SECTOR_LABELS={pending:"Pendente",qualidade:"Qualidade",planejamento:"Planejamento",contratos:"Contratos",administrador:"Administrador principal"};
+      const SECTOR_PRESETS={
+        pending:{},
+        qualidade:{view_overview:true,news_view:true,news_publish:true,contracts_view:true},
+        planejamento:{view_overview:true,tasks_view:true,tasks_manage:true,ld_view:true,ld_manage:true,schedule_view:true,schedule_manage:true,contracts_view:true,contracts_create:true,contracts_edit:true,contracts_delete:true,news_view:true,news_publish:true},
+        contratos:{contracts_view:true,contracts_create:true,contracts_delete:true}
+      };
 
       const $ = (id) => document.getElementById(id);
       const taskList = $("taskList");
@@ -2710,6 +2918,61 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       const mobileMenuBtn = $("mobileMenuBtn");
       const sidebarScrim = $("sidebarScrim");
       const mobileViewport = window.matchMedia("(max-width: 760px)");
+
+      function can(permission){
+        if(isSuperAdmin)return true;
+        if(userAccess?.is_active!==true)return false;
+        const p=userAccess?.permissions||{};
+        if(p[permission]===true)return true;
+        if(permission==="tasks_view")return p.tasks_manage===true;
+        if(permission==="ld_view")return p.ld_manage===true;
+        if(permission==="schedule_view")return p.schedule_manage===true;
+        if(permission==="contracts_view")return p.contracts_create===true||p.contracts_edit===true||p.contracts_delete===true;
+        if(permission==="news_view")return p.news_publish===true;
+        return false;
+      }
+      function defaultPage(){
+        if(can("view_overview"))return "overview";
+        if(can("contracts_view"))return "vendors";
+        if(can("news_view"))return "news";
+        if(can("tasks_view"))return "tasks";
+        if(can("ld_view"))return "ld";
+        if(can("schedule_view"))return "schedule";
+        return "pending";
+      }
+      function applyAccessUI(){
+        const map={
+          overviewNavBtn:"view_overview",tasksNavBtn:"tasks_view",ldNavBtn:"ld_view",
+          scheduleNavBtn:"schedule_view",vendorsNavBtn:"contracts_view",newsNavBtn:"news_view"
+        };
+        Object.entries(map).forEach(([id,permission])=>{if($(id))$(id).hidden=!can(permission);});
+        $("adminUsersNavBtn").hidden=!isSuperAdmin;
+        $("emailAlertsBtn").hidden=!can("tasks_view");
+        $("newsDashboardCard").hidden=!can("news_view");
+        newsCanPublish=can("news_publish");
+        $("newsDashboardPublish").hidden=!can("news_publish");
+        $("newsNewPostBtn").disabled=!can("news_publish");
+        $("newsGoodMorningBtn").disabled=!can("news_publish");
+        $("newsNewPostBtn").hidden=!can("news_publish");
+        $("newsGoodMorningBtn").hidden=!can("news_publish");
+        appShell.classList.toggle("limited-overview",!can("tasks_view"));
+        if($("addBtn"))$("addBtn").hidden=!can("tasks_manage");
+        if($("addBtnTop"))$("addBtnTop").hidden=!can("tasks_manage");
+        if($("addBtnSide"))$("addBtnSide").hidden=!can("tasks_manage");
+        if($("exportBtn"))$("exportBtn").hidden=!can("tasks_view");
+        const importLabel=document.querySelector(".import-label");if(importLabel)importLabel.hidden=!can("tasks_view");
+      }
+      function setPendingAccess(profile){
+        const inactive=profile?.is_active===false;
+        $("pendingAccessText").textContent=inactive
+          ?"O acesso desta conta está suspenso. Entre em contato com o administrador principal para solicitar a reativação."
+          :"Seu cadastro foi realizado. O administrador principal precisa atribuir um setor e liberar os módulos da sua conta.";
+        $("pendingAccessEmail").textContent=currentUser?.email||"";
+        $("authGate").classList.add("hidden");appShell.inert=false;
+        setCloudState(inactive?"error":"syncing",inactive?"Acesso suspenso":"Aguardando liberação");
+        cloudLoadingUserId=null;
+        setActivePage("pending");
+      }
 
       function setDesktopSidebarCollapsed(collapsed) {
         appShell.classList.toggle("sidebar-collapsed", collapsed);
@@ -2899,7 +3162,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       }
 
       function persist() {
-        if (!cloudReady || !currentUser) return;
+        if (!cloudReady || !currentUser || !can("tasks_manage")) return;
         try {
           localStorage.setItem(STORAGE_OWNER_KEY, currentUser.id);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
@@ -2919,7 +3182,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       }
 
       function scheduleCloudSave() {
-        if (!cloudReady || !currentUser) return;
+        if (!cloudReady || !currentUser || !can("tasks_manage")) return;
         setCloudState("syncing", "Sincronizando...");
         clearTimeout(cloudSaveTimer);
         cloudSaveTimer = setTimeout(() => { cloudSaveTimer = null; flushCloudSave(); }, 450);
@@ -2983,6 +3246,8 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
           ? 'Já tem uma conta? <strong>Entrar</strong>'
           : 'Ainda não tem conta? <strong>Criar conta</strong>';
         $("authPassword").setAttribute("autocomplete", isSignup ? "new-password" : "current-password");
+        $("authNameField").hidden=!isSignup;
+        $("authName").required=isSignup;
         setAuthMessage("");
       }
 
@@ -2996,6 +3261,8 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         lastCloudUpdatedAt = null;
         cloudReady = false;
         tasks = [];
+        userAccess=null;isSuperAdmin=false;adminUsers=[];adminUsersLoading=false;adminUserBusy=false;adminSectors=[];adminSectorsLoading=false;adminSectorBusy=false;
+        for(const id of ["adminUserDialog","adminSectorDialog"])if($(id)?.open)$(id).close();
         resetNewsSession();
       }
 
@@ -3012,65 +3279,87 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         const stillCurrent = () => version === taskSessionVersion && currentUser?.id === user.id;
         $("authGate").classList.remove("hidden");
         appShell.inert = true;
-        setCloudState("syncing", "Carregando nuvem...");
+        setCloudState("syncing", "Carregando perfil...");
 
         try {
-          const readOwnTasks = () => supabaseClient.from("taskflow_data")
-            .select("tasks, updated_at").eq("user_id", user.id).maybeSingle();
-          let { data, error } = await readOwnTasks();
-          if (!stillCurrent()) return;
-          if (error) throw error;
+          const {data:profile,error:profileError}=await supabaseClient.from("arkon_user_access")
+            .select("user_id,email,full_name,sector,permissions,is_active,created_at")
+            .eq("user_id",user.id).maybeSingle();
+          if(!stillCurrent())return;
+          if(profileError)throw new Error("Não foi possível carregar seu perfil de acesso. Execute supabase-permissoes.sql no Supabase.");
+          isSuperAdmin=String(user.email||"").toLowerCase()===MAIN_ADMIN_EMAIL;
+          userAccess=profile||null;
+          if(isSuperAdmin){
+            userAccess={...(profile||{}),user_id:user.id,email:user.email,sector:"administrador",is_active:true,permissions:Object.fromEntries(PERMISSION_KEYS.map(k=>[k,true]))};
+          }
+          if(!isSuperAdmin&&(!profile||profile.is_active!==true||profile.sector==="pending")){
+            applyAccessUI();
+            setPendingAccess(profile);
+            return;
+          }
+          applyAccessUI();
 
-          if (!data) {
-            // Primeiro acesso: cria somente um registro vazio, sem importar o cache
-            // do navegador nem sobrescrever uma conta iniciada em outro dispositivo.
-            const result = await supabaseClient.from("taskflow_data")
-              .insert({ user_id: user.id, tasks: [], updated_at: new Date().toISOString() })
-              .select("tasks, updated_at").single();
+          if(can("tasks_view")){
+            const readOwnTasks = () => supabaseClient.from("taskflow_data")
+              .select("tasks, updated_at").eq("user_id", user.id).maybeSingle();
+            let { data, error } = await readOwnTasks();
             if (!stillCurrent()) return;
-            if (result.error?.code === "23505") {
-              ({ data, error } = await readOwnTasks());
+            if (error) throw error;
+            if (!data) {
+              const result = await supabaseClient.from("taskflow_data")
+                .insert({ user_id: user.id, tasks: [], updated_at: new Date().toISOString() })
+                .select("tasks, updated_at").single();
               if (!stillCurrent()) return;
-              if (error) throw error;
-            } else {
-              if (result.error) throw result.error;
-              data = result.data;
+              if (result.error?.code === "23505") {
+                ({ data, error } = await readOwnTasks());
+                if (!stillCurrent()) return;
+                if (error) throw error;
+              } else {
+                if (result.error) throw result.error;
+                data = result.data;
+              }
             }
+            if (!data || !Array.isArray(data.tasks)) throw new Error("Dados de tarefas inválidos.");
+            tasks = data.tasks;
+            lastCloudUpdatedAt = data.updated_at || null;
+            try {
+              localStorage.setItem(STORAGE_OWNER_KEY, user.id);
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+            } catch (_) { /* O cache é opcional. */ }
+          } else {
+            tasks=[];lastCloudUpdatedAt=null;
+            try{localStorage.removeItem(STORAGE_KEY);localStorage.removeItem(STORAGE_OWNER_KEY);}catch(_){}
           }
 
-          if (!data || !Array.isArray(data.tasks)) throw new Error("Dados de tarefas inválidos.");
-          tasks = data.tasks;
-          lastCloudUpdatedAt = data.updated_at || null;
-          try {
-            localStorage.setItem(STORAGE_OWNER_KEY, user.id);
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
-          } catch (_) { /* O cache é opcional. */ }
           cloudReady = true;
           cloudLoadingUserId = null;
-          await loadLdData();
+          if(can("ld_view")||can("schedule_view")||can("contracts_view"))await loadLdData();
           if (!stillCurrent()) return;
-          setupNewsRealtime();
-          loadNews(true); // alimenta o painel de notícias da Visão geral para todas as contas autenticadas
+          if(can("news_view")){setupNewsRealtime();loadNews(true);}
+          else{newsCanPublish=false;newsReady=false;$("newsDashboardCard").hidden=true;}
           $("authGate").classList.add("hidden");
           appShell.inert = false;
           setCloudState("saved", "Salvo na nuvem");
-          normalizeRecurringTasks();
-          if (generateDueRecurringOccurrences()) persist();
+          setActivePage(defaultPage());
+          if(can("tasks_view")){
+            normalizeRecurringTasks();
+            if (generateDueRecurringOccurrences()) persist();
+          }
           render();
         } catch (error) {
           if (!stillCurrent()) return;
-          console.error("Erro ao carregar ou iniciar tarefas:", error);
+          console.error("Erro ao carregar perfil ou dados:", error);
           resetTaskSession();
           currentUser = null;
           setCloudState("error", "Erro no banco de dados");
           $("authGate").classList.remove("hidden");
           appShell.inert = true;
-          setAuthMessage("Não foi possível preparar suas tarefas na nuvem. Confira as permissões e as políticas RLS no Supabase.", true);
+          setAuthMessage(error.message||"Não foi possível preparar sua conta. Confira a migração de permissões e as políticas RLS no Supabase.", true);
         }
       }
 
       async function checkCloudUpdates() {
-        if (!cloudReady || !currentUser || cloudSaveBusy || cloudSaveTimer !== null) return;
+        if (!cloudReady || !currentUser || !can("tasks_view") || cloudSaveBusy || cloudSaveTimer !== null) return;
         const owner = currentUser.id;
         const version = taskSessionVersion;
 
@@ -3310,22 +3599,35 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         $("ldNavBtn").classList.toggle("active",activePage === "ld");
         $("scheduleNavBtn").classList.toggle("active",activePage === "schedule");
         $("vendorsNavBtn").classList.toggle("active",activePage === "vendors");
-        $("newsNavBtn").classList.toggle("active",activePage === "news" && newsCanPublish);
+        $("newsNavBtn").classList.toggle("active",activePage === "news");
+        $("adminUsersNavBtn").classList.toggle("active",activePage === "users");
         document.querySelectorAll("[data-nav]").forEach(btn => btn.classList.toggle("active",activePage === "tasks" && btn.dataset.nav === activeFilter));
       }
-      function setActivePage(page) {
+      function setActivePage(requestedPage) {
+        let page=requestedPage;
+        const pagePermissions={overview:"view_overview",tasks:"tasks_view",ld:"ld_view",schedule:"schedule_view",vendors:"contracts_view",news:"news_view"};
+        if(!currentUser&&page!=="pending")page="overview";
+        else if(page==="users"&&!isSuperAdmin)page=defaultPage();
+        else if(pagePermissions[page]&&!can(pagePermissions[page]))page=defaultPage();
         activePage = page;
-        for (const name of ["ld","overview","tasks","schedule","vendors","news"]) appShell.classList.toggle(name+"-mode",page===name);
+        for (const name of ["ld","overview","tasks","schedule","vendors","news","users","pending"]) appShell.classList.toggle(name+"-mode",page===name);
+        appShell.classList.toggle("limited-overview",page==="overview"&&!can("tasks_view"));
         if(page !== "tasks") setTasksMenu(false);
         updateNavigation();
-        $("pageMainTitle").textContent = page === "schedule" ? "Cronogramas" : page === "vendors" ? "Subcontratadas" : page === "ld" ? "Lista de Documentos" : page === "tasks" ? "Tarefas" : page === "news" ? "Notícias" : "Visão geral";
-        $("pageMainSubtitle").textContent = page === "schedule" ? "Planeje e acompanhe as entregas da equipe." : page === "vendors" ? "Acompanhe empresas, contratos e entregas vinculadas." : page === "ld" ? "Controle os dados, revisões, status e avanço dos documentos do projeto." : page === "tasks" ? "Gerencie suas atividades, prazos e rotinas." : page === "news" ? "Comunicados, registros fotográficos e novidades da equipe." : "Acompanhe os indicadores e o progresso das suas atividades.";
+        const titles={schedule:"Cronogramas",vendors:"Contratos",ld:"Lista de Documentos",tasks:"Tarefas",news:"Notícias e avisos",users:"Usuários e permissões",pending:"Acesso pendente",overview:"Visão geral"};
+        const subtitles={schedule:"Planeje e acompanhe as entregas da equipe.",vendors:"Acompanhe empresas, contratos, responsáveis e vigências.",ld:"Controle os dados, revisões, status e avanço dos documentos do projeto.",tasks:"Gerencie suas atividades, prazos e rotinas.",news:"Comunicados, avisos, registros fotográficos e novidades da equipe.",users:"Atribua setores e configure as permissões de cada conta.",pending:"Seu cadastro precisa ser liberado pelo administrador principal.",overview:"Acompanhe as informações e novidades disponíveis para o seu setor."};
+        $("pageMainTitle").textContent=titles[page]||"Arkon Tarefas";
+        $("pageMainSubtitle").textContent=subtitles[page]||"";
+        $("addBtn").hidden=!can("tasks_manage")||!(["overview","tasks"].includes(page));
+        $("exportBtn").hidden=!can("tasks_view")||!(["overview","tasks"].includes(page));
+        const importLabel=document.querySelector(".import-label");if(importLabel)importLabel.hidden=!can("tasks_view")||!(["overview","tasks"].includes(page));
         if (page === "ld") renderLd();
         if (page === "schedule" || page === "vendors") renderManagement();
         if (page === "news" && cloudReady) loadNews();
-        if (["ld","schedule","vendors"].includes(page) && mgCanRefresh()) loadLdData();
+        if (page === "users" && cloudReady) loadAdminUsers();
+        if (["ld","schedule","vendors"].includes(page) && mgCanRefresh() && ((can("ld_view")&&!ldReady)||((can("contracts_view")||can("schedule_view"))&&!mgReady))) loadLdData();
       }
-      function openTasks(filter="all") { setActivePage("tasks"); setTasksMenu(true); setFilter(filter); }
+      function openTasks(filter="all") { if(!can("tasks_view"))return;setActivePage("tasks"); setTasksMenu(true); setFilter(filter); }
 
       function showLdMessage(message, error = false) {
         const el = $("ldStatusMessage");
@@ -3338,9 +3640,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         if (!supabaseClient || !currentUser || ldLoading) return;
         const owner = currentUser.id, version = ++ldLoadVersion, session = taskSessionVersion;
         const stillCurrent=()=>currentUser?.id===owner && version===ldLoadVersion && session===taskSessionVersion;
-        ldLoading=true;
-        ldReady = false;
-        ldLoadError = "";
+        ldLoading=true;ldLoadError="";mgLoadError="";
         try {
           const fetchAll = async table => {
             const result = [];
@@ -3352,32 +3652,32 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
               if ((data || []).length < 500) return result;
             }
           };
-          const [listsResult,docsResult] = await Promise.all([fetchAll("arkon_document_lists"),fetchAll("arkon_ld_documents")]);
-          if (!stillCurrent()) return;
-          ldLists = listsResult.sort((a,b)=>String(b.updated_at).localeCompare(String(a.updated_at)));
-          ldDocuments = docsResult.sort((a,b)=>(a.item_number ?? Infinity)-(b.item_number ?? Infinity)||String(a.document_number).localeCompare(String(b.document_number)));
-          if (!activeLdId || !ldLists.some(list => list.id === activeLdId)) activeLdId = ldLists[0]?.id || null;
-          ldReady = true;
-          try {
-            const [vendors,activities]=await Promise.all([fetchAll("arkon_subcontractors"),fetchAll("arkon_schedule_activities")]);
-            if(!stillCurrent())return;
-            mgVendors=vendors.sort((a,b)=>a.name.localeCompare(b.name));mgActivities=activities;mgReady=true;mgLoadError="";
-          } catch(e) {
-            if(!stillCurrent())return;
-            mgReady=false;mgLoadError="Não foi possível carregar a gestão. Execute supabase-gestao.sql e confira a conexão.";console.error(e);
-          }
+          if(can("ld_view")){
+            const [listsResult,docsResult] = await Promise.all([fetchAll("arkon_document_lists"),fetchAll("arkon_ld_documents")]);
+            if (!stillCurrent()) return;
+            ldLists = listsResult.sort((a,b)=>String(b.updated_at).localeCompare(String(a.updated_at)));
+            ldDocuments = docsResult.sort((a,b)=>(a.item_number ?? Infinity)-(b.item_number ?? Infinity)||String(a.document_number).localeCompare(String(b.document_number)));
+            if (!activeLdId || !ldLists.some(list => list.id === activeLdId)) activeLdId = ldLists[0]?.id || null;
+            ldReady = true;
+          }else{ldLists=[];ldDocuments=[];activeLdId=null;ldReady=false;}
+          const jobs=[];
+          if(can("contracts_view"))jobs.push(fetchAll("arkon_subcontractors").then(rows=>({kind:"vendors",rows})));
+          if(can("schedule_view"))jobs.push(fetchAll("arkon_schedule_activities").then(rows=>({kind:"activities",rows})));
+          const managementResults=await Promise.all(jobs);
+          if(!stillCurrent())return;
+          mgVendors=[];mgActivities=[];
+          managementResults.forEach(result=>{if(result.kind==="vendors")mgVendors=result.rows.sort((a,b)=>a.name.localeCompare(b.name));if(result.kind==="activities")mgActivities=result.rows;});
+          mgReady=jobs.length>0;mgLoadError="";
         } catch (error) {
           if (!stillCurrent()) return;
-          console.error("Erro ao carregar Lista de Documentos:", error);
-          mgReady=false;mgLoadError="Não foi possível carregar a LD vinculada.";
-          ldLists = [];
-          ldDocuments = [];
-          activeLdId = null;
-          ldLoadError = error.code === "42P01"
-            ? "As tabelas da Lista de Documentos ainda não foram criadas. Execute o arquivo supabase-ld.sql no SQL Editor do Supabase."
-            : "Não foi possível carregar a LD. Confira as tabelas e as políticas RLS no Supabase.";
+          console.error("Erro ao carregar dados dos módulos:", error);
+          mgReady=false;mgLoadError="Não foi possível carregar os dados permitidos para seu setor. Confira as políticas RLS e as migrações do Supabase.";
+          if(can("ld_view")){ldLists=[];ldDocuments=[];activeLdId=null;ldReady=false;ldLoadError="Não foi possível carregar a LD. Confira as tabelas e as permissões do seu setor.";}
         } finally { if(version===ldLoadVersion) ldLoading=false; }
-        if(stillCurrent()) renderLd();
+        if(stillCurrent()){
+          if(can("ld_view"))renderLd();
+          if(["vendors","schedule"].includes(activePage))renderManagement();
+        }
       }
 
       function activeLd() {
@@ -3412,11 +3712,13 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         $("ldCountApproved").textContent = approved;
         $("ldCountAnalysis").textContent = analysis;
         $("ldAverageProgress").textContent = `${avg}%`;
-        $("ldEditListBtn").disabled = !list;
-        $("ldDeleteListBtn").disabled = !list || !ldReady;
-        $("ldAddDocBtn").disabled = !list;
-        $("ldPasteBtn").disabled = !list;
-        $("ldExcelBtn").disabled = !ldReady;
+        $("ldEditListBtn").disabled = !list || !can("ld_manage");
+        $("ldDeleteListBtn").disabled = !list || !ldReady || !can("ld_manage");
+        $("ldAddDocBtn").disabled = !list || !can("ld_manage");
+        $("ldPasteBtn").disabled = !list || !can("ld_manage");
+        $("ldExcelBtn").disabled = !ldReady || !can("ld_manage");
+        for(const id of ["ldNewListBtn","ldAddDocBtn","ldPasteBtn","ldExcelBtn"])if($(id))$(id).hidden=!can("ld_manage");
+        $("ldEditListBtn").hidden=!can("ld_manage");$("ldDeleteListBtn").hidden=!can("ld_manage");
         $("ldCurrentLabel").innerHTML = list
           ? `<span>${iconSvg("check",15)}</span>${escapeHTML(list.code)} <small>Rev. ${escapeHTML(list.revision || "—")} · Página ${Number(list.page_number || 1)}/${Number(list.total_pages || 1)}</small>`
           : "Nenhuma LD selecionada";
@@ -3440,7 +3742,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
           const detail = !list
             ? "Crie a identificação da lista, informe a revisão e depois cadastre os documentos."
             : (docs.length ? "Altere os filtros ou pesquise por outro termo." : "Adicione documentos individualmente ou cole várias linhas copiadas da planilha.");
-          $("ldTableBody").innerHTML = `<tr><td colspan="22"><div class="ld-empty"><div class="ld-empty-icon">${iconSvg("check",24)}</div><strong>${empty}</strong><p>${detail}</p>${!list ? '<button class="btn btn-primary" type="button" id="ldEmptyCreate">Criar primeira LD</button>' : (!docs.length ? '<button class="btn btn-primary" type="button" id="ldEmptyAdd">Adicionar documento</button>' : "")}</div></td></tr>`;
+          $("ldTableBody").innerHTML = `<tr><td colspan="22"><div class="ld-empty"><div class="ld-empty-icon">${iconSvg("check",24)}</div><strong>${empty}</strong><p>${detail}</p>${!list&&can("ld_manage") ? '<button class="btn btn-primary" type="button" id="ldEmptyCreate">Criar primeira LD</button>' : (!docs.length&&can("ld_manage") ? '<button class="btn btn-primary" type="button" id="ldEmptyAdd">Adicionar documento</button>' : "")}</div></td></tr>`;
           $("ldEmptyCreate")?.addEventListener("click", () => openLdListDialog());
           $("ldEmptyAdd")?.addEventListener("click", () => openLdDocDialog());
           return;
@@ -3467,12 +3769,13 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
             <td>${ldStatusBadge(doc.status)}</td>
             <td><div class="ld-progress"><i><b style="width:${progress}%"></b></i><strong>${progress}%</strong></div></td>
             <td>${escapeHTML(ldDate(doc.delivery_date))}</td><td>${escapeHTML(ldDate(doc.actual_delivery_date))}</td><td>${escapeHTML(mgVendorName(doc.subcontractor_id))}</td>
-            <td><div class="ld-actions"><button class="icon-btn" type="button" data-ld-action="edit" title="Editar informações" aria-label="Editar">${iconSvg("check",16)}</button><button class="icon-btn delete" type="button" data-ld-action="delete" title="Excluir registro" aria-label="Excluir">${iconSvg("alert",16)}</button></div></td>
+            <td>${can("ld_manage")?`<div class="ld-actions"><button class="icon-btn" type="button" data-ld-action="edit" title="Editar informações" aria-label="Editar">${iconSvg("check",16)}</button><button class="icon-btn delete" type="button" data-ld-action="delete" title="Excluir registro" aria-label="Excluir">${iconSvg("alert",16)}</button></div>`:"—"}</td>
           </tr>`;
         }).join("");
       }
 
       function openLdListDialog(list = null) {
+        if(!can("ld_manage"))return showToast("Sua conta não possui permissão para gerenciar a LD.");
         $("ldListForm").reset();
         $("ldListId").value = list?.id || "";
         $("ldListDialogTitle").textContent = list ? "Editar Lista de Documentos" : "Nova Lista de Documentos";
@@ -3487,7 +3790,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
 
       async function saveLdList(event) {
         event.preventDefault();
-        if (!currentUser || !cloudReady) return;
+        if (!currentUser || !cloudReady || !can("ld_manage")) return;
         const id = $("ldListId").value;
         const payload = {
           user_id: currentUser.id,
@@ -3516,6 +3819,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       }
 
       function openLdDocDialog(doc = null) {
+        if(!can("ld_manage"))return showToast("Sua conta não possui permissão para gerenciar a LD.");
         if (!activeLd()) { showToast("Crie ou selecione uma LD antes de adicionar documentos."); return; }
         $("ldDocForm").reset();
         $("ldDocId").value = doc?.id || "";
@@ -3533,7 +3837,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
 
       async function saveLdDoc(event) {
         event.preventDefault();
-        if (!currentUser || !cloudReady || !$("ldDocListId").value) return;
+        if (!currentUser || !cloudReady || !can("ld_manage") || !$("ldDocListId").value) return;
         const owner=currentUser.id,session=taskSessionVersion;
         const id = $("ldDocId").value;
         const intOrNull = value => value === "" ? null : Math.max(0, parseInt(value, 10));
@@ -3584,6 +3888,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       }
 
       async function deleteLdList() {
+        if(!can("ld_manage"))return;
         const list = activeLd();
         if (!list || !currentUser || !cloudReady) return;
         if (ldExcelBusy) { showToast("Aguarde a conclusão da importação antes de excluir a LD."); return; }
@@ -3632,6 +3937,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       }
 
       async function deleteLdDoc(id) {
+        if(!can("ld_manage"))return;
         const doc = ldDocuments.find(item => item.id === id);
         if (!doc || !currentUser) return;
         if (!confirm(`Excluir o registro ${doc.document_number}? Nenhum arquivo será afetado.`)) return;
@@ -3827,6 +4133,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       const ldExcelFieldNames={item_number:'ITEM',doc_type:'TIPO',project_code:'PROJ.',th:'TH',discipline:'DISCIPLINA',classification:'CLASSIFICAÇÃO',work:'OBRA',document_number:'Nº DOCUMENTO',document_title:'TÍTULO',base_date:'DATA BASE',initial_issue_date:'DATA EMISSÃO',initial_revision:'REV. INICIAL',current_revision_date:'DATA REV. ATUAL',current_version:'VERSÃO',forma:'FORMA',page_count:'Nº PÁGINAS',status:'STATUS',progress:'AVANÇO',planned_start:'INÍCIO PREVISTO',delivery_date:'ENTREGA PREVISTA',actual_delivery_date:'ENTREGA REALIZADA'};
       function resetLdExcel() {ldExcelToken++;ldExcelBook=null;ldExcelRows=[];ldExcelOwner=null;$('ldExcelForm').reset();$('ldExcelSheet').innerHTML='<option value="">Selecione um arquivo</option>';$('ldExcelSheet').disabled=true;$('ldExcelPreview').hidden=true;$('ldExcelSave').disabled=true;ldExcelMessage('Escolha uma planilha Excel ou CSV.');}
       function openLdExcel() {
+        if(!can("ld_manage"))return showToast("Sua conta não possui permissão para importar dados da LD.");
         if(!currentUser||!cloudReady||!ldReady||ldExcelBusy) return showToast('Aguarde o carregamento da LD ou confira a configuração do Supabase.');
         resetLdExcel();ldExcelOwner=currentUser.id;
         $('ldExcelDestination').innerHTML='<option value="new">Criar nova LD</option>'+ldLists.map(l=>`<option value="${escapeHTML(l.id)}">${escapeHTML(l.code)} · Rev. ${escapeHTML(l.revision)}</option>`).join('');
@@ -3851,7 +4158,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         }catch(e){if(token===ldExcelToken)ldExcelMessage(e.message||'Falha ao abrir a planilha.',true);}
       }
       async function saveLdExcel(event) {
-        event.preventDefault();if(ldExcelBusy||!ldExcelRows.length||!currentUser||!cloudReady||currentUser.id!==ldExcelOwner)return;
+        event.preventDefault();if(!can("ld_manage")||ldExcelBusy||!ldExcelRows.length||!currentUser||!cloudReady||currentUser.id!==ldExcelOwner)return;
         const owner=currentUser.id;const source=ldExcelRows.slice();let listId=$('ldExcelDestination').value;let inserted=0, skipped=0;
         const button=$('ldExcelSave');ldExcelBusy=true;button.disabled=true;button.textContent='Importando…';
         for(const id of ['ldExcelFile','ldExcelSheet','ldExcelDestination','ldExcelClose','ldExcelCancel','ldExcelCode','ldExcelRevision','ldExcelPage','ldExcelTotal']) $(id).disabled=true;
@@ -3887,7 +4194,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       }
 
       async function importPastedLd(event) {
-        event.preventDefault();
+        event.preventDefault();if(!can("ld_manage"))return;
         if (!currentUser || !activeLd()) return;
         const raw = $("ldPasteText").value.trim();
         if (!raw) return;
@@ -3946,11 +4253,12 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         $("listTitle").textContent = titles[activeFilter][0];
         $("listHint").textContent = titles[activeFilter][1];
 
+        $("clearDoneBtn").hidden=!can("tasks_manage");
         if (!list.length) {
           const hasSearch = $("searchInput").value.trim();
           const firstTask = !tasks.length && !hasSearch && activeFilter === "all";
-          taskList.innerHTML = `<div class="empty"><div class="empty-icon">${iconSvg(hasSearch ? "search" : "check", 22)}</div><strong>${firstTask ? "Nenhuma tarefa cadastrada" : hasSearch ? "Nenhuma tarefa encontrada" : "Tudo limpo por aqui"}</strong><span>${firstTask ? "Seu espaço está pronto. Crie sua primeira tarefa e organize sua rotina." : hasSearch ? "Tente outro termo de busca." : "Adicione uma tarefa ou selecione outro filtro."}</span>${firstTask ? '<div style="margin-top:16px"><button type="button" class="btn btn-primary" id="firstTaskBtn">+ Criar primeira tarefa</button></div>' : ""}</div>`;
-          $("firstTaskBtn")?.addEventListener("click", () => { if (cloudReady && currentUser) openModal(); });
+          taskList.innerHTML = `<div class="empty"><div class="empty-icon">${iconSvg(hasSearch ? "search" : "check", 22)}</div><strong>${firstTask ? "Nenhuma tarefa cadastrada" : hasSearch ? "Nenhuma tarefa encontrada" : "Tudo limpo por aqui"}</strong><span>${firstTask ? (can("tasks_manage")?"Seu espaço está pronto. Crie sua primeira tarefa e organize sua rotina.":"Ainda não há tarefas cadastradas para exibir.") : hasSearch ? "Tente outro termo de busca." : "Adicione uma tarefa ou selecione outro filtro."}</span>${firstTask&&can("tasks_manage") ? '<div style="margin-top:16px"><button type="button" class="btn btn-primary" id="firstTaskBtn">+ Criar primeira tarefa</button></div>' : ""}</div>`;
+          $("firstTaskBtn")?.addEventListener("click", () => { if (cloudReady && currentUser && can("tasks_manage")) openModal(); });
           return;
         }
 
@@ -3961,28 +4269,14 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
           const recurrence = task.recurrence ? `<span class="tag">${iconSvg("repeat")} ${escapeHTML(task.recurrence)}</span>` : "";
           const category = task.category ? `<span class="tag">${escapeHTML(task.category)}</span>` : "";
           const description = task.description ? `<div class="task-description">${escapeHTML(task.description)}</div>` : "";
-          return `
-            <article class="task-row ${task.status === "done" ? "is-done" : ""}" data-id="${escapeHTML(task.id)}">
-              <input class="check" type="checkbox" aria-label="Marcar ${escapeHTML(task.title)} como concluída" data-action="toggle" ${task.status === "done" ? "checked" : ""}>
-              <div class="task-main">
-                <div class="task-title-line"><span class="task-title">${escapeHTML(task.title)}</span><span class="tag ${priority.className}">${priority.label}</span></div>
-                ${description}
-                <div class="task-meta">${category}${due}${recurrence}</div>
-              </div>
-              <div class="task-controls">
-                <select class="status-select ${status.className}" data-action="status" aria-label="Status da tarefa">
-                  <option value="todo" ${task.status === "todo" ? "selected" : ""}>A fazer</option>
-                  <option value="progress" ${task.status === "progress" ? "selected" : ""}>Em andamento</option>
-                  <option value="done" ${task.status === "done" ? "selected" : ""}>Concluída</option>
-                </select>
-                <button class="icon-btn" data-action="edit" title="Editar tarefa" aria-label="Editar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 5 5M4 20l4-1 12-12a2.8 2.8 0 0 0-4-4L4 15l-1 5Z"/></svg></button>
-                <button class="icon-btn delete" data-action="delete" title="Excluir tarefa" aria-label="Excluir"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>
-              </div>
-            </article>`;
+          const controls=can("tasks_manage")?`<input class="check" type="checkbox" aria-label="Marcar ${escapeHTML(task.title)} como concluída" data-action="toggle" ${task.status === "done" ? "checked" : ""}>`:`<span class="task-readonly-mark" aria-hidden="true">•</span>`;
+          const actions=can("tasks_manage")?`<div class="task-controls"><select class="status-select ${status.className}" data-action="status" aria-label="Status da tarefa"><option value="todo" ${task.status === "todo" ? "selected" : ""}>A fazer</option><option value="progress" ${task.status === "progress" ? "selected" : ""}>Em andamento</option><option value="done" ${task.status === "done" ? "selected" : ""}>Concluída</option></select><button class="icon-btn" data-action="edit" title="Editar tarefa" aria-label="Editar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 5 5M4 20l4-1 12-12a2.8 2.8 0 0 0-4-4L4 15l-1 5Z"/></svg></button><button class="icon-btn delete" data-action="delete" title="Excluir tarefa" aria-label="Excluir"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button></div>`:`<div class="task-controls"><span class="tag">${escapeHTML(status.label)}</span></div>`;
+          return `<article class="task-row ${task.status === "done" ? "is-done" : ""}" data-id="${escapeHTML(task.id)}">${controls}<div class="task-main"><div class="task-title-line"><span class="task-title">${escapeHTML(task.title)}</span><span class="tag ${priority.className}">${priority.label}</span></div>${description}<div class="task-meta">${category}${due}${recurrence}</div></div>${actions}</article>`;
         }).join("");
       }
 
       function openModal(task = null) {
+        if(!can("tasks_manage"))return showToast("Sua conta possui apenas permissão de visualização das tarefas.");
         if (activePage === "overview") openTasks();
         form.reset();
         $("taskId").value = task?.id || "";
@@ -4087,6 +4381,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       }
 
       function deleteTask(id) {
+        if(!can("tasks_manage"))return;
         const task = tasks.find(t => t.id === id);
         if (!task) return;
 
@@ -4152,6 +4447,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       }));
 
       taskList.addEventListener("change", event => {
+        if(!can("tasks_manage"))return;
         const row = event.target.closest(".task-row");
         if (!row) return;
         const id = row.dataset.id;
@@ -4160,6 +4456,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       });
 
       taskList.addEventListener("click", event => {
+        if(!can("tasks_manage"))return;
         const button = event.target.closest("[data-action]");
         if (!button) return;
         const row = button.closest(".task-row");
@@ -4171,6 +4468,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       });
 
       $("clearDoneBtn").addEventListener("click", () => {
+        if(!can("tasks_manage"))return;
         const doneCount = tasks.filter(t => t.status === "done").length;
         if (!doneCount) {
           showToast("Não há tarefas concluídas para remover.");
@@ -4201,6 +4499,8 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
 
         const email = $("authEmail").value.trim();
         const password = $("authPassword").value;
+        const fullName = $("authName").value.trim();
+        if(authMode==="signup"&&!fullName){setAuthMessage("Informe seu nome completo para criar a conta.",true);return;}
         const submit = $("authSubmit");
         submit.disabled = true;
         submit.textContent = authMode === "signup" ? "Criando conta..." : "Entrando...";
@@ -4211,7 +4511,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
             const { data, error } = await supabaseClient.auth.signUp({
               email,
               password,
-              options: { emailRedirectTo: window.location.origin }
+              options: { emailRedirectTo: window.location.origin, data: { full_name: fullName } }
             });
             if (error) throw error;
 
@@ -4302,7 +4602,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       }
       function renderManagement(){if(activePage==='schedule')renderSchedule();if(activePage==='vendors')renderVendors();}
       function renderSchedule(){
-        mgNotice('mgScheduleMessage');$('mgNewActivity').disabled=!mgReady||!ldReady||mgBusy;
+        mgNotice('mgScheduleMessage');$('mgNewActivity').hidden=!can('schedule_manage');$('mgNewActivity').disabled=!mgReady||!can('schedule_manage')||mgBusy;
         mgFillSelect('mgScheduleList',mgListOptions(),'Todas as LDs',undefined,true);mgFillSelect('mgScheduleVendor',[{id:'none',label:'Sem subcontratada'},...mgVendorOptions()],'Todas as empresas',undefined,true);
         const list=$('mgScheduleList').value,vendor=$('mgScheduleVendor').value,status=$('mgScheduleStatus').value,term=$('mgScheduleSearch').value.trim().toLocaleLowerCase('pt-BR');
         const scoped=mgRows().filter(r=>(list==='all'||r.list_id===list)&&(vendor==='all'||(vendor==='none'?!r.subcontractor_id:r.subcontractor_id===vendor))&&(!term||[r.title,r.code,r.project_code,r.discipline,mgListName(r.list_id),mgVendorName(r.subcontractor_id)].join(' ').toLocaleLowerCase('pt-BR').includes(term)));
@@ -4310,19 +4610,45 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         const rows=scoped.filter(r=>status==='all'||mgState(r)===status).sort((a,b)=>{const da=mgTimelineDates(a),db=mgTimelineDates(b);return String(da.end||da.start||'9999').localeCompare(String(db.end||db.start||'9999'))||String(a.title).localeCompare(String(b.title));});
         const bounds=mgMonthBounds(rows);const axis=bounds.months.map(m=>`<span style="width:${m.width}%">${escapeHTML(m.label)}</span>`).join('');
         const allPeriod=$('mgSpan').value==='all';$('mgMonth').disabled=allPeriod;$('mgPrevMonth').disabled=allPeriod;$('mgNextMonth').disabled=allPeriod;
-        $('mgGantt').innerHTML=`<table class="mg-gantt-table"><thead><tr><th>Documento / atividade</th><th>Datas da LD</th><th>Situação</th><th>Avanço</th><th class="mg-timeline-cell"><div class="mg-axis">${axis}</div></th><th>Ações</th></tr></thead><tbody>${rows.length?rows.map(r=>`<tr><td><strong>${escapeHTML(r.title)}</strong><small>${escapeHTML(r.code)} · ${escapeHTML(mgListName(r.list_id))}</small><small>${escapeHTML(mgVendorName(r.subcontractor_id))}</small></td><td>${mgDateCell(r)}</td><td><span class="mg-pill ${mgState(r)}">${mgStateLabels[mgState(r)]}</span></td><td>${mgPct(r.progress)}%</td><td class="mg-timeline-cell">${mgTrack(r,bounds)}</td><td><button class="btn" type="button" data-mg-edit="${escapeHTML(r.id)}" data-mg-kind="${r.kind}" ${!mgReady||!ldReady?'disabled':''}>Editar</button></td></tr>`).join(''):'<tr><td colspan="6"><div class="mg-empty">Nenhum registro encontrado. Cadastre documentos na LD ou crie uma atividade.</div></td></tr>'}</tbody></table>`;
+        $('mgGantt').innerHTML=`<table class="mg-gantt-table"><thead><tr><th>Documento / atividade</th><th>Datas da LD</th><th>Situação</th><th>Avanço</th><th class="mg-timeline-cell"><div class="mg-axis">${axis}</div></th><th>Ações</th></tr></thead><tbody>${rows.length?rows.map(r=>`<tr><td><strong>${escapeHTML(r.title)}</strong><small>${escapeHTML(r.code)} · ${escapeHTML(mgListName(r.list_id))}</small><small>${escapeHTML(mgVendorName(r.subcontractor_id))}</small></td><td>${mgDateCell(r)}</td><td><span class="mg-pill ${mgState(r)}">${mgStateLabels[mgState(r)]}</span></td><td>${mgPct(r.progress)}%</td><td class="mg-timeline-cell">${mgTrack(r,bounds)}</td><td>${(r.kind==='activity'?can('schedule_manage'):can('ld_manage'))?`<button class="btn" type="button" data-mg-edit="${escapeHTML(r.id)}" data-mg-kind="${r.kind}" ${!mgReady?'disabled':''}>Editar</button>`:'—'}</td></tr>`).join(''):'<tr><td colspan="6"><div class="mg-empty">Nenhum registro encontrado. Cadastre documentos na LD ou crie uma atividade.</div></td></tr>'}</tbody></table>`;
         $('mgScheduleFooter').textContent=`${rows.length} registro(s) exibido(s) · Para documentos da LD, o Gantt usa a data de emissão inicial (ex.: RA) como marco inicial e a data da revisão atual como marco final, quando não houver datas planejadas específicas. Os losangos identificam cada revisão. A data-base não é usada como prazo. O status de atraso continua dependendo da entrega prevista cadastrada.`;
       }
       function renderVendors(){
-        mgNotice('mgVendorMessage');$('mgNewVendor').disabled=!mgReady||mgBusy;const rows=mgRows();const term=$('mgVendorSearch').value.trim().toLocaleLowerCase('pt-BR'),status=$('mgVendorStatus').value;
-        const assigned=rows.filter(r=>r.subcontractor_id);$('mgVendorStats').innerHTML=[mgStat('Empresas',mgVendors.length,'Total cadastrado'),mgStat('Ativas',mgVendors.filter(v=>v.status==='active').length,'Contratos ativos'),mgStat('Entregas vinculadas',assigned.length,'Documentos e atividades'),mgStat('Atrasadas',mgStats(assigned).late,'Entregas vencidas')].join('');
+        mgNotice('mgVendorMessage');
+        $('mgNewVendor').disabled=!can('contracts_create')||!mgReady||mgBusy;
+        $('mgNewVendor').hidden=!can('contracts_create');
+        const rows=mgRows(),hasPlanningLinks=can('ld_view')||can('schedule_view');
+        const term=$('mgVendorSearch').value.trim().toLocaleLowerCase('pt-BR'),status=$('mgVendorStatus').value;
+        const assigned=rows.filter(r=>r.subcontractor_id);
+        if(hasPlanningLinks){
+          $('mgVendorStats').innerHTML=[mgStat('Empresas',mgVendors.length,'Total cadastrado'),mgStat('Ativas',mgVendors.filter(v=>v.status==='active').length,'Contratos ativos'),mgStat('Entregas vinculadas',assigned.length,'Documentos e atividades'),mgStat('Atrasadas',mgStats(assigned).late,'Entregas vencidas')].join('');
+        }else{
+          $('mgVendorStats').innerHTML=[mgStat('Contratos',mgVendors.length,'Total cadastrado'),mgStat('Ativos',mgVendors.filter(v=>v.status==='active').length,'Em execução'),mgStat('Suspensos',mgVendors.filter(v=>v.status==='paused').length,'Aguardando retomada'),mgStat('Encerrados',mgVendors.filter(v=>v.status==='closed').length,'Finalizados')].join('');
+        }
         const filtered=mgVendors.filter(v=>(status==='all'||v.status===status)&&[v.name,v.contract_number,v.contact,v.scope].join(' ').toLocaleLowerCase('pt-BR').includes(term));
-        $('mgVendorCards').innerHTML=filtered.length?filtered.map(v=>{const linked=rows.filter(r=>r.subcontractor_id===v.id),s=mgStats(linked);const next=linked.filter(r=>['late','open'].includes(mgState(r))&&r.delivery_date).sort((a,b)=>a.delivery_date.localeCompare(b.delivery_date))[0];return `<article class="mg-vendor"><div class="mg-vendor-head"><div><h4>${escapeHTML(v.name)}</h4><p>${escapeHTML(v.contract_number||'Sem nº de contrato')}</p></div><span class="mg-pill ${v.status}">${mgVendorStates[v.status]||'—'}</span></div><p>${escapeHTML(v.scope||'Escopo não informado')}</p><p>Responsável: ${escapeHTML(v.contact||'—')}<br>Contato: ${escapeHTML([v.email,v.phone].filter(Boolean).join(' · ')||'—')}<br>Vigência: ${escapeHTML(ldDate(v.start_date))} a ${escapeHTML(ldDate(v.end_date))}</p><div class="mg-vendor-numbers"><div><b>${s.total}</b><small>Vinculadas</small></div><div><b>${s.done}</b><small>Entregues</small></div><div><b>${s.late}</b><small>Atrasadas</small></div></div><p>Avanço médio: <strong>${s.average}%</strong> · ${s.unscheduled} sem prazo</p><div class="mg-vendor-track"><i style="width:${s.average}%"></i></div><p>Prazo pendente mais próximo: ${escapeHTML(next?ldDate(next.delivery_date)+' · '+next.title:'—')}</p><div class="mg-actions"><button class="btn btn-primary" data-mg-vendor-plan="${escapeHTML(v.id)}" type="button">Ver entregas</button><button class="btn" data-mg-vendor-edit="${escapeHTML(v.id)}" type="button">Editar</button><button class="btn btn-danger" data-mg-vendor-delete="${escapeHTML(v.id)}" type="button">Excluir</button></div></article>`;}).join(''):'<div class="mg-empty">Nenhuma subcontratada encontrada. Cadastre uma empresa e vincule seus documentos na LD.</div>';
+        $('mgVendorCards').innerHTML=filtered.length?filtered.map(v=>{
+          const linked=rows.filter(r=>r.subcontractor_id===v.id),stats=mgStats(linked);
+          const next=linked.filter(r=>['late','open'].includes(mgState(r))&&r.delivery_date).sort((a,b)=>a.delivery_date.localeCompare(b.delivery_date))[0];
+          const linkedInfo=hasPlanningLinks?`<div class="mg-vendor-numbers"><div><b>${stats.total}</b><small>Vinculadas</small></div><div><b>${stats.done}</b><small>Entregues</small></div><div><b>${stats.late}</b><small>Atrasadas</small></div></div><p>Avanço médio: <strong>${stats.average}%</strong> · ${stats.unscheduled} sem prazo</p><div class="mg-vendor-track"><i style="width:${stats.average}%"></i></div><p>Prazo pendente mais próximo: ${escapeHTML(next?ldDate(next.delivery_date)+' · '+next.title:'—')}</p>`:"";
+          const actions=[];
+          if(can('schedule_view'))actions.push(`<button class="btn btn-primary" data-mg-vendor-plan="${escapeHTML(v.id)}" type="button">Ver entregas</button>`);
+          if(can('contracts_edit'))actions.push(`<button class="btn" data-mg-vendor-edit="${escapeHTML(v.id)}" type="button">Editar</button>`);
+          if(can('contracts_delete'))actions.push(`<button class="btn btn-danger" data-mg-vendor-delete="${escapeHTML(v.id)}" type="button">Excluir</button>`);
+          return `<article class="mg-vendor"><div class="mg-vendor-head"><div><h4>${escapeHTML(v.name)}</h4><p>${escapeHTML(v.contract_number||'Sem nº de contrato')}</p></div><span class="mg-pill ${v.status}">${mgVendorStates[v.status]||'—'}</span></div><p>${escapeHTML(v.scope||'Escopo não informado')}</p><p>Responsável: ${escapeHTML(v.contact||'—')}<br>Contato: ${escapeHTML([v.email,v.phone].filter(Boolean).join(' · ')||'—')}<br>Vigência: ${escapeHTML(ldDate(v.start_date))} a ${escapeHTML(ldDate(v.end_date))}</p>${linkedInfo}${actions.length?`<div class="mg-actions">${actions.join('')}</div>`:''}</article>`;
+        }).join(''):'<div class="mg-empty">Nenhum contrato encontrado. Cadastre o primeiro contrato para começar.</div>';
       }
-      function mgOpenVendor(v=null){if(!mgReady||!currentUser||mgBusy)return; $('mgVendorForm').reset();$('mgVendorFormError').textContent='';$('mgVendorId').value=v?.id||'';$('mgVendorDialogTitle').textContent=v?'Editar subcontratada':'Nova subcontratada';const map={mgVendorName:'name',mgVendorContract:'contract_number',mgVendorContact:'contact',mgVendorEmail:'email',mgVendorPhone:'phone',mgVendorStart:'start_date',mgVendorEnd:'end_date',mgVendorState:'status',mgVendorScope:'scope',mgVendorNotes:'notes'};Object.entries(map).forEach(([id,k])=>$(id).value=v?.[k]??(k==='status'?'active':''));$('mgVendorDialog').showModal();}
-      function mgOpenActivity(a=null){if(!mgReady||!ldReady||!currentUser||mgBusy)return;$('mgActivityForm').reset();$('mgActivityFormError').textContent='';$('mgActivityId').value=a?.id||'';$('mgActivityTitle').textContent=a?'Editar atividade':'Nova atividade';mgFillSelect('mgActivityList',mgListOptions(),'Sem LD',a ? (a.list_id||'') : ($('mgScheduleList').value==='all'?'':$('mgScheduleList').value));mgFillSelect('mgActivityVendor',mgVendorOptions(),'Sem subcontratada',a ? (a.subcontractor_id||'') : (['all','none'].includes($('mgScheduleVendor').value)?'':$('mgScheduleVendor').value));const map={mgActivityName:'title',mgActivityStart:'planned_start',mgActivityDue:'delivery_date',mgActivityActual:'actual_delivery_date',mgActivityState:'status',mgActivityProgress:'progress',mgActivityNotes:'notes'};Object.entries(map).forEach(([id,k])=>$(id).value=a?.[k]??(k==='status'?'DE':k==='progress'?0:''));$('mgActivityDelete').hidden=!a;$('mgActivityDialog').showModal();}
-      async function mgSave(event,kind){event.preventDefault();if(mgBusy||!mgReady||!currentUser||!cloudReady)return;const vendor=kind==='vendor',prefix=vendor?'mgVendor':'mgActivity',errorEl=$(prefix+'FormError'),button=$(prefix+'Save'),id=$(prefix+'Id').value,owner=currentUser.id,session=taskSessionVersion,table=vendor?'arkon_subcontractors':'arkon_schedule_activities';const val=k=>$(prefix+k).value.trim();let payload=vendor?{name:val('Name'),contract_number:val('Contract'),contact:val('Contact'),email:val('Email'),phone:val('Phone'),start_date:val('Start')||null,end_date:val('End')||null,status:val('State'),scope:val('Scope'),notes:val('Notes')}:{title:val('Name'),list_id:val('List')||null,subcontractor_id:val('Vendor')||null,planned_start:val('Start')||null,delivery_date:val('Due')||null,actual_delivery_date:val('Actual')||null,status:val('State'),progress:mgPct(val('Progress')),notes:val('Notes')};const start=vendor?payload.start_date:payload.planned_start,end=vendor?payload.end_date:payload.delivery_date;if(!(vendor?payload.name:payload.title)){errorEl.textContent='Informe o nome ou título.';return;}if(start&&end&&end<start){errorEl.textContent='A data final não pode anteceder a inicial.';return;}payload={...payload,user_id:owner,updated_at:new Date().toISOString()};mgBusy=true;button.disabled=true;errorEl.textContent='Salvando…';try{const q=id?supabaseClient.from(table).update(payload).eq('id',id):supabaseClient.from(table).insert(payload);const {data,error}=await q.select('*').single();if(error)throw error;if(currentUser?.id!==owner||taskSessionVersion!==session)return;const arr=vendor?mgVendors:mgActivities;if(id){const i=arr.findIndex(r=>r.id===id);if(i>=0)arr[i]=data;else arr.push(data);}else arr.push(data);$(prefix+'Dialog').close();renderManagement();showToast(vendor?'Subcontratada salva.':'Atividade salva.');}catch(e){if(currentUser?.id===owner)errorEl.textContent='Não foi possível salvar: '+(e.message||'Confira a conexão.');}finally{mgBusy=false;button.disabled=false;renderManagement();}}
-      async function mgDelete(kind,id){if(mgBusy||!mgReady||!currentUser||!cloudReady)return;const vendor=kind==='vendor',row=(vendor?mgVendors:mgActivities).find(r=>r.id===id);if(!row)return;if(!confirm(vendor?`Excluir a empresa ${row.name}? Os documentos e atividades serão mantidos, mas ficarão sem esta subcontratada.`:`Excluir a atividade ${row.title}?`))return;const owner=currentUser.id,session=taskSessionVersion;mgBusy=true;try{const {data,error}=await supabaseClient.from(vendor?'arkon_subcontractors':'arkon_schedule_activities').delete().eq('id',id).select('id').maybeSingle();if(error||!data)throw error||new Error('Registro não encontrado.');if(currentUser?.id!==owner||taskSessionVersion!==session)return;if(vendor){mgVendors=mgVendors.filter(v=>v.id!==id);ldDocuments=ldDocuments.map(d=>d.subcontractor_id===id?{...d,subcontractor_id:null}:d);mgActivities=mgActivities.map(a=>a.subcontractor_id===id?{...a,subcontractor_id:null}:a);}else{mgActivities=mgActivities.filter(a=>a.id!==id);if($('mgActivityDialog').open)$('mgActivityDialog').close();}renderLd();showToast('Registro excluído.');}catch(e){showToast('Não foi possível excluir: '+(e.message||'Verifique a conexão.'));}finally{mgBusy=false;renderManagement();}}
+      function mgOpenVendor(v=null){
+        if(!mgReady||!currentUser||mgBusy)return;
+        if(v&&!can('contracts_edit'))return showToast('Sua conta não possui permissão para editar contratos.');
+        if(!v&&!can('contracts_create'))return showToast('Sua conta não possui permissão para incluir contratos.');
+        $('mgVendorForm').reset();$('mgVendorFormError').textContent='';$('mgVendorId').value=v?.id||'';$('mgVendorDialogTitle').textContent=v?'Editar contrato':'Novo contrato';
+        const map={mgVendorName:'name',mgVendorContract:'contract_number',mgVendorContact:'contact',mgVendorEmail:'email',mgVendorPhone:'phone',mgVendorStart:'start_date',mgVendorEnd:'end_date',mgVendorState:'status',mgVendorScope:'scope',mgVendorNotes:'notes'};
+        Object.entries(map).forEach(([id,k])=>$(id).value=v?.[k]??(k==='status'?'active':''));$('mgVendorDialog').showModal();
+      }
+
+      function mgOpenActivity(a=null){if(!mgReady||!can('schedule_manage')||!currentUser||mgBusy)return;$('mgActivityForm').reset();$('mgActivityFormError').textContent='';$('mgActivityId').value=a?.id||'';$('mgActivityTitle').textContent=a?'Editar atividade':'Nova atividade';mgFillSelect('mgActivityList',mgListOptions(),'Sem LD',a ? (a.list_id||'') : ($('mgScheduleList').value==='all'?'':$('mgScheduleList').value));mgFillSelect('mgActivityVendor',mgVendorOptions(),'Sem subcontratada',a ? (a.subcontractor_id||'') : (['all','none'].includes($('mgScheduleVendor').value)?'':$('mgScheduleVendor').value));const map={mgActivityName:'title',mgActivityStart:'planned_start',mgActivityDue:'delivery_date',mgActivityActual:'actual_delivery_date',mgActivityState:'status',mgActivityProgress:'progress',mgActivityNotes:'notes'};Object.entries(map).forEach(([id,k])=>$(id).value=a?.[k]??(k==='status'?'DE':k==='progress'?0:''));$('mgActivityDelete').hidden=!a||!can('schedule_manage');$('mgActivityDialog').showModal();}
+      async function mgSave(event,kind){event.preventDefault();if(mgBusy||!mgReady||!currentUser||!cloudReady)return;const vendor=kind==='vendor',prefix=vendor?'mgVendor':'mgActivity',errorEl=$(prefix+'FormError'),button=$(prefix+'Save'),id=$(prefix+'Id').value,owner=currentUser.id,session=taskSessionVersion,table=vendor?'arkon_subcontractors':'arkon_schedule_activities';if(vendor&&!(id?can('contracts_edit'):can('contracts_create'))){errorEl.textContent='Sua conta não possui permissão para esta operação.';return;}if(!vendor&&!can('schedule_manage')){errorEl.textContent='Sua conta não possui permissão para gerenciar cronogramas.';return;}const val=k=>$(prefix+k).value.trim();let payload=vendor?{name:val('Name'),contract_number:val('Contract'),contact:val('Contact'),email:val('Email'),phone:val('Phone'),start_date:val('Start')||null,end_date:val('End')||null,status:val('State'),scope:val('Scope'),notes:val('Notes')}:{title:val('Name'),list_id:val('List')||null,subcontractor_id:val('Vendor')||null,planned_start:val('Start')||null,delivery_date:val('Due')||null,actual_delivery_date:val('Actual')||null,status:val('State'),progress:mgPct(val('Progress')),notes:val('Notes')};const start=vendor?payload.start_date:payload.planned_start,end=vendor?payload.end_date:payload.delivery_date;if(!(vendor?payload.name:payload.title)){errorEl.textContent='Informe o nome ou título.';return;}if(start&&end&&end<start){errorEl.textContent='A data final não pode anteceder a inicial.';return;}payload={...payload,user_id:owner,updated_at:new Date().toISOString()};mgBusy=true;button.disabled=true;errorEl.textContent='Salvando…';try{const q=id?supabaseClient.from(table).update(payload).eq('id',id):supabaseClient.from(table).insert(payload);const {data,error}=await q.select('*').single();if(error)throw error;if(currentUser?.id!==owner||taskSessionVersion!==session)return;const arr=vendor?mgVendors:mgActivities;if(id){const i=arr.findIndex(r=>r.id===id);if(i>=0)arr[i]=data;else arr.push(data);}else arr.push(data);$(prefix+'Dialog').close();renderManagement();showToast(vendor?'Subcontratada salva.':'Atividade salva.');}catch(e){if(currentUser?.id===owner)errorEl.textContent='Não foi possível salvar: '+(e.message||'Confira a conexão.');}finally{mgBusy=false;button.disabled=false;renderManagement();}}
+      async function mgDelete(kind,id){if(mgBusy||!mgReady||!currentUser||!cloudReady)return;const vendor=kind==='vendor';if(vendor&&!can('contracts_delete'))return showToast('Sua conta não possui permissão para excluir contratos.');if(!vendor&&!can('schedule_manage'))return showToast('Sua conta não possui permissão para excluir atividades.');const row=(vendor?mgVendors:mgActivities).find(r=>r.id===id);if(!row)return;if(!confirm(vendor?`Excluir a empresa ${row.name}? Os documentos e atividades serão mantidos, mas ficarão sem esta subcontratada.`:`Excluir a atividade ${row.title}?`))return;const owner=currentUser.id,session=taskSessionVersion;mgBusy=true;try{const {data,error}=await supabaseClient.from(vendor?'arkon_subcontractors':'arkon_schedule_activities').delete().eq('id',id).select('id').maybeSingle();if(error||!data)throw error||new Error('Registro não encontrado.');if(currentUser?.id!==owner||taskSessionVersion!==session)return;if(vendor){mgVendors=mgVendors.filter(v=>v.id!==id);ldDocuments=ldDocuments.map(d=>d.subcontractor_id===id?{...d,subcontractor_id:null}:d);mgActivities=mgActivities.map(a=>a.subcontractor_id===id?{...a,subcontractor_id:null}:a);}else{mgActivities=mgActivities.filter(a=>a.id!==id);if($('mgActivityDialog').open)$('mgActivityDialog').close();}renderLd();showToast('Registro excluído.');}catch(e){showToast('Não foi possível excluir: '+(e.message||'Verifique a conexão.'));}finally{mgBusy=false;renderManagement();}}
       function mgShiftMonth(delta){const [y,m]=($('mgMonth').value||mgToday().slice(0,7)).split('-').map(Number);const d=new Date(Date.UTC(y,m-1+delta,1));$('mgMonth').value=d.toISOString().slice(0,7);renderSchedule();}
       function mgCanRefresh(){return currentUser&&cloudReady&&!ldExcelBusy&&!mgBusy&&!ldLoading&&!document.hidden&&!['ldListDialog','ldDocDialog','ldPasteDialog','ldExcelDialog','mgVendorDialog','mgActivityDialog'].some(id=>$(id).open);}
       function mgReset(){mgVendors=[];mgActivities=[];mgReady=false;mgLoadError='';for(const id of ['mgVendorDialog','mgActivityDialog','ldDocDialog','ldListDialog','ldPasteDialog'])if($(id).open)$(id).close();}
@@ -4335,8 +4661,8 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       $('mgScheduleRefresh').addEventListener('click',()=>{if(mgCanRefresh())loadLdData();});$('mgVendorRefresh').addEventListener('click',()=>{if(mgCanRefresh())loadLdData();});
       $('mgVendorForm').addEventListener('submit',e=>mgSave(e,'vendor'));$('mgActivityForm').addEventListener('submit',e=>mgSave(e,'activity'));$('mgActivityDelete').addEventListener('click',()=>mgDelete('activity',$('mgActivityId').value));
       document.querySelectorAll('[data-mg-close]').forEach(b=>b.addEventListener('click',()=>{if(!mgBusy)$(b.dataset.mgClose).close();}));for(const id of ['mgVendorDialog','mgActivityDialog'])$(id).addEventListener('cancel',e=>{if(mgBusy)e.preventDefault();});
-      $('mgGantt').addEventListener('click',e=>{const b=e.target.closest('[data-mg-edit]');if(!b||!mgReady||!ldReady)return;if(b.dataset.mgKind==='activity'){const a=mgActivities.find(x=>x.id===b.dataset.mgEdit);if(a)mgOpenActivity(a);}else{const d=ldDocuments.find(x=>x.id===b.dataset.mgEdit);if(d){activeLdId=d.list_id;openLdDocDialog(d);}}});
-      $('mgVendorCards').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.mgVendorPlan){setActivePage('schedule');$('mgScheduleList').value='all';$('mgScheduleVendor').value=b.dataset.mgVendorPlan;$('mgScheduleStatus').value='all';$('mgScheduleSearch').value='';renderSchedule();}if(b.dataset.mgVendorEdit){const v=mgVendors.find(x=>x.id===b.dataset.mgVendorEdit);if(v)mgOpenVendor(v);}if(b.dataset.mgVendorDelete)mgDelete('vendor',b.dataset.mgVendorDelete);});
+      $('mgGantt').addEventListener('click',e=>{const b=e.target.closest('[data-mg-edit]');if(!b||!mgReady)return;if(b.dataset.mgKind==='activity'){if(!can('schedule_manage'))return;const a=mgActivities.find(x=>x.id===b.dataset.mgEdit);if(a)mgOpenActivity(a);}else{if(!can('ld_manage'))return;const d=ldDocuments.find(x=>x.id===b.dataset.mgEdit);if(d){activeLdId=d.list_id;openLdDocDialog(d);}}});
+      $('mgVendorCards').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.mgVendorPlan&&can('schedule_view')){setActivePage('schedule');$('mgScheduleList').value='all';$('mgScheduleVendor').value=b.dataset.mgVendorPlan;$('mgScheduleStatus').value='all';$('mgScheduleSearch').value='';renderSchedule();}if(b.dataset.mgVendorEdit&&can('contracts_edit')){const v=mgVendors.find(x=>x.id===b.dataset.mgVendorEdit);if(v)mgOpenVendor(v);}if(b.dataset.mgVendorDelete&&can('contracts_delete'))mgDelete('vendor',b.dataset.mgVendorDelete);});
 
       // Módulo Lista de Documentos: somente metadados, sem upload de arquivos.
       $("ldNavBtn").addEventListener("click", () => {
@@ -4404,26 +4730,24 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         return results;
       }
       async function loadNews(silent=false){
-        if(!supabaseClient||!currentUser||!cloudReady||newsLoading)return;
+        if(!supabaseClient||!currentUser||!cloudReady||newsLoading||!can("news_view"))return;
         const owner=currentUser.id,session=taskSessionVersion;newsLoading=true;if(!silent)newsStatus("Carregando publicações...");
         try{
-          const [postsResult,permissionResult]=await Promise.all([
-            supabaseClient.from("arkon_news_posts").select("*").order("pinned",{ascending:false}).order("created_at",{ascending:false}).limit(100),
-            supabaseClient.from("arkon_news_publishers").select("user_id").eq("user_id",owner).maybeSingle()
-          ]);
+          const postsResult=await supabaseClient.from("arkon_news_posts").select("*").order("pinned",{ascending:false}).order("created_at",{ascending:false}).limit(100);
           if(currentUser?.id!==owner||session!==taskSessionVersion)return;
           if(postsResult.error)throw postsResult.error;
-          newsCanPublish=!permissionResult.error&&Boolean(permissionResult.data?.user_id);
+          newsCanPublish=can("news_publish");
           newsPosts=await Promise.all((postsResult.data||[]).map(async post=>({...post,image_urls:await newsSignedImages(post.image_paths||[])})));
           if(currentUser?.id!==owner||session!==taskSessionVersion)return;
-          newsReady=true;$("newsNewPostBtn").disabled=!newsCanPublish;$("newsGoodMorningBtn").disabled=!newsCanPublish;
-          // O menu de gestão e os controles de publicação aparecem somente para contas autorizadas da Qualidade.
-          $("newsNavBtn").hidden=!newsCanPublish;$("newsDashboardPublish").hidden=!newsCanPublish;
-          $("newsPermissionHint").textContent=newsCanPublish?"Sua conta está autorizada a publicar e gerenciar suas notícias. Todos os usuários autenticados podem visualizar o mural.":"Sua conta possui acesso de visualização. Publicações são restritas às contas autorizadas da equipe de Qualidade.";
-          newsStatus(newsCanPublish?"Mural atualizado. Você tem permissão para publicar.":"Mural atualizado. Sua conta possui acesso de visualização.");renderNews();
-        }catch(error){if(currentUser?.id===owner){console.error("Erro ao carregar mural:",error);newsReady=false;newsStatus("Não foi possível carregar o mural. Verifique a instalação de notícias no Supabase e tente novamente.",true);$("newsFeed").innerHTML='<div class="news-empty"><div class="news-empty-icon">!</div><strong>Mural indisponível</strong><span>Verifique a instalação da estrutura de notícias no Supabase e tente atualizar.</span></div>';$("newsDashboardList").innerHTML='<div class="news-dashboard-empty"><strong>Notícias indisponíveis</strong><small>Não foi possível conectar ao mural. Tente atualizar a página.</small></div>';}}
+          newsReady=true;$ ("newsNewPostBtn").disabled=!newsCanPublish;$ ("newsGoodMorningBtn").disabled=!newsCanPublish;
+          $("newsNewPostBtn").hidden=!newsCanPublish;$("newsGoodMorningBtn").hidden=!newsCanPublish;
+          $("newsNavBtn").hidden=!can("news_view");$("newsDashboardCard").hidden=!can("news_view");$("newsDashboardPublish").hidden=!newsCanPublish;
+          $("newsPermissionHint").textContent=newsCanPublish?"Sua conta pode visualizar e publicar notícias e avisos para toda a equipe.":"Sua conta possui acesso de visualização. A publicação é restrita às contas autorizadas.";
+          newsStatus(newsCanPublish?"Mural atualizado. Você pode publicar notícias e avisos.":"Mural atualizado. Sua conta possui acesso de visualização.");renderNews();
+        }catch(error){if(currentUser?.id===owner){console.error("Erro ao carregar mural:",error);newsReady=false;newsStatus("Não foi possível carregar o mural. Verifique a instalação de notícias e as permissões do seu setor.",true);$("newsFeed").innerHTML='<div class="news-empty"><div class="news-empty-icon">!</div><strong>Mural indisponível</strong><span>Verifique a migração de permissões e tente atualizar.</span></div>';$("newsDashboardList").innerHTML='<div class="news-dashboard-empty"><strong>Notícias indisponíveis</strong><small>Não foi possível conectar ao mural. Tente atualizar a página.</small></div>';}}
         finally{newsLoading=false;}
       }
+
       function renderNewsDashboard(){
         const target=$("newsDashboardList");
         if(!target)return;
@@ -4451,7 +4775,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         document.querySelectorAll("[data-news-filter]").forEach(b=>b.classList.toggle("active",b.dataset.newsFilter===newsFilter));
         if(!posts.length){$("newsFeed").innerHTML=`<div class="news-empty"><div class="news-empty-icon"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h4"/></svg></div><strong>${newsPosts.length?"Nenhuma publicação encontrada":"O mural ainda está vazio"}</strong><span>${newsPosts.length?"Tente outro filtro ou termo de busca.":newsCanPublish?"Faça a primeira publicação para compartilhar novidades com a equipe.":"As notícias publicadas pela equipe de Qualidade aparecerão aqui."}</span></div>`;return;}
         $("newsFeed").innerHTML=posts.map(post=>{
-          const own=post.author_id===currentUser?.id,images=(post.image_urls||[]).map(url=>`<img src="${escapeHTML(url)}" alt="Foto da publicação" loading="lazy" data-news-image="${escapeHTML(url)}">`).join("");
+          const own=post.author_id===currentUser?.id||isSuperAdmin,images=(post.image_urls||[]).map(url=>`<img src="${escapeHTML(url)}" alt="Foto da publicação" loading="lazy" data-news-image="${escapeHTML(url)}">`).join("");
           const category=post.category||"geral",title=escapeHTML(post.title||"Publicação"),body=escapeHTML(post.body||"");
           return `<article class="news-post ${post.pinned?"news-post-pinned":""}" data-news-post="${escapeHTML(post.id)}"><div class="news-post-head"><span class="news-avatar">${escapeHTML(newsInitials(post.author_name))}</span><div class="news-author"><strong>${escapeHTML(post.author_name||"Equipe Arkon")}</strong><small>${newsDate(post.created_at)}${post.updated_at&&post.created_at&&post.updated_at!==post.created_at?" · Editado":""}</small></div>${own?`<div class="news-post-actions"><button class="news-mini-btn" type="button" title="Editar publicação" data-news-edit="${escapeHTML(post.id)}">✎</button><button class="news-mini-btn" type="button" title="Excluir publicação" data-news-delete="${escapeHTML(post.id)}">×</button></div>`:""}</div><div class="news-post-body"><div class="news-post-labels"><span class="news-category ${escapeHTML(category)}">${escapeHTML(newsCategories[category]||"Geral")}</span>${post.pinned?'<span class="news-pinned">📌 FIXADO</span>':""}</div><h3 class="news-post-title">${title}</h3><div class="news-post-text">${body}</div>${images?`<div class="news-gallery ${post.image_urls.length===1?"one":""}">${images}</div>`:""}</div><div class="news-post-foot"><span>◉ Publicado no mural</span><span>${(post.image_paths||[]).length?`▧ ${(post.image_paths||[]).length} foto(s)`:"Arkon Intranet"}</span></div></article>`;
         }).join("");
@@ -4479,9 +4803,10 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         const existing=newsPosts.find(p=>p.id===id),uploaded=[];newsBusy=true;$ ("newsPostSave").disabled=true;$("newsPostCancel").disabled=true;$("newsPostError").textContent="Preparando publicação...";
         try{
           if(files.length){$("newsPostError").textContent="Enviando fotos para a nuvem...";uploaded.push(...await newsUploadImages(files,owner));}
-          const payload={title,body,category,pinned,author_id:owner,author_name:newsAuthorName(),image_paths:[...(existing?.image_paths||[]),...uploaded],updated_at:new Date().toISOString()};
+          const payload={title,body,category,pinned,author_id:existing?.author_id||owner,author_name:existing?.author_name||newsAuthorName(),image_paths:[...(existing?.image_paths||[]),...uploaded],updated_at:new Date().toISOString()};
           $("newsPostError").textContent="Salvando publicação...";
-          const query=id?supabaseClient.from("arkon_news_posts").update(payload).eq("id",id).eq("author_id",owner):supabaseClient.from("arkon_news_posts").insert(payload);
+          let query=id?supabaseClient.from("arkon_news_posts").update(payload).eq("id",id):supabaseClient.from("arkon_news_posts").insert(payload);
+          if(id&&!isSuperAdmin)query=query.eq("author_id",owner);
           const {error}=await query;if(error)throw error;
           if(currentUser?.id!==owner||session!==taskSessionVersion)return;
           newsDialog.close();$("newsPostImages").value="";await loadNews();showToast(id?"Publicação atualizada.":"Publicação enviada ao mural.");
@@ -4489,10 +4814,10 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         finally{newsBusy=false;$("newsPostSave").disabled=false;$("newsPostCancel").disabled=false;}
       }
       async function newsDeletePost(id){
-        if(newsBusy||!currentUser)return;const post=newsPosts.find(p=>p.id===id);if(!post||post.author_id!==currentUser.id)return;
+        if(newsBusy||!currentUser)return;const post=newsPosts.find(p=>p.id===id);if(!post||(post.author_id!==currentUser.id&&!isSuperAdmin))return;
         if(!confirm(`Excluir a publicação “${post.title}”? Esta ação não pode ser desfeita.`))return;
         const owner=currentUser.id;newsBusy=true;
-        try{const {error}=await supabaseClient.from("arkon_news_posts").delete().eq("id",id).eq("author_id",owner);if(error)throw error;if(post.image_paths?.length){const {error:storageError}=await supabaseClient.storage.from(NEWS_BUCKET).remove(post.image_paths);if(storageError)console.warn("Não foi possível remover todas as fotos:",storageError);}newsPosts=newsPosts.filter(p=>p.id!==id);renderNews();showToast("Publicação excluída.");}
+        try{let query=supabaseClient.from("arkon_news_posts").delete().eq("id",id);if(!isSuperAdmin)query=query.eq("author_id",owner);const {error}=await query;if(error)throw error;if(post.image_paths?.length){const {error:storageError}=await supabaseClient.storage.from(NEWS_BUCKET).remove(post.image_paths);if(storageError)console.warn("Não foi possível remover todas as fotos:",storageError);}newsPosts=newsPosts.filter(p=>p.id!==id);renderNews();showToast("Publicação excluída.");}
         catch(error){showToast("Não foi possível excluir: "+(error.message||"verifique a conexão."));}finally{newsBusy=false;}
       }
       function setupNewsRealtime(){
@@ -4515,10 +4840,151 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       $("newsFeed").addEventListener("click",e=>{const edit=e.target.closest("[data-news-edit]"),del=e.target.closest("[data-news-delete]"),img=e.target.closest("[data-news-image]");if(edit){const post=newsPosts.find(p=>p.id===edit.dataset.newsEdit);if(post)newsOpenPost(post);}else if(del)newsDeletePost(del.dataset.newsDelete);else if(img){$("newsLightboxImage").src=img.dataset.newsImage;$("newsLightbox").classList.add("open");}});
       function closeNewsLightbox(){$("newsLightbox").classList.remove("open");$("newsLightboxImage").removeAttribute("src");}
       $("newsLightboxClose").addEventListener("click",closeNewsLightbox);$("newsLightbox").addEventListener("click",e=>{if(e.target===$("newsLightbox"))closeNewsLightbox();});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeNewsLightbox();});
-      $("newsNavBtn").addEventListener("click",()=>{if(!newsCanPublish)return;setActivePage("news");if(mobileViewport.matches)closeMobileSidebar();});
-      $("newsDashboardViewAll").addEventListener("click",()=>{setActivePage("news");});
+      $("newsNavBtn").addEventListener("click",()=>{if(!can("news_view"))return;setActivePage("news");if(mobileViewport.matches)closeMobileSidebar();});
+      $("newsDashboardViewAll").addEventListener("click",()=>{if(can("news_view"))setActivePage("news");});
       $("newsDashboardPublish").addEventListener("click",()=>newsOpenPost());
       $("newsDashboardList").addEventListener("click",event=>{const item=event.target.closest("[data-news-dashboard-open]");if(!item)return;setActivePage("news");const id=item.dataset.newsDashboardOpen;requestAnimationFrame(()=>{const post=document.querySelector(`[data-news-post="${CSS.escape(id)}"]`);post?.scrollIntoView({behavior:"smooth",block:"start"});});});
+
+      // =========================================================
+      // ADMINISTRAÇÃO — contas, setores e permissões
+      // =========================================================
+      const adminUserDialog=$("adminUserDialog");
+      function adminUsersMessage(message,error=false){const el=$("adminUsersMessage");el.textContent=message||"";el.hidden=!message;el.classList.toggle("error",Boolean(error));}
+      function adminUserInitials(value){return String(value||"A").trim().split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join("").toLocaleUpperCase("pt-BR")||"A";}
+      function renderAdminUsers(){
+        const term=$("adminUsersSearch").value.trim().toLocaleLowerCase("pt-BR");
+        const rows=adminUsers.filter(u=>[u.full_name,u.email,SECTOR_LABELS[u.sector]||u.sector].join(" ").toLocaleLowerCase("pt-BR").includes(term));
+        $("adminUsersCount").textContent=adminUsers.length;
+        if(!rows.length){$("adminUsersList").innerHTML='<div class="admin-users-empty">Nenhuma conta encontrada.</div>';return;}
+        $("adminUsersList").innerHTML=rows.map(u=>{
+          const isMain=String(u.email||"").toLowerCase()===MAIN_ADMIN_EMAIL;
+          const name=u.full_name||u.email?.split("@")[0]||"Usuário";
+          const sector=isMain?"administrador":(u.sector||"pending");
+          const status=u.is_active===false?"inactive":"active";
+          const statusLabel=u.is_active===false?"Bloqueada":sector==="pending"?"Aguardando setor":"Ativa";
+          const permissionCount=Object.values(u.permissions||{}).filter(Boolean).length;
+          const sectorLabel=adminSectors.find(x=>x.id===sector)?.name||SECTOR_LABELS[sector]||"Pendente";
+          return `<article class="admin-user-row"><div class="admin-user-main"><span class="admin-user-avatar">${escapeHTML(adminUserInitials(name))}</span><div class="admin-user-copy"><strong>${escapeHTML(name)}</strong><small>${escapeHTML(u.email||"")}</small><div class="admin-user-meta"><span class="admin-sector-pill ${escapeHTML(sector)}">${escapeHTML(sectorLabel)}</span><span class="admin-status-pill ${status}">${statusLabel}</span>${!isMain?`<span class="admin-status-pill active">${permissionCount} permissão(ões)</span>`:""}</div></div></div><div class="admin-user-actions">${isMain?'<span class="admin-sector-pill administrador">Conta protegida</span>':`<button class="btn btn-primary" type="button" data-admin-edit="${escapeHTML(u.user_id)}">Configurar acesso</button>`}</div></article>`;
+        }).join("");
+      }
+      function renderAdminSectors(){
+        const target=$("adminSectorsList");if(!target)return;
+        if(!adminSectors.length){target.innerHTML='<div class="admin-users-empty">Nenhum setor cadastrado. Crie o primeiro setor.</div>';return;}
+        target.innerHTML=adminSectors.map(sector=>{
+          const assigned=adminUsers.filter(u=>u.sector===sector.id).length;
+          const permissions=Object.values(sector.default_permissions||{}).filter(Boolean).length;
+          return `<article class="admin-sector-row"><div class="admin-sector-copy"><strong>${escapeHTML(sector.name)}</strong><small>${assigned} usuário(s) · ${permissions} permissão(ões) padrão · ${sector.is_active?'Ativo':'Inativo'}${sector.is_system?' · Setor padrão':' · Personalizado'}</small></div><div class="admin-sector-actions"><button class="btn" type="button" data-admin-sector-edit="${escapeHTML(sector.id)}">Editar</button>${!sector.is_system?`<button class="btn btn-danger" type="button" data-admin-sector-delete="${escapeHTML(sector.id)}">Excluir</button>`:''}</div></article>`;
+        }).join("");
+      }
+      async function loadAdminSectors(){
+        if(!isSuperAdmin||!currentUser||!cloudReady||adminSectorsLoading)return;
+        const owner=currentUser.id,session=taskSessionVersion;adminSectorsLoading=true;
+        try{
+          const {data,error}=await supabaseClient.from("arkon_sectors").select("id,name,default_permissions,is_active,is_system,created_at").order("name");
+          if(error)throw error;if(currentUser?.id!==owner||taskSessionVersion!==session)return;
+          adminSectors=data||[];adminSectors.forEach(sector=>{SECTOR_LABELS[sector.id]=sector.name;SECTOR_PRESETS[sector.id]=sector.default_permissions||{};});
+          renderAdminSectors();
+          const select=$("adminUserSector"),selected=select.value;
+          select.innerHTML='<option value="pending">Pendente / sem setor</option>'+adminSectors.filter(x=>x.is_active).map(x=>`<option value="${escapeHTML(x.id)}">${escapeHTML(x.name)}</option>`).join("");
+          if([...select.options].some(o=>o.value===selected))select.value=selected;
+        }catch(error){console.error("Erro ao carregar setores:",error);$("adminSectorsList").innerHTML='<div class="admin-users-empty">Não foi possível carregar os setores. Verifique a tabela arkon_sectors.</div>';}
+        finally{adminSectorsLoading=false;}
+      }
+      const adminSectorDialog=$("adminSectorDialog");
+      function openAdminSector(sector=null){
+        if(!isSuperAdmin||adminSectorBusy)return;
+        $("adminSectorForm").reset();$("adminSectorFormError").textContent="";
+        $("adminSectorId").value=sector?.id||"";$("adminSectorName").value=sector?.name||"";
+        $("adminSectorActive").checked=sector?.is_active!==false;
+        $("adminSectorDialogTitle").textContent=sector?"Editar setor":"Novo setor";
+        const permissions=sector?.default_permissions||{};
+        document.querySelectorAll("#adminSectorPermissionGrid [data-sector-permission]").forEach(input=>{input.checked=permissions[input.dataset.sectorPermission]===true;});
+        if(!adminSectorDialog.open)adminSectorDialog.showModal();
+      }
+      async function saveAdminSector(event){
+        event.preventDefault();if(adminSectorBusy||!isSuperAdmin||!currentUser||!cloudReady)return;
+        const name=$("adminSectorName").value.trim();
+        const slug=name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,32);
+        const id=$("adminSectorId").value||("custom-"+(slug||String(Date.now()).slice(-10)));
+        const permissions={};document.querySelectorAll("#adminSectorPermissionGrid [data-sector-permission]").forEach(input=>{permissions[input.dataset.sectorPermission]=input.checked;});
+        if(name.length<2){$("adminSectorFormError").textContent="Informe um nome de setor com pelo menos 2 caracteres.";return;}
+        adminSectorBusy=true;$ ("adminSectorSave").disabled=true;$ ("adminSectorCancel").disabled=true;$ ("adminSectorClose").disabled=true;$ ("adminSectorFormError").textContent="Salvando setor...";
+        try{
+          const {error}=await supabaseClient.rpc("arkon_save_sector",{p_id:id,p_name:name,p_permissions:permissions,p_is_active:$("adminSectorActive").checked});
+          if(error)throw error;
+          adminSectorDialog.close();showToast("Setor salvo com sucesso.");await loadAdminSectors();await loadAdminUsers();
+        }catch(error){$("adminSectorFormError").textContent=error.message||"Não foi possível salvar o setor.";}
+        finally{adminSectorBusy=false;$ ("adminSectorSave").disabled=false;$ ("adminSectorCancel").disabled=false;$ ("adminSectorClose").disabled=false;}
+      }
+      async function deleteAdminSector(id){
+        if(!isSuperAdmin||adminSectorBusy)return;
+        const sector=adminSectors.find(x=>x.id===id);if(!sector||sector.is_system)return;
+        if(!confirm(`Excluir o setor "${sector.name}"? Esta operação não exclui contas.`))return;
+        adminSectorBusy=true;
+        try{const {error}=await supabaseClient.rpc("arkon_delete_sector",{p_id:id});if(error)throw error;showToast("Setor excluído.");await loadAdminSectors();}
+        catch(error){adminUsersMessage(error.message||"Não foi possível excluir o setor.",true);}
+        finally{adminSectorBusy=false;}
+      }
+      async function loadAdminUsers(){
+        if(!isSuperAdmin||!currentUser||!cloudReady||adminUsersLoading)return;
+        const owner=currentUser.id,session=taskSessionVersion;adminUsersLoading=true;adminUsersMessage("Carregando contas...");
+        try{
+          await loadAdminSectors();
+          const {data,error}=await supabaseClient.from("arkon_user_access").select("user_id,email,full_name,sector,permissions,is_active,created_at").order("created_at",{ascending:false});
+          if(error)throw error;if(currentUser?.id!==owner||taskSessionVersion!==session)return;
+          adminUsers=data||[];adminUsersMessage("");renderAdminUsers();renderAdminSectors();
+        }catch(error){if(currentUser?.id===owner){console.error("Erro ao carregar usuários:",error);adminUsersMessage("Não foi possível carregar as contas. Verifique a migração supabase-permissoes.sql e as políticas do banco.",true);$("adminUsersList").innerHTML='<div class="admin-users-empty">Lista de contas indisponível.</div>';}}
+        finally{adminUsersLoading=false;}
+      }
+      function adminApplySectorPreset(sector){
+        const preset=adminSectors.find(x=>x.id===sector)?.default_permissions||SECTOR_PRESETS[sector]||{};
+        document.querySelectorAll("#adminPermissionGrid [data-permission]").forEach(input=>{input.checked=preset[input.dataset.permission]===true;});
+      }
+      function openAdminUser(profile){
+        if(!isSuperAdmin||!profile||String(profile.email||"").toLowerCase()===MAIN_ADMIN_EMAIL||adminUserBusy)return;
+        $("adminUserForm").reset();$("adminUserFormError").textContent="";
+        $("adminUserId").value=profile.user_id;
+        $("adminUserDialogTitle").textContent="Configurar acesso";
+        $("adminUserDialogEmail").textContent=(profile.full_name?profile.full_name+" · ":"")+(profile.email||"");
+        const sectorSelect=$("adminUserSector");
+        sectorSelect.innerHTML='<option value="pending">Pendente / sem setor</option>'+adminSectors.filter(x=>x.is_active).map(x=>`<option value="${escapeHTML(x.id)}">${escapeHTML(x.name)}</option>`).join("");
+        sectorSelect.value=adminSectors.some(x=>x.id===profile.sector&&x.is_active)?profile.sector:"pending";
+        $("adminUserActive").checked=profile.is_active!==false;
+        const permissions=profile.permissions||{};
+        document.querySelectorAll("#adminPermissionGrid [data-permission]").forEach(input=>{input.checked=permissions[input.dataset.permission]===true;});
+        if(!adminUserDialog.open)adminUserDialog.showModal();
+      }
+      async function saveAdminUserAccess(event){
+        event.preventDefault();if(adminUserBusy||!isSuperAdmin||!currentUser||!cloudReady)return;
+        const userId=$("adminUserId").value,sector=$("adminUserSector").value,isActive=$("adminUserActive").checked;
+        const permissions={};document.querySelectorAll("#adminPermissionGrid [data-permission]").forEach(input=>{permissions[input.dataset.permission]=input.checked;});
+        if(sector==="pending"){Object.keys(permissions).forEach(key=>permissions[key]=false);}
+        if(!userId)return;
+        adminUserBusy=true;$ ("adminUserSave").disabled=true;$ ("adminUserCancel").disabled=true;$ ("adminUserClose").disabled=true;$ ("adminUserFormError").textContent="Salvando permissões...";
+        try{
+          const {error}=await supabaseClient.rpc("arkon_update_user_access",{p_user_id:userId,p_sector:sector,p_permissions:permissions,p_is_active:isActive});
+          if(error)throw error;
+          adminUserDialog.close();showToast("Setor e permissões atualizados.");await loadAdminUsers();
+        }catch(error){$("adminUserFormError").textContent=error.message||"Não foi possível salvar as permissões.";}
+        finally{adminUserBusy=false;$ ("adminUserSave").disabled=false;$ ("adminUserCancel").disabled=false;$ ("adminUserClose").disabled=false;}
+      }
+      $("adminUsersNavBtn").addEventListener("click",()=>{if(!isSuperAdmin)return;setActivePage("users");if(mobileViewport.matches)closeMobileSidebar();});
+      $("adminUsersRefresh").addEventListener("click",()=>loadAdminUsers());
+      $("adminSectorsRefresh").addEventListener("click",()=>loadAdminSectors());
+      $("adminSectorNew").addEventListener("click",()=>openAdminSector());
+      $("adminSectorsList").addEventListener("click",event=>{const edit=event.target.closest("[data-admin-sector-edit]"),del=event.target.closest("[data-admin-sector-delete]");if(edit){const sector=adminSectors.find(x=>x.id===edit.dataset.adminSectorEdit);if(sector)openAdminSector(sector);}else if(del)deleteAdminSector(del.dataset.adminSectorDelete);});
+      $("adminSectorForm").addEventListener("submit",saveAdminSector);
+      $("adminSectorClose").addEventListener("click",()=>{if(!adminSectorBusy)adminSectorDialog.close();});
+      $("adminSectorCancel").addEventListener("click",()=>{if(!adminSectorBusy)adminSectorDialog.close();});
+      adminSectorDialog.addEventListener("cancel",event=>{if(adminSectorBusy)event.preventDefault();});
+      $("adminUsersSearch").addEventListener("input",renderAdminUsers);
+      $("adminUsersList").addEventListener("click",event=>{const button=event.target.closest("[data-admin-edit]");if(!button)return;const profile=adminUsers.find(u=>u.user_id===button.dataset.adminEdit);if(profile)openAdminUser(profile);});
+      $("adminUserSector").addEventListener("change",event=>adminApplySectorPreset(event.target.value));
+      $("adminUserForm").addEventListener("submit",saveAdminUserAccess);
+      $("adminUserClose").addEventListener("click",()=>{if(!adminUserBusy)adminUserDialog.close();});
+      $("adminUserCancel").addEventListener("click",()=>{if(!adminUserBusy)adminUserDialog.close();});
+      adminUserDialog.addEventListener("cancel",event=>{if(adminUserBusy)event.preventDefault();});
+      $("pendingAccessRefresh").addEventListener("click",()=>{if(currentUser&&!cloudReady)handleSignedIn(currentUser);});
 
       // Preferências independentes da lista de tarefas; protegidas por RLS.
       const emailDialog = $("emailAlertsDialog");
@@ -4531,7 +4997,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       $("emailAlertsClose").addEventListener("click", () => emailDialog.close());
       $("emailAlertsCancel").addEventListener("click", () => emailDialog.close());
       $("emailAlertsBtn").addEventListener("click", async () => {
-        if (!cloudReady || !currentUser) return;
+        if (!cloudReady || !currentUser || !can("tasks_view")) return;
         if (mobileViewport.matches) closeMobileSidebar();
         const user = currentUser, version = ++emailDialogVersion;
         $("emailAlertsAddress").textContent = user.email || "E-mail indisponível";
@@ -4553,7 +5019,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         }
       });
       $("emailAlertsSave").addEventListener("click", async () => {
-        if (!cloudReady || !currentUser) return;
+        if (!cloudReady || !currentUser || !can("tasks_view")) return;
         const user = currentUser, version = emailDialogVersion;
         const enabled = $("emailAlertsEnabled").checked;
         $("emailAlertsSave").disabled = true;
@@ -4587,7 +5053,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       }
       function accountMessage(message,error=false){$("accountMessage").textContent=message;$("accountMessage").classList.toggle("error",error);}
       function setAccountBusy(busy){accountBusy=busy;for(const id of ["accountClose","accountNameInput","accountNameSave","accountDeleteOpen","accountDeleteCancel","accountDeletePassword","accountDeleteConfirm","accountDeleteSubmit"]) $(id).disabled=busy;}
-      function resetAccountDelete(){$("accountDeleteForm").reset();$("accountDeleteForm").hidden=true;$("accountDeleteOpen").hidden=false;}
+      function resetAccountDelete(){$("accountDeleteForm").reset();$("accountDeleteForm").hidden=true;$("accountDeleteOpen").hidden=isSuperAdmin;$("accountDangerSection").hidden=isSuperAdmin;}
       $("accountNavBtn").addEventListener("click",()=>{
         if(!currentUser||!cloudReady||accountBusy)return;
         if(mobileViewport.matches)closeMobileSidebar();
@@ -4632,7 +5098,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
 
       $("logoutBtn").addEventListener("click", async () => {
         if (!supabaseClient) return;
-        if (cloudSaveBusy || mgBusy || ldExcelBusy) { showToast("Aguarde a sincronização antes de sair."); return; }
+        if (cloudSaveBusy || mgBusy || ldExcelBusy || adminUserBusy || adminSectorBusy) { showToast("Aguarde a conclusão das operações antes de sair."); return; }
         if (cloudSaveTimer !== null) {
           clearTimeout(cloudSaveTimer);
           cloudSaveTimer = null;
