@@ -2419,6 +2419,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       let cloudSaveBusy = false;
       let cloudSavePending = false;
       let cloudLoadingUserId = null;
+      let taskSessionVersion = 0;
       let lastCloudUpdatedAt = null;
       let authMode = "login";
       const statuses = {
@@ -2432,15 +2433,8 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         low: { label: "Baixa", className: "priority-low" }
       };
 
-      const initialTasks = [
-        { id: makeId(), title: "RDO Diário", description: "Preencher e acompanhar o Relatório Diário de Obra.", status: "todo", priority: "high", category: "Rotina", dueDate: "", recurrence: "Diariamente", createdAt: Date.now() - 5000 },
-        { id: makeId(), title: "Atualização Cronogramas", description: "Atualizar os cronogramas e registrar as alterações.", status: "todo", priority: "medium", category: "Planejamento", dueDate: "", recurrence: "Terças-feiras", createdAt: Date.now() - 4000 },
-        { id: makeId(), title: "Programação Semanal WAY", description: "Preparar e revisar a programação semanal.", status: "todo", priority: "high", category: "Planejamento", dueDate: "", recurrence: "Quartas-feiras", createdAt: Date.now() - 3000 },
-        { id: makeId(), title: "Conferências de contratos", description: "Conferir informações e documentos dos contratos.", status: "todo", priority: "medium", category: "Contratos", dueDate: "", recurrence: "Segundas-feiras", createdAt: Date.now() - 2000 },
-        { id: makeId(), title: "Envios de Documentos", description: "Organizar e realizar os envios de documentos.", status: "todo", priority: "medium", category: "Documentação", dueDate: "", recurrence: "Diariamente", createdAt: Date.now() - 1000 }
-      ];
-
-      let tasks = loadTasks();
+      // Contas novas iniciam sem tarefas; o banco é a fonte de dados.
+      let tasks = [];
       let activeFilter = "all";
       let toastTimer;
       let activePage = "tasks";
@@ -2511,19 +2505,6 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
 
       function makeId() {
         return (Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
-      }
-
-      function loadTasks() {
-        try {
-          const saved = localStorage.getItem(STORAGE_KEY);
-          if (saved) {
-            const parsed = JSON.parse(saved);
-            if (Array.isArray(parsed)) return parsed;
-          }
-        } catch (error) {
-          console.warn("Não foi possível ler as tarefas salvas.", error);
-        }
-        return initialTasks;
       }
 
       // Converte datas no formato YYYY-MM-DD para datas locais, sem problemas de fuso horário.
@@ -2661,7 +2642,9 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       }
 
       function persist() {
+        if (!cloudReady || !currentUser) return;
         try {
+          localStorage.setItem(STORAGE_OWNER_KEY, currentUser.id);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
         } catch (error) {
           showToast("Não foi possível salvar o cache local do navegador.");
@@ -2694,19 +2677,22 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
 
         cloudSaveBusy = true;
         cloudSavePending = false;
+        const owner = currentUser.id;
+        const version = taskSessionVersion;
         const snapshot = JSON.parse(JSON.stringify(tasks));
         const updatedAt = new Date().toISOString();
 
         const { data, error } = await supabaseClient
           .from("taskflow_data")
           .upsert({
-            user_id: currentUser.id,
+            user_id: owner,
             tasks: snapshot,
             updated_at: updatedAt
           }, { onConflict: "user_id" })
           .select("updated_at")
           .single();
 
+        if (version !== taskSessionVersion || currentUser?.id !== owner) return;
         cloudSaveBusy = false;
 
         if (error) {
@@ -2733,7 +2719,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         const isSignup = mode === "signup";
         $("authTitle").textContent = isSignup ? "Crie sua conta" : "Acesse sua conta";
         $("authDescription").textContent = isSignup
-          ? "Cadastre seu acesso para manter suas tarefas salvas e sincronizadas."
+          ? "Crie sua conta e organize suas próprias tarefas, começando do zero."
           : "Acesse seu espaço de trabalho e continue de onde parou.";
         $("authSubmit").textContent = isSignup ? "Criar conta" : "Entrar";
         $("authSwitch").innerHTML = isSignup
@@ -2743,89 +2729,96 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         setAuthMessage("");
       }
 
+      function resetTaskSession() {
+        taskSessionVersion++;
+        clearTimeout(cloudSaveTimer);
+        cloudSaveTimer = null;
+        cloudSaveBusy = false;
+        cloudSavePending = false;
+        cloudLoadingUserId = null;
+        lastCloudUpdatedAt = null;
+        cloudReady = false;
+        tasks = [];
+      }
+
       async function handleSignedIn(user) {
         if (!user) return;
-        if (currentUser && currentUser.id === user.id && cloudReady) return;
+        if (currentUser?.id === user.id && cloudReady) return;
         if (cloudLoadingUserId === user.id) return;
+        resetTaskSession();
+        const version = taskSessionVersion;
         cloudLoadingUserId = user.id;
-
         currentUser = user;
-        cloudReady = false;
+        const stillCurrent = () => version === taskSessionVersion && currentUser?.id === user.id;
+        $("authGate").classList.remove("hidden");
+        appShell.inert = true;
         setCloudState("syncing", "Carregando nuvem...");
 
-        const { data, error } = await supabaseClient
-          .from("taskflow_data")
-          .select("tasks, updated_at")
-          .eq("user_id", user.id)
-          .maybeSingle();
+        try {
+          const readOwnTasks = () => supabaseClient.from("taskflow_data")
+            .select("tasks, updated_at").eq("user_id", user.id).maybeSingle();
+          let { data, error } = await readOwnTasks();
+          if (!stillCurrent()) return;
+          if (error) throw error;
 
-        if (error) {
-          console.error("Erro ao carregar tarefas:", error);
-          currentUser = null;
-          cloudLoadingUserId = null;
-          setCloudState("error", "Erro no banco de dados");
-          $("authGate").classList.remove("hidden");
-          document.querySelector(".app").inert = true;
-          setAuthMessage("Não foi possível acessar o banco de dados. Confira se executou o SQL de configuração no Supabase.", true);
-          return;
-        }
+          if (!data) {
+            // Primeiro acesso: cria somente um registro vazio, sem importar o cache
+            // do navegador nem sobrescrever uma conta iniciada em outro dispositivo.
+            const result = await supabaseClient.from("taskflow_data")
+              .insert({ user_id: user.id, tasks: [], updated_at: new Date().toISOString() })
+              .select("tasks, updated_at").single();
+            if (!stillCurrent()) return;
+            if (result.error?.code === "23505") {
+              ({ data, error } = await readOwnTasks());
+              if (!stillCurrent()) return;
+              if (error) throw error;
+            } else {
+              if (result.error) throw result.error;
+              data = result.data;
+            }
+          }
 
-        const localOwner = localStorage.getItem(STORAGE_OWNER_KEY);
-
-        if (data && Array.isArray(data.tasks)) {
+          if (!data || !Array.isArray(data.tasks)) throw new Error("Dados de tarefas inválidos.");
           tasks = data.tasks;
           lastCloudUpdatedAt = data.updated_at || null;
-        } else {
-          // Migra os dados locais na primeira entrada. Não mistura dados de contas diferentes.
-          if (localOwner && localOwner !== user.id) {
-            tasks = initialTasks.map(task => ({ ...task, id: makeId(), createdAt: Date.now() }));
-          }
-          const initialUpdatedAt = new Date().toISOString();
-          const { data: initialData, error: saveError } = await supabaseClient
-            .from("taskflow_data")
-            .upsert({
-              user_id: user.id,
-              tasks,
-              updated_at: initialUpdatedAt
-            }, { onConflict: "user_id" })
-            .select("updated_at")
-            .single();
-
-          if (saveError) {
-            console.error("Erro ao iniciar os dados na nuvem:", saveError);
-            currentUser = null;
-            cloudLoadingUserId = null;
-            setCloudState("error", "Falha ao preparar a nuvem");
-            $("authGate").classList.remove("hidden");
-          document.querySelector(".app").inert = true;
-            setAuthMessage("A conta entrou, mas não foi possível gravar os dados. Verifique as permissões e as políticas RLS no Supabase.", true);
-            return;
-          }
-          lastCloudUpdatedAt = initialData?.updated_at || initialUpdatedAt;
+          try {
+            localStorage.setItem(STORAGE_OWNER_KEY, user.id);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+          } catch (_) { /* O cache é opcional. */ }
+          cloudReady = true;
+          cloudLoadingUserId = null;
+          await loadLdData();
+          if (!stillCurrent()) return;
+          $("authGate").classList.add("hidden");
+          appShell.inert = false;
+          setCloudState("saved", "Salvo na nuvem");
+          normalizeRecurringTasks();
+          if (generateDueRecurringOccurrences()) persist();
+          render();
+        } catch (error) {
+          if (!stillCurrent()) return;
+          console.error("Erro ao carregar ou iniciar tarefas:", error);
+          resetTaskSession();
+          currentUser = null;
+          setCloudState("error", "Erro no banco de dados");
+          $("authGate").classList.remove("hidden");
+          appShell.inert = true;
+          setAuthMessage("Não foi possível preparar suas tarefas na nuvem. Confira as permissões e as políticas RLS no Supabase.", true);
         }
-
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
-        localStorage.setItem(STORAGE_OWNER_KEY, user.id);
-        cloudReady = true;
-        cloudLoadingUserId = null;
-        await loadLdData();
-        $("authGate").classList.add("hidden");
-        document.querySelector(".app").inert = false;
-        setCloudState("saved", "Salvo na nuvem");
-        normalizeRecurringTasks();
-        if (generateDueRecurringOccurrences()) persist();
-        render();
       }
 
       async function checkCloudUpdates() {
         if (!cloudReady || !currentUser || cloudSaveBusy || cloudSaveTimer !== null) return;
+        const owner = currentUser.id;
+        const version = taskSessionVersion;
 
         const { data, error } = await supabaseClient
           .from("taskflow_data")
           .select("tasks, updated_at")
-          .eq("user_id", currentUser.id)
+          .eq("user_id", owner)
           .maybeSingle();
 
+        if (version !== taskSessionVersion || currentUser?.id !== owner || !cloudReady || cloudSaveBusy || cloudSaveTimer !== null) return;
         if (error || !data || !data.updated_at) return;
 
         const remoteTime = Date.parse(data.updated_at);
@@ -2862,8 +2855,12 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
             if (event === "SIGNED_OUT") {
               if ($("emailAlertsDialog").open) $("emailAlertsDialog").close();
               if ($("ldExcelDialog").open) $("ldExcelDialog").close();
+              resetTaskSession();
               currentUser = null;
-              cloudReady = false;
+              closeModal();
+              form.reset();
+              $("searchInput").value = "";
+              setFilter("all");
               ldLists = [];
               ldDocuments = [];
               activeLdId = null;
@@ -3638,7 +3635,9 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
 
         if (!list.length) {
           const hasSearch = $("searchInput").value.trim();
-          taskList.innerHTML = `<div class="empty"><div class="empty-icon">${iconSvg(hasSearch ? "search" : "check", 22)}</div><strong>${hasSearch ? "Nenhuma tarefa encontrada" : "Tudo limpo por aqui"}</strong><span>${hasSearch ? "Tente outro termo de busca." : "Adicione uma tarefa ou selecione outro filtro."}</span></div>`;
+          const firstTask = !tasks.length && !hasSearch && activeFilter === "all";
+          taskList.innerHTML = `<div class="empty"><div class="empty-icon">${iconSvg(hasSearch ? "search" : "check", 22)}</div><strong>${firstTask ? "Nenhuma tarefa cadastrada" : hasSearch ? "Nenhuma tarefa encontrada" : "Tudo limpo por aqui"}</strong><span>${firstTask ? "Seu espaço está pronto. Crie sua primeira tarefa e organize sua rotina." : hasSearch ? "Tente outro termo de busca." : "Adicione uma tarefa ou selecione outro filtro."}</span>${firstTask ? '<div style="margin-top:16px"><button type="button" class="btn btn-primary" id="firstTaskBtn">+ Criar primeira tarefa</button></div>' : ""}</div>`;
+          $("firstTaskBtn")?.addEventListener("click", () => { if (cloudReady && currentUser) openModal(); });
           return;
         }
 
@@ -4010,15 +4009,24 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
 
       $("logoutBtn").addEventListener("click", async () => {
         if (!supabaseClient) return;
+        if (cloudSaveBusy) { showToast("Aguarde a sincronização antes de sair."); return; }
+        if (cloudSaveTimer !== null) {
+          clearTimeout(cloudSaveTimer);
+          cloudSaveTimer = null;
+          await flushCloudSave();
+          if (cloudSaveBusy || $("cloudState").classList.contains("error")) { showToast("Confira a sincronização antes de sair."); return; }
+        }
         const { error } = await supabaseClient.auth.signOut();
         if (error) showToast("Não foi possível sair da conta.");
       });
 
       $("importInput").addEventListener("change", async event => {
         const file = event.target.files?.[0];
-        if (!file) return;
+        if (!file || !cloudReady || !currentUser) return;
+        const version = taskSessionVersion;
         try {
           const imported = JSON.parse(await file.text());
+          if (version !== taskSessionVersion || !cloudReady || !currentUser) return;
           if (!Array.isArray(imported) || imported.some(item => !item || typeof item.title !== "string")) {
             throw new Error("Formato de backup inválido.");
           }
@@ -4044,14 +4052,12 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       $("todayLabel").textContent = now.toLocaleDateString("pt-BR", { weekday: "long" }).toLocaleUpperCase("pt-BR");
       $("todayDate").textContent = now.toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" });
 
-      normalizeRecurringTasks();
-      generateDueRecurringOccurrences();
-      persist();
+      // Não carrega, gera ou grava tarefas antes de autenticar.
       render();
 
       // Verifica a agenda periodicamente para gerar tarefas quando virar o dia.
       setInterval(() => {
-        if (generateDueRecurringOccurrences()) {
+        if (cloudReady && currentUser && generateDueRecurringOccurrences()) {
           persist();
           render();
           showToast("Novas tarefas recorrentes foram adicionadas.");
