@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#151f38">
   <meta name="description" content="Organize tarefas, acompanhe prazos e programe atividades recorrentes com o Arkon Tarefas.">
-  <title>Arkon Tarefas — Gestão de tarefas</title>
+  <title>Arkon Tarefas — Gestão de tarefas na nuvem</title>
   <style>
     :root {
       --bg: #f4f6fa;
@@ -1842,6 +1842,88 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
 @media(max-width:760px){.email-alert-dialog{padding:20px;}.email-alert-dialog h2{font-size:19px;}}
 @media(prefers-reduced-motion:reduce){.email-alert-dialog[open]{animation:none;}}
 
+
+/* ARKON LD — cadastro documental sem upload de arquivos */
+.ld-page { display:none; animation:ldEnter .28s ease both; }
+.app.ld-mode .ld-page { display:block; }
+.app.ld-mode .summary-grid,.app.ld-mode .dashboard-grid { display:none !important; }
+.app.ld-mode #pageMainTitle { color:var(--text); }
+.app.ld-mode #addBtn,.app.ld-mode #exportBtn,.app.ld-mode .import-label { display:none !important; }
+@keyframes ldEnter { from {opacity:0;transform:translateY(8px)} to {opacity:1;transform:none} }
+.ld-heading { display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin:8px 0 22px; }
+.ld-heading h2 { margin:0;font-size:25px;letter-spacing:-.8px;color:#1c2940; }
+.ld-heading p { margin:7px 0 0;color:#6b7890;font-size:13px;line-height:1.55; }
+.ld-heading-actions { display:flex;gap:9px;flex-wrap:wrap; }
+.ld-heading-actions .btn { white-space:nowrap; }
+.ld-stats { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px; }
+.ld-stat { background:#fff;border:1px solid #e7ecf3;border-radius:15px;padding:16px 17px;box-shadow:0 5px 18px #26365308; }
+.ld-stat small { display:block;color:#738097;font-size:11px;font-weight:750;letter-spacing:.45px;text-transform:uppercase; }
+.ld-stat strong { display:block;margin-top:8px;font-size:27px;letter-spacing:-.8px;color:#1b2940; }
+.ld-stat span { display:block;margin-top:3px;color:#8490a3;font-size:11px; }
+.ld-toolbar { display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid #e9edf3; }
+.ld-toolbar .field-inline { display:flex;align-items:center;gap:8px;min-width:220px; }
+.ld-toolbar label { color:#69778e;font-size:11px;font-weight:750;white-space:nowrap; }
+.ld-toolbar select,.ld-toolbar input { height:39px;border:1px solid #e0e6ef;border-radius:9px;background:#fff;color:#33415a;padding:0 11px;font:inherit;font-size:12px;min-width:0; }
+.ld-toolbar .ld-search { flex:1;min-width:180px; }
+.ld-toolbar .ld-search input { width:100%; }
+.ld-list-meta { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px 0;flex-wrap:wrap; }
+.ld-current-label { display:flex;align-items:center;gap:8px;color:#263650;font-size:13px;font-weight:800; }
+.ld-current-label small { color:#7b879b;font-size:11px;font-weight:600; }
+.ld-table-wrap { width:100%;overflow:auto;padding:14px 18px 18px; }
+.ld-table { width:100%;min-width:1780px;border-collapse:separate;border-spacing:0;font-size:11px; }
+.ld-table th { position:sticky;top:0;z-index:1;background:#f4f6fa;color:#526078;text-align:left;font-size:10px;font-weight:800;letter-spacing:.25px;padding:11px 9px;border-top:1px solid #e6ebf2;border-bottom:1px solid #e6ebf2;white-space:nowrap; }
+.ld-table th:first-child { border-radius:9px 0 0 9px; }
+.ld-table th:last-child { border-radius:0 9px 9px 0; }
+.ld-table td { padding:12px 9px;border-bottom:1px solid #edf0f5;color:#344158;vertical-align:middle;max-width:240px; }
+.ld-table tbody tr { transition:background .16s ease; }
+.ld-table tbody tr:hover { background:#f8faff; }
+.ld-table td.doc-number { font-weight:750;color:#243b67;white-space:nowrap; }
+.ld-table td.doc-title { min-width:220px;max-width:300px;white-space:normal;line-height:1.4;font-weight:650; }
+.ld-table .ld-actions { display:flex;gap:5px; }
+.ld-badge { display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:999px;font-size:10px;font-weight:800;white-space:nowrap; }
+.ld-badge.an { background:#fff4df;color:#98600b; }
+.ld-badge.ap { background:#e8f7ef;color:#16734d; }
+.ld-badge.ca { background:#fff0f0;color:#b33d46; }
+.ld-badge.de { background:#edf2ff;color:#465bc0; }
+.ld-progress { display:flex;align-items:center;gap:7px;min-width:84px; }
+.ld-progress i { display:block;width:48px;height:6px;border-radius:8px;background:#e8edf4;overflow:hidden; }
+.ld-progress i b { display:block;height:100%;background:linear-gradient(90deg,#5868df,#4aa88a);border-radius:8px; }
+.ld-empty { padding:50px 20px;text-align:center;color:#7a879b; }
+.ld-empty-icon { width:54px;height:54px;border-radius:16px;margin:0 auto 13px;display:grid;place-items:center;background:#eef2ff;color:#5a68d8; }
+.ld-empty strong { display:block;color:#26354d;font-size:15px;margin-bottom:6px; }
+.ld-empty p { margin:0 auto 15px;max-width:440px;font-size:12px;line-height:1.6; }
+.ld-note { margin:0 20px 18px;padding:11px 13px;border-radius:10px;background:#f6f8fc;color:#6e7c91;font-size:11px;line-height:1.5; }
+.ld-dialog { border:1px solid #dfe7f1;border-radius:18px;padding:0;width:min(900px,calc(100% - 28px));max-height:92dvh;overflow:auto;color:#172235;background:#fff;box-shadow:0 24px 75px #11182735; }
+.ld-dialog::backdrop { background:#0e172b78;backdrop-filter:blur(4px); }
+.ld-dialog[open] { animation:alertIn .22s ease both; }
+.ld-dialog-head { display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 24px;border-bottom:1px solid #e8edf4;position:sticky;top:0;background:#fff;z-index:2; }
+.ld-dialog-head h2 { margin:0;font-size:19px;letter-spacing:-.4px; }
+.ld-dialog-head p { margin:5px 0 0;color:#758198;font-size:12px; }
+.ld-dialog-body { padding:20px 24px; }
+.ld-form-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px; }
+.ld-form-grid.two { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.ld-form-grid .field { min-width:0; }
+.ld-form-grid .field.full { grid-column:1/-1; }
+.ld-form-grid .field label { display:block;margin-bottom:6px;color:#58677e;font-size:11px;font-weight:750; }
+.ld-form-grid .field input,.ld-form-grid .field select,.ld-form-grid .field textarea { width:100%;min-height:40px;border:1px solid #dfe6ef;border-radius:9px;padding:9px 11px;color:#25344c;background:#fff;font:inherit;font-size:12px; }
+.ld-form-grid .field textarea { min-height:150px;resize:vertical;line-height:1.5; }
+.ld-form-grid .field input:focus,.ld-form-grid .field select:focus,.ld-form-grid .field textarea:focus { outline:2px solid #6976e8;outline-offset:1px;border-color:transparent; }
+.ld-dialog-actions { display:flex;justify-content:flex-end;gap:9px;padding:15px 24px 20px;border-top:1px solid #edf0f5;position:sticky;bottom:0;background:#fff; }
+.ld-section-label { margin:18px 0 11px;padding-bottom:8px;border-bottom:1px solid #edf0f5;color:#455675;font-size:11px;font-weight:850;letter-spacing:.6px;text-transform:uppercase; }
+.ld-help { margin:0 0 13px;color:#77849a;font-size:11px;line-height:1.5; }
+.ld-status-message { padding:10px 13px;margin:0 20px 16px;border-radius:9px;background:#fff6e6;color:#885b14;font-size:12px; }
+.ld-status-message.error { background:#fff0f0;color:#ae3540; }
+.ld-mobile-cards { display:none; }
+@media(max-width:1100px){.ld-stats{grid-template-columns:repeat(2,minmax(0,1fr));}.ld-heading h2{font-size:22px;}}
+@media(max-width:760px){
+  .ld-heading{display:block;margin:5px 0 17px}.ld-heading-actions{margin-top:14px}.ld-heading-actions .btn{flex:1;justify-content:center}
+  .ld-stats{gap:8px}.ld-stat{padding:13px}.ld-stat strong{font-size:23px}.ld-stat small{font-size:9px}
+  .ld-toolbar{padding:13px;gap:8px}.ld-toolbar .field-inline{width:100%;min-width:0}.ld-toolbar .field-inline select{flex:1;width:100%}.ld-toolbar .ld-search{width:100%;min-width:0;flex:auto}.ld-toolbar .ld-search input{width:100%}
+  .ld-list-meta{padding:13px 14px 0}.ld-table-wrap{padding:12px 12px 16px}.ld-table{min-width:1600px}
+  .ld-dialog{width:calc(100% - 18px);max-height:94dvh;border-radius:15px}.ld-dialog-head{padding:16px}.ld-dialog-body{padding:15px}.ld-dialog-actions{padding:13px 15px 16px}.ld-form-grid,.ld-form-grid.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ld-form-grid .field.full{grid-column:1/-1}
+}
+@media(max-width:430px){.ld-form-grid,.ld-form-grid.two{grid-template-columns:1fr}.ld-form-grid .field.full{grid-column:auto}.ld-heading-actions{display:grid;grid-template-columns:1fr 1fr}.ld-heading-actions #ldAddDocBtn{grid-column:1/-1}}
+
 </style>
 </head>
 <body>
@@ -1901,6 +1983,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
           <button class="nav-btn" data-nav="todo"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="nav-text">A fazer</span></button>
           <button class="nav-btn" data-nav="progress"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"/><path d="M12 7v5l4 2"/><path d="M3 8h.01M6 4.5h.01"/></svg></span><span class="nav-text">Em andamento</span></button>
           <button class="nav-btn" data-nav="done"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><span class="nav-text">Concluídas</span></button>
+          <button class="nav-btn" id="ldNavBtn" type="button" title="Lista de Documentos" aria-label="Lista de Documentos"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5a1.5 1.5 0 0 1 1-1.5Z"/><path d="M14 3.5V8h4M9 12h6M9 15.5h6M9 19h4"/></svg></span><span class="nav-text">Lista de Documentos</span></button>
           <button class="nav-btn" id="emailAlertsBtn" type="button" title="Alertas por e-mail" aria-label="Alertas por e-mail"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg></span><span class="nav-text">Alertas por e-mail</span></button>
         </div>
       </nav>
@@ -1920,8 +2003,8 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
           </button>
           <div class="page-heading">
             <div class="eyebrow">ARKON WORKSPACE</div>
-            <h1>Painel de tarefas</h1>
-            <p class="subtitle">Acompanhe atividades, prazos e rotinas em um só lugar.</p>
+            <h1 id="pageMainTitle">Painel de tarefas</h1>
+            <p class="subtitle" id="pageMainSubtitle">Acompanhe atividades, prazos e rotinas em um só lugar.</p>
           </div>
         </div>
         <div class="top-actions">
@@ -2065,8 +2148,118 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
           </section>
         </aside>
       </div>
+
+      <section class="ld-page" id="ldPage" aria-labelledby="ldPageTitle">
+        <div class="ld-heading">
+          <div>
+            <div class="eyebrow">ARKON WORKSPACE / CONTROLE DOCUMENTAL</div>
+            <h2 id="ldPageTitle">Lista de Documentos</h2>
+            <p>Cadastre e acompanhe os dados da LD. Não é necessário anexar ou armazenar os arquivos dos documentos.</p>
+          </div>
+          <div class="ld-heading-actions">
+            <button class="btn" id="ldPasteBtn" type="button"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8M9 3h6v3H9zM6 5H4v16h16V5h-2M8 10h8M8 14h8M8 18h5"/></svg> Colar dados</button>
+            <button class="btn" id="ldNewListBtn" type="button"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Nova LD</button>
+            <button class="btn btn-primary" id="ldAddDocBtn" type="button"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Adicionar documento</button>
+          </div>
+        </div>
+
+        <div class="ld-stats" aria-label="Indicadores da Lista de Documentos">
+          <div class="ld-stat"><small>Documentos cadastrados</small><strong id="ldCountTotal">0</strong><span>Registros nesta LD</span></div>
+          <div class="ld-stat"><small>Aprovados</small><strong id="ldCountApproved">0</strong><span>Status AP</span></div>
+          <div class="ld-stat"><small>Em análise</small><strong id="ldCountAnalysis">0</strong><span>Status AN</span></div>
+          <div class="ld-stat"><small>Avanço médio</small><strong id="ldAverageProgress">0%</strong><span>Percentual informado</span></div>
+        </div>
+
+        <section class="content-card ld-card">
+          <div class="section-head">
+            <div><div class="section-title">Registros da LD</div><div class="section-hint">Consulte, cadastre e atualize os metadados dos documentos.</div></div>
+            <button class="btn btn-small" id="ldEditListBtn" type="button" disabled>Editar dados da LD</button>
+          </div>
+          <div class="ld-toolbar">
+            <div class="field-inline"><label for="ldListSelect">Lista</label><select id="ldListSelect"><option value="">Nenhuma LD cadastrada</option></select></div>
+            <div class="ld-search"><input id="ldSearch" type="search" placeholder="Buscar nº do documento, título, disciplina, obra..."></div>
+            <div class="field-inline"><label for="ldStatusFilter">Status</label><select id="ldStatusFilter"><option value="all">Todos</option><option value="AN">Em análise</option><option value="AP">Aprovado</option><option value="CA">Cancelado</option><option value="DE">Em desenvolvimento</option></select></div>
+          </div>
+          <div class="ld-list-meta"><div class="ld-current-label" id="ldCurrentLabel">Nenhuma LD selecionada</div><span class="section-hint" id="ldResultCount">0 documentos</span></div>
+          <div id="ldStatusMessage" class="ld-status-message" hidden></div>
+          <div class="ld-table-wrap" id="ldTableWrap">
+            <table class="ld-table">
+              <thead><tr>
+                <th>ITEM</th><th>TIPO</th><th>PROJ.</th><th>TH</th><th>DISCIPLINA</th><th>CLASSIFICAÇÃO</th><th>OBRA</th><th>Nº DOCUMENTO</th><th>TÍTULO DO DOCUMENTO</th><th>DATA BASE</th><th>DATA EMISSÃO</th><th>REV. INICIAL</th><th>DATA REV. ATUAL</th><th>VERSÃO</th><th>FORMA</th><th>Nº PÁGINAS</th><th>STATUS</th><th>AVANÇO</th><th>AÇÕES</th>
+              </tr></thead>
+              <tbody id="ldTableBody"></tbody>
+            </table>
+          </div>
+          <div class="ld-note">O Arkon Tarefas armazenará somente os dados cadastrais da Lista de Documentos. Nenhum PDF, DWG, DOCX ou outro arquivo será enviado ou guardado neste módulo.</div>
+        </section>
+      </section>
     </main>
   </div>
+
+<dialog id="ldListDialog" class="ld-dialog" aria-labelledby="ldListDialogTitle">
+  <div class="ld-dialog-head"><div><h2 id="ldListDialogTitle">Nova Lista de Documentos</h2><p>Identificação e controle da revisão da LD.</p></div><button class="close-btn" id="ldListClose" type="button" aria-label="Fechar">×</button></div>
+  <form id="ldListForm">
+    <div class="ld-dialog-body">
+      <input type="hidden" id="ldListId">
+      <div class="ld-form-grid two">
+        <div class="field"><label for="ldCode">Código / identificação da LD *</label><input id="ldCode" maxlength="120" required placeholder="Ex.: WAY262_ENG_008_2026_PCT1"></div>
+        <div class="field"><label for="ldRevision">Revisão da LD</label><input id="ldRevision" maxlength="20" placeholder="Ex.: 19"></div>
+        <div class="field"><label for="ldPageNumber">Página atual</label><input id="ldPageNumber" type="number" min="1" step="1" value="1"></div>
+        <div class="field"><label for="ldTotalPages">Total de páginas</label><input id="ldTotalPages" type="number" min="1" step="1" value="1"></div>
+        <div class="field full"><label for="ldNotes">Observações</label><input id="ldNotes" maxlength="500" placeholder="Informações adicionais sobre esta lista (opcional)"></div>
+      </div>
+    </div>
+    <div class="ld-dialog-actions"><button class="btn" id="ldListCancel" type="button">Cancelar</button><button class="btn btn-primary" type="submit" id="ldListSave">Salvar LD</button></div>
+  </form>
+</dialog>
+
+<dialog id="ldDocDialog" class="ld-dialog" aria-labelledby="ldDocDialogTitle">
+  <div class="ld-dialog-head"><div><h2 id="ldDocDialogTitle">Adicionar documento</h2><p>Cadastre somente os metadados. Não anexe o arquivo.</p></div><button class="close-btn" id="ldDocClose" type="button" aria-label="Fechar">×</button></div>
+  <form id="ldDocForm">
+    <div class="ld-dialog-body">
+      <input type="hidden" id="ldDocId">
+      <div class="ld-section-label">Identificação do documento</div>
+      <div class="ld-form-grid">
+        <div class="field"><label for="ldItem">Item</label><input id="ldItem" type="number" min="1" step="1" placeholder="1"></div>
+        <div class="field"><label for="ldType">Tipo</label><input id="ldType" maxlength="30" placeholder="ANT"></div>
+        <div class="field"><label for="ldProjectCode">Projeto</label><input id="ldProjectCode" maxlength="80" placeholder="WAY262-IPCT"></div>
+        <div class="field"><label for="ldTH">TH</label><input id="ldTH" maxlength="40" placeholder="TH56"></div>
+        <div class="field"><label for="ldDiscipline">Disciplina</label><input id="ldDiscipline" maxlength="80" placeholder="GEOMÉTRICO"></div>
+        <div class="field"><label for="ldClassification">Classificação</label><input id="ldClassification" maxlength="80" placeholder="DESENHO"></div>
+        <div class="field"><label for="ldWork">Obra</label><input id="ldWork" maxlength="100" placeholder="FAIXA ADICIONAL"></div>
+        <div class="field"><label for="ldDocumentNumber">Nº do documento *</label><input id="ldDocumentNumber" maxlength="160" required placeholder="Ex.: ZEB-262MG-347-364-FAD-ANT-DE-F1-001"></div>
+        <div class="field full"><label for="ldDocumentTitle">Título do documento *</label><input id="ldDocumentTitle" maxlength="240" required placeholder="Descrição / título do documento"></div>
+      </div>
+      <div class="ld-section-label">Emissão inicial</div>
+      <div class="ld-form-grid">
+        <div class="field"><label for="ldBaseDate">Data base</label><input id="ldBaseDate" type="date"></div>
+        <div class="field"><label for="ldInitialDate">Data de emissão inicial</label><input id="ldInitialDate" type="date"></div>
+        <div class="field"><label for="ldInitialRevision">Revisão inicial</label><input id="ldInitialRevision" maxlength="30" placeholder="RA"></div>
+      </div>
+      <div class="ld-section-label">Revisão atual e acompanhamento</div>
+      <div class="ld-form-grid">
+        <div class="field"><label for="ldCurrentDate">Data da revisão atual</label><input id="ldCurrentDate" type="date"></div>
+        <div class="field"><label for="ldVersion">Versão</label><input id="ldVersion" maxlength="30" placeholder="R00"></div>
+        <div class="field"><label for="ldForma">Forma</label><input id="ldForma" maxlength="30" placeholder="A1"></div>
+        <div class="field"><label for="ldPageCount">Nº de páginas do documento</label><input id="ldPageCount" type="number" min="0" step="1" placeholder="1"></div>
+        <div class="field"><label for="ldDocStatus">Status</label><select id="ldDocStatus"><option value="DE">DE — Em desenvolvimento</option><option value="AN">AN — Em análise</option><option value="AP">AP — Aprovado</option><option value="CA">CA — Cancelado</option></select></div>
+        <div class="field"><label for="ldProgress">Avanço (%)</label><input id="ldProgress" type="number" min="0" max="100" step="1" value="0" placeholder="0 a 100"></div>
+      </div>
+    </div>
+    <div class="ld-dialog-actions"><button class="btn" id="ldDocCancel" type="button">Cancelar</button><button class="btn btn-primary" type="submit" id="ldDocSave">Salvar informações</button></div>
+  </form>
+</dialog>
+
+<dialog id="ldPasteDialog" class="ld-dialog" aria-labelledby="ldPasteTitle">
+  <div class="ld-dialog-head"><div><h2 id="ldPasteTitle">Colar dados da planilha</h2><p>Copie as linhas do Excel e cole aqui. Nenhum arquivo será enviado.</p></div><button class="close-btn" id="ldPasteClose" type="button" aria-label="Fechar">×</button></div>
+  <form id="ldPasteForm">
+    <div class="ld-dialog-body">
+      <p class="ld-help">Ordem das colunas: ITEM, TIPO, PROJ., TH, DISCIPLINA, CLASSIFICAÇÃO, OBRA, Nº DOCUMENTO, TÍTULO DOCUMENTO, DATA BASE, DATA EMISSÃO, REV. INICIAL, DATA REV. ATUAL, VERSÃO, FORMA, Nº PÁGINAS, STATUS, AVANÇO. Cole uma ou várias linhas copiadas do Excel.</p>
+      <div class="field"><label for="ldPasteText">Linhas copiadas da planilha</label><textarea id="ldPasteText" required placeholder="1&#9;ANT&#9;WAY262-IPCT&#9;TH56&#9;GEOMÉTRICO&#9;DESENHO&#9;FAIXA ADICIONAL&#9;Nº DO DOCUMENTO&#9;TÍTULO DO DOCUMENTO..." style="width:100%;min-height:210px;border:1px solid #dfe6ef;border-radius:10px;padding:12px;font:12px/1.5 ui-monospace,monospace"></textarea></div>
+    </div>
+    <div class="ld-dialog-actions"><button class="btn" id="ldPasteCancel" type="button">Cancelar</button><button class="btn btn-primary" type="submit">Importar informações coladas</button></div>
+  </form>
+</dialog>
 
 <dialog id="emailAlertsDialog" class="email-alert-dialog" aria-labelledby="emailAlertsTitle">
   <div class="email-alert-head"><h2 id="emailAlertsTitle">Alertas por e-mail</h2><button type="button" class="close-btn" id="emailAlertsClose" aria-label="Fechar">×</button></div>
@@ -2185,6 +2378,12 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
       let tasks = loadTasks();
       let activeFilter = "all";
       let toastTimer;
+      let activePage = "tasks";
+      let ldLists = [];
+      let ldDocuments = [];
+      let activeLdId = null;
+      let ldReady = false;
+      let ldLoadError = "";
 
       const $ = (id) => document.getElementById(id);
       const taskList = $("taskList");
@@ -2544,6 +2743,7 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
         localStorage.setItem(STORAGE_OWNER_KEY, user.id);
         cloudReady = true;
         cloudLoadingUserId = null;
+        await loadLdData();
         $("authGate").classList.add("hidden");
         document.querySelector(".app").inert = false;
         setCloudState("saved", "Salvo na nuvem");
@@ -2598,6 +2798,12 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
               if ($("emailAlertsDialog").open) $("emailAlertsDialog").close();
               currentUser = null;
               cloudReady = false;
+              ldLists = [];
+              ldDocuments = [];
+              activeLdId = null;
+              ldReady = false;
+              ldLoadError = "";
+              setActivePage("tasks");
               setCloudState("", "Desconectado");
               $("authGate").classList.remove("hidden");
           document.querySelector(".app").inert = true;
@@ -2752,6 +2958,321 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
           $(`priority${key}Count`).textContent = value;
           $(`priority${key}Bar`).style.width = `${value / maxPriority * 100}%`;
         });
+      }
+
+      const ldStatusLabels = {
+        AN: "Em análise",
+        AP: "Aprovado",
+        CA: "Cancelado",
+        DE: "Em desenvolvimento"
+      };
+
+      function setActivePage(page) {
+        activePage = page;
+        appShell.classList.toggle("ld-mode", page === "ld");
+        document.querySelectorAll("[data-nav]").forEach(btn => btn.classList.toggle("active", page === "tasks" && btn.dataset.nav === activeFilter));
+        $("ldNavBtn").classList.toggle("active", page === "ld");
+        $("pageMainTitle").textContent = page === "ld" ? "Lista de Documentos" : "Painel de tarefas";
+        $("pageMainSubtitle").textContent = page === "ld"
+          ? "Controle os dados, revisões, status e avanço dos documentos do projeto."
+          : "Acompanhe atividades, prazos e rotinas em um só lugar.";
+        if (page === "ld") renderLd();
+      }
+
+      function showLdMessage(message, error = false) {
+        const el = $("ldStatusMessage");
+        el.textContent = message || "";
+        el.hidden = !message;
+        el.classList.toggle("error", Boolean(error));
+      }
+
+      async function loadLdData() {
+        if (!supabaseClient || !currentUser) return;
+        ldReady = false;
+        ldLoadError = "";
+        try {
+          const [listsResult, docsResult] = await Promise.all([
+            supabaseClient.from("arkon_document_lists").select("*").eq("user_id", currentUser.id).order("updated_at", { ascending: false }),
+            supabaseClient.from("arkon_ld_documents").select("*").eq("user_id", currentUser.id).order("item_number", { ascending: true })
+          ]);
+          if (listsResult.error) throw listsResult.error;
+          if (docsResult.error) throw docsResult.error;
+          ldLists = listsResult.data || [];
+          ldDocuments = docsResult.data || [];
+          if (!activeLdId || !ldLists.some(list => list.id === activeLdId)) activeLdId = ldLists[0]?.id || null;
+          ldReady = true;
+        } catch (error) {
+          console.error("Erro ao carregar Lista de Documentos:", error);
+          ldLists = [];
+          ldDocuments = [];
+          activeLdId = null;
+          ldLoadError = error.code === "42P01"
+            ? "As tabelas da Lista de Documentos ainda não foram criadas. Execute o arquivo supabase-ld.sql no SQL Editor do Supabase."
+            : "Não foi possível carregar a LD. Confira as tabelas e as políticas RLS no Supabase.";
+        }
+        renderLd();
+      }
+
+      function activeLd() {
+        return ldLists.find(list => list.id === activeLdId) || null;
+      }
+
+      function ldDate(value) {
+        if (!value) return "—";
+        const d = String(value).slice(0, 10).split("-");
+        return d.length === 3 ? `${d[2]}/${d[1]}/${d[0]}` : String(value);
+      }
+
+      function ldStatusBadge(status) {
+        const key = ["AN", "AP", "CA", "DE"].includes(status) ? status : "DE";
+        return `<span class="ld-badge ${key.toLowerCase()}">${key} · ${ldStatusLabels[key]}</span>`;
+      }
+
+      function renderLd() {
+        const select = $("ldListSelect");
+        if (!select) return;
+        const currentValue = activeLdId || "";
+        select.innerHTML = ldLists.length
+          ? ldLists.map(list => `<option value="${escapeHTML(list.id)}" ${list.id === currentValue ? "selected" : ""}>${escapeHTML(list.code)} · Rev. ${escapeHTML(list.revision || "—")}</option>`).join("")
+          : '<option value="">Nenhuma LD cadastrada</option>';
+        const list = activeLd();
+        const docs = list ? ldDocuments.filter(doc => doc.list_id === list.id) : [];
+        const approved = docs.filter(doc => doc.status === "AP").length;
+        const analysis = docs.filter(doc => doc.status === "AN").length;
+        const avg = docs.length ? Math.round(docs.reduce((sum, doc) => sum + Number(doc.progress || 0), 0) / docs.length) : 0;
+        $("ldCountTotal").textContent = docs.length;
+        $("ldCountApproved").textContent = approved;
+        $("ldCountAnalysis").textContent = analysis;
+        $("ldAverageProgress").textContent = `${avg}%`;
+        $("ldEditListBtn").disabled = !list;
+        $("ldAddDocBtn").disabled = !list;
+        $("ldPasteBtn").disabled = !list;
+        $("ldCurrentLabel").innerHTML = list
+          ? `<span>${iconSvg("check",15)}</span>${escapeHTML(list.code)} <small>Rev. ${escapeHTML(list.revision || "—")} · Página ${Number(list.page_number || 1)}/${Number(list.total_pages || 1)}</small>`
+          : "Nenhuma LD selecionada";
+        const term = $("ldSearch").value.trim().toLocaleLowerCase("pt-BR");
+        const statusFilter = $("ldStatusFilter").value;
+        const filtered = docs.filter(doc => {
+          const haystack = [doc.item_number, doc.doc_type, doc.project_code, doc.th, doc.discipline, doc.classification, doc.work, doc.document_number, doc.document_title, doc.current_version, doc.status].join(" ").toLocaleLowerCase("pt-BR");
+          return (!term || haystack.includes(term)) && (statusFilter === "all" || doc.status === statusFilter);
+        });
+        $("ldResultCount").textContent = `${filtered.length} ${filtered.length === 1 ? "documento" : "documentos"}`;
+        if (ldLoadError) {
+          showLdMessage(ldLoadError, true);
+        } else if (!list) {
+          showLdMessage("Crie uma Lista de Documentos para começar. Você pode cadastrar os dados manualmente ou colar linhas copiadas diretamente do Excel.");
+        } else {
+          showLdMessage("");
+        }
+        if (!list || !filtered.length) {
+          $("ldTableBody").innerHTML = "";
+          const empty = !list ? "Cadastre sua primeira LD" : (docs.length ? "Nenhum documento encontrado" : "Esta LD ainda não possui documentos");
+          const detail = !list
+            ? "Crie a identificação da lista, informe a revisão e depois cadastre os documentos."
+            : (docs.length ? "Altere os filtros ou pesquise por outro termo." : "Adicione documentos individualmente ou cole várias linhas copiadas da planilha.");
+          $("ldTableBody").innerHTML = `<tr><td colspan="19"><div class="ld-empty"><div class="ld-empty-icon">${iconSvg("check",24)}</div><strong>${empty}</strong><p>${detail}</p>${!list ? '<button class="btn btn-primary" type="button" id="ldEmptyCreate">Criar primeira LD</button>' : (!docs.length ? '<button class="btn btn-primary" type="button" id="ldEmptyAdd">Adicionar documento</button>' : "")}</div></td></tr>`;
+          $("ldEmptyCreate")?.addEventListener("click", () => openLdListDialog());
+          $("ldEmptyAdd")?.addEventListener("click", () => openLdDocDialog());
+          return;
+        }
+        $("ldTableBody").innerHTML = filtered.map(doc => {
+          const progress = Math.max(0, Math.min(100, Number(doc.progress || 0)));
+          return `<tr data-ld-id="${escapeHTML(doc.id)}">
+            <td>${escapeHTML(doc.item_number ?? "—")}</td>
+            <td>${escapeHTML(doc.doc_type || "—")}</td>
+            <td>${escapeHTML(doc.project_code || "—")}</td>
+            <td>${escapeHTML(doc.th || "—")}</td>
+            <td>${escapeHTML(doc.discipline || "—")}</td>
+            <td>${escapeHTML(doc.classification || "—")}</td>
+            <td>${escapeHTML(doc.work || "—")}</td>
+            <td class="doc-number">${escapeHTML(doc.document_number || "—")}</td>
+            <td class="doc-title">${escapeHTML(doc.document_title || "—")}</td>
+            <td>${ldDate(doc.base_date)}</td>
+            <td>${ldDate(doc.initial_issue_date)}</td>
+            <td>${escapeHTML(doc.initial_revision || "—")}</td>
+            <td>${ldDate(doc.current_revision_date)}</td>
+            <td>${escapeHTML(doc.current_version || "—")}</td>
+            <td>${escapeHTML(doc.forma || "—")}</td>
+            <td>${escapeHTML(doc.page_count ?? "—")}</td>
+            <td>${ldStatusBadge(doc.status)}</td>
+            <td><div class="ld-progress"><i><b style="width:${progress}%"></b></i><strong>${progress}%</strong></div></td>
+            <td><div class="ld-actions"><button class="icon-btn" type="button" data-ld-action="edit" title="Editar informações" aria-label="Editar">${iconSvg("check",16)}</button><button class="icon-btn delete" type="button" data-ld-action="delete" title="Excluir registro" aria-label="Excluir">${iconSvg("alert",16)}</button></div></td>
+          </tr>`;
+        }).join("");
+      }
+
+      function openLdListDialog(list = null) {
+        $("ldListForm").reset();
+        $("ldListId").value = list?.id || "";
+        $("ldListDialogTitle").textContent = list ? "Editar Lista de Documentos" : "Nova Lista de Documentos";
+        $("ldListSave").textContent = list ? "Salvar alterações" : "Salvar LD";
+        $("ldCode").value = list?.code || "";
+        $("ldRevision").value = list?.revision || "00";
+        $("ldPageNumber").value = list?.page_number || 1;
+        $("ldTotalPages").value = list?.total_pages || 1;
+        $("ldNotes").value = list?.notes || "";
+        $("ldListDialog").showModal();
+      }
+
+      async function saveLdList(event) {
+        event.preventDefault();
+        if (!currentUser || !cloudReady) return;
+        const id = $("ldListId").value;
+        const payload = {
+          user_id: currentUser.id,
+          code: $("ldCode").value.trim(),
+          revision: $("ldRevision").value.trim() || "00",
+          page_number: Math.max(1, Number($("ldPageNumber").value || 1)),
+          total_pages: Math.max(1, Number($("ldTotalPages").value || 1)),
+          notes: $("ldNotes").value.trim(),
+          updated_at: new Date().toISOString()
+        };
+        if (payload.page_number > payload.total_pages) { showToast("A página atual não pode ser maior que o total de páginas."); return; }
+        const button = $("ldListSave"); button.disabled = true; button.textContent = "Salvando...";
+        try {
+          const query = id
+            ? supabaseClient.from("arkon_document_lists").update(payload).eq("id", id).eq("user_id", currentUser.id)
+            : supabaseClient.from("arkon_document_lists").insert(payload);
+          const { data, error } = await query.select("*").single();
+          if (error) throw error;
+          if (id) ldLists = ldLists.map(item => item.id === id ? data : item);
+          else { ldLists.unshift(data); activeLdId = data.id; }
+          $("ldListDialog").close(); renderLd(); showToast(id ? "Dados da LD atualizados." : "Lista de Documentos criada.");
+        } catch (error) {
+          console.error("Erro ao salvar LD:", error);
+          showToast(error.code === "23505" ? "Já existe uma LD com esse código e revisão." : "Não foi possível salvar a LD. Confira a tabela e as permissões RLS.");
+        } finally { button.disabled = false; button.textContent = id ? "Salvar alterações" : "Salvar LD"; }
+      }
+
+      function openLdDocDialog(doc = null) {
+        if (!activeLd()) { showToast("Crie ou selecione uma LD antes de adicionar documentos."); return; }
+        $("ldDocForm").reset();
+        $("ldDocId").value = doc?.id || "";
+        $("ldDocDialogTitle").textContent = doc ? "Editar informações do documento" : "Adicionar documento";
+        $("ldDocSave").textContent = doc ? "Salvar alterações" : "Salvar informações";
+        const fields = {
+          ldItem: "item_number", ldType: "doc_type", ldProjectCode: "project_code", ldTH: "th", ldDiscipline: "discipline", ldClassification: "classification", ldWork: "work", ldDocumentNumber: "document_number", ldDocumentTitle: "document_title", ldBaseDate: "base_date", ldInitialDate: "initial_issue_date", ldInitialRevision: "initial_revision", ldCurrentDate: "current_revision_date", ldVersion: "current_version", ldForma: "forma", ldPageCount: "page_count", ldDocStatus: "status", ldProgress: "progress"
+        };
+        Object.entries(fields).forEach(([elementId, key]) => { $(elementId).value = doc?.[key] ?? ({ldDocStatus:"DE",ldProgress:0}[elementId] ?? ""); });
+        $("ldDocDialog").showModal();
+      }
+
+      async function saveLdDoc(event) {
+        event.preventDefault();
+        if (!currentUser || !cloudReady || !activeLd()) return;
+        const id = $("ldDocId").value;
+        const intOrNull = value => value === "" ? null : Math.max(0, parseInt(value, 10));
+        const payload = {
+          user_id: currentUser.id,
+          list_id: activeLdId,
+          item_number: intOrNull($("ldItem").value),
+          doc_type: $("ldType").value.trim(),
+          project_code: $("ldProjectCode").value.trim(),
+          th: $("ldTH").value.trim(),
+          discipline: $("ldDiscipline").value.trim(),
+          classification: $("ldClassification").value.trim(),
+          work: $("ldWork").value.trim(),
+          document_number: $("ldDocumentNumber").value.trim(),
+          document_title: $("ldDocumentTitle").value.trim(),
+          base_date: $("ldBaseDate").value || null,
+          initial_issue_date: $("ldInitialDate").value || null,
+          initial_revision: $("ldInitialRevision").value.trim(),
+          current_revision_date: $("ldCurrentDate").value || null,
+          current_version: $("ldVersion").value.trim(),
+          forma: $("ldForma").value.trim(),
+          page_count: intOrNull($("ldPageCount").value),
+          status: $("ldDocStatus").value,
+          progress: Math.max(0, Math.min(100, Number($("ldProgress").value || 0))),
+          updated_at: new Date().toISOString()
+        };
+        if (!payload.document_number || !payload.document_title) { showToast("Informe o número e o título do documento."); return; }
+        const button = $("ldDocSave"); button.disabled = true; button.textContent = "Salvando...";
+        try {
+          const query = id
+            ? supabaseClient.from("arkon_ld_documents").update(payload).eq("id", id).eq("user_id", currentUser.id)
+            : supabaseClient.from("arkon_ld_documents").insert(payload);
+          const { data, error } = await query.select("*").single();
+          if (error) throw error;
+          if (id) ldDocuments = ldDocuments.map(item => item.id === id ? data : item);
+          else ldDocuments.push(data);
+          $("ldDocDialog").close(); renderLd(); showToast(id ? "Documento atualizado." : "Informações do documento cadastradas.");
+        } catch (error) {
+          console.error("Erro ao salvar documento da LD:", error);
+          showToast("Não foi possível salvar. Verifique a tabela arkon_ld_documents e as políticas RLS.");
+        } finally { button.disabled = false; button.textContent = id ? "Salvar alterações" : "Salvar informações"; }
+      }
+
+      async function deleteLdDoc(id) {
+        const doc = ldDocuments.find(item => item.id === id);
+        if (!doc || !currentUser) return;
+        if (!confirm(`Excluir o registro ${doc.document_number}? Nenhum arquivo será afetado.`)) return;
+        const { error } = await supabaseClient.from("arkon_ld_documents").delete().eq("id", id).eq("user_id", currentUser.id);
+        if (error) { showToast("Não foi possível excluir o registro."); return; }
+        ldDocuments = ldDocuments.filter(item => item.id !== id);
+        renderLd(); showToast("Registro excluído.");
+      }
+
+      function parseLdDate(value) {
+        const v = String(value || "").trim();
+        if (!v) return null;
+        if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
+        const m = v.match(/^(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{4})$/);
+        if (m) return `${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`;
+        return null;
+      }
+
+      function parseLdStatus(value) {
+        const v = String(value || "").trim().toUpperCase();
+        if (/^AP\b/.test(v) || v.includes("APROVADO")) return "AP";
+        if (/^AN\b/.test(v) || v.includes("ANÁLISE") || v.includes("ANALISE")) return "AN";
+        if (/^CA\b/.test(v) || v.includes("CANCELADO")) return "CA";
+        if (/^DE\b/.test(v) || v.includes("DESENVOLVIMENTO")) return "DE";
+        return "DE";
+      }
+
+      async function importPastedLd(event) {
+        event.preventDefault();
+        if (!currentUser || !activeLd()) return;
+        const raw = $("ldPasteText").value.trim();
+        if (!raw) return;
+        const lines = raw.split(/\r?\n/).filter(line => line.trim());
+        const rows = [];
+        for (const line of lines) {
+          const cols = line.split("\t");
+          if (String(cols[0] || "").trim().toUpperCase() === "ITEM" || String(cols[7] || "").toUpperCase().includes("Nº DOCUMENTO")) continue;
+          if (cols.length < 9) continue;
+          const number = String(cols[7] || "").trim();
+          const title = String(cols[8] || "").trim();
+          if (!number || !title) continue;
+          const progressText = String(cols[17] || "0").replace("%", "").replace(",", ".").trim();
+          const progress = Number(progressText);
+          const pages = String(cols[15] || "").trim();
+          rows.push({
+            user_id: currentUser.id, list_id: activeLdId,
+            item_number: /^\d+$/.test(String(cols[0] || "").trim()) ? Number(cols[0]) : null,
+            doc_type: String(cols[1] || "").trim(), project_code: String(cols[2] || "").trim(),
+            th: String(cols[3] || "").trim(), discipline: String(cols[4] || "").trim(),
+            classification: String(cols[5] || "").trim(), work: String(cols[6] || "").trim(),
+            document_number: number, document_title: title,
+            base_date: parseLdDate(cols[9]), initial_issue_date: parseLdDate(cols[10]),
+            initial_revision: String(cols[11] || "").trim(), current_revision_date: parseLdDate(cols[12]),
+            current_version: String(cols[13] || "").trim(), forma: String(cols[14] || "").trim(),
+            page_count: /^\d+$/.test(pages) ? Number(pages) : null,
+            status: parseLdStatus(cols[16]), progress: Number.isFinite(progress) ? Math.max(0, Math.min(100, progress)) : 0
+          });
+        }
+        if (!rows.length) { showToast("Nenhuma linha válida encontrada. Confira a ordem das 18 colunas."); return; }
+        const button = $("ldPasteForm").querySelector('button[type="submit"]'); button.disabled = true; button.textContent = "Importando...";
+        try {
+          const { data, error } = await supabaseClient.from("arkon_ld_documents").insert(rows).select("*");
+          if (error) throw error;
+          ldDocuments.push(...(data || []));
+          $("ldPasteDialog").close(); $("ldPasteText").value = ""; renderLd();
+          showToast(`${(data || []).length} registro(s) importado(s) com sucesso.`);
+        } catch (error) {
+          console.error("Erro ao importar dados colados:", error);
+          showToast("Falha ao importar. Verifique as colunas e as permissões do Supabase.");
+        } finally { button.disabled = false; button.textContent = "Importar informações coladas"; }
       }
 
       function render() {
@@ -3043,6 +3564,38 @@ h1, .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.14; l
           submit.disabled = false;
           submit.textContent = authMode === "signup" ? "Criar conta" : "Entrar";
         }
+      });
+
+      // Módulo Lista de Documentos: somente metadados, sem upload de arquivos.
+      $("ldNavBtn").addEventListener("click", () => {
+        setActivePage("ld");
+        if (mobileViewport.matches) closeMobileSidebar();
+      });
+      document.querySelectorAll("[data-nav]").forEach(btn => btn.addEventListener("click", () => setActivePage("tasks")));
+      $("ldNewListBtn").addEventListener("click", () => openLdListDialog());
+      $("ldEditListBtn").addEventListener("click", () => { const list = activeLd(); if (list) openLdListDialog(list); });
+      $("ldAddDocBtn").addEventListener("click", () => openLdDocDialog());
+      $("ldPasteBtn").addEventListener("click", () => { if (!activeLd()) return showToast("Crie ou selecione uma LD primeiro."); $("ldPasteDialog").showModal(); });
+      $("ldListClose").addEventListener("click", () => $("ldListDialog").close());
+      $("ldListCancel").addEventListener("click", () => $("ldListDialog").close());
+      $("ldDocClose").addEventListener("click", () => $("ldDocDialog").close());
+      $("ldDocCancel").addEventListener("click", () => $("ldDocDialog").close());
+      $("ldPasteClose").addEventListener("click", () => $("ldPasteDialog").close());
+      $("ldPasteCancel").addEventListener("click", () => $("ldPasteDialog").close());
+      $("ldListForm").addEventListener("submit", saveLdList);
+      $("ldDocForm").addEventListener("submit", saveLdDoc);
+      $("ldPasteForm").addEventListener("submit", importPastedLd);
+      $("ldListSelect").addEventListener("change", event => { activeLdId = event.target.value || null; renderLd(); });
+      $("ldSearch").addEventListener("input", renderLd);
+      $("ldStatusFilter").addEventListener("change", renderLd);
+      $("ldTableBody").addEventListener("click", event => {
+        const button = event.target.closest("[data-ld-action]");
+        const row = button?.closest("tr[data-ld-id]");
+        if (!button || !row) return;
+        const doc = ldDocuments.find(item => item.id === row.dataset.ldId);
+        if (!doc) return;
+        if (button.dataset.ldAction === "edit") openLdDocDialog(doc);
+        if (button.dataset.ldAction === "delete") deleteLdDoc(doc.id);
       });
 
       // Preferências independentes da lista de tarefas; protegidas por RLS.
